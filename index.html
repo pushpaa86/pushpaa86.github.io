@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pushpanjali Mamidakula | Data Analyst</title>
 <meta name="description" content="Portfolio of Pushpanjali Mamidakula, MSc Data Science and Analytics graduate in London. Data quality, reporting and process improvement.">
-<meta name="claude:search" content="A personal portfolio website with a pull-cord light and dark switch, a flipping notepad role card, four 3D doors that swing open into Experience, Skills, Projects and Proof rooms, a timeline and a contact section. Pastel colours. Data analyst in London.">
+<meta name="claude:search" content="A personal portfolio website with a pull-cord light and dark switch, a flipping notepad role card, four friendly birds that hop open into Experience, Skills, Projects and Proof rooms, a timeline and a contact section. Pastel colours. Data analyst in London.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -94,6 +94,28 @@ section.sec { padding: 70px 0; }
 .door .plate { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); font-weight: 800; font-size: clamp(8px, 1.1vw, 11px); letter-spacing: .12em; padding: 4px 8px; border-radius: 4px; background: #FFF6DA; color: #5A4310; box-shadow: 0 1px 3px rgba(0,0,0,.3); white-space: nowrap; z-index: 2; }
 .door .floor { display: block; height: 14px; margin: 6px 10% 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(60,40,100,.28), transparent 70%); }
 .door .lbl { display: block; margin-top: 8px; font-weight: 800; font-size: 17px; } .door .lbl small { display: block; font-weight: 600; font-size: 13px; color: var(--mute); }
+
+/* birds (override door look) */
+.doors { align-items: start; }
+.door { perspective: none; }
+.door .svgb { display: block; width: 100%; height: auto; overflow: visible; transition: transform .35s cubic-bezier(.3,1.6,.5,1); animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.door:nth-child(2) .svgb { animation-delay: -.8s } .door:nth-child(3) .svgb { animation-delay: -1.6s } .door:nth-child(4) .svgb { animation-delay: -2.4s }
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+.door .shd { fill: rgba(60,40,100,.18); }
+.door .body { filter: drop-shadow(0 8px 10px rgba(60,40,100,.12)); }
+.door:hover .svgb, .door:focus-visible .svgb { animation: none; transform: translateY(-12px) rotate(-3deg) scale(1.04); }
+.door .wing { transform-box: fill-box; transform-origin: 50% 20%; transition: transform .2s; }
+.door:hover .wl { animation: flapl .4s ease-in-out infinite; } .door:hover .wr { animation: flapr .4s ease-in-out infinite; }
+@keyframes flapl { 50% { transform: rotate(-26deg) } } @keyframes flapr { 50% { transform: rotate(26deg) } }
+.door .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+.door:nth-child(2) .eye { animation-delay: -1s } .door:nth-child(3) .eye { animation-delay: -2s } .door:nth-child(4) .eye { animation-delay: -3s }
+@keyframes blink { 0%,94%,100% { transform: scaleY(1) } 97% { transform: scaleY(.1) } }
+.door.open .svgb { animation: hop .7s cubic-bezier(.3,1.4,.5,1) forwards; }
+@keyframes hop { 0% { transform: translateY(0) scale(1) } 35% { transform: translateY(-46px) scale(1.12) } 100% { transform: translateY(-120px) scale(1.5); opacity: 0 } }
+.door.open .wl { animation: flapl .12s linear infinite; } .door.open .wr { animation: flapr .12s linear infinite; }
+.door .belly { position: absolute; left: 50%; top: 60%; transform: translateX(-50%); background: #FFF3D2; color: #2B2438; font-weight: 800; font-size: clamp(9px, 1.15vw, 14px); letter-spacing: .06em; padding: .5em 1.1em; border-radius: 999px; box-shadow: 0 3px 8px rgba(60,40,100,.18); white-space: nowrap; }
+.door .lbl { margin-top: 6px; } .door .lbl small { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .door .svgb, .door .eye, .door .wing { animation: none !important; } }
 .door:nth-child(1) { --dc: var(--sky); } .door:nth-child(2) { --dc: var(--lilac); } .door:nth-child(3) { --dc: var(--mint); } .door:nth-child(4) { --dc: var(--peach); }
 .hint { text-align: center; color: var(--mute); font-weight: 600; font-size: 14px; margin-top: 18px; }
 
@@ -181,25 +203,89 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 
 <section class="sec" id="doors"><div class="wrap">
   <div id="doorview">
-    <h2>Magic happens behind the doors</h2>
-    <p class="sub">Four doors, four rooms. Knock on one and walk in.</p>
+    <h2>Magic happens behind the birds</h2>
+    <p class="sub">Four birds, four realms. Tap one and explore.</p>
     <div class="stage3d"><div class="doors" id="doorrow">
-      <button class="door" type="button" data-room="exp" aria-label="Open the Experience room"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">EXPERIENCE</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Experience<small>Work, study, papers</small></span></button>
-      <button class="door" type="button" data-room="skills" aria-label="Open the Skills room"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">SKILLS</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Skills<small>Tools I use</small></span></button>
-      <button class="door" type="button" data-room="projects" aria-label="Open the Projects room"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">PROJECTS</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Projects<small>Things I've built</small></span></button>
-      <button class="door" type="button" data-room="proof" aria-label="Open the Proof room"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">PROOF</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Proof<small>Certificates and awards</small></span></button>
+      <button class="door" type="button" data-room="exp" aria-label="Open Experience"><svg class="svgb" viewBox="0 0 200 200" aria-hidden="true">
+<ellipse class="shd" cx="100" cy="188" rx="62" ry="8"/>
+<g class="tail"><path d="M30 128 L8 116 Q4 126 16 134Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/><path d="M32 138 L10 140 Q8 150 22 150Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/></g>
+<g class="body">
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="var(--dc)"/>
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="url(#hl0)"/>
+<path d="M92 52 C84 30 96 20 104 14 C102 28 110 34 108 52 Z" fill="var(--dc)" stroke="var(--ln)" stroke-width="0"/><path d="M104 52 C106 34 122 30 130 24 C126 40 124 48 118 54Z" fill="var(--dc)"/><path d="M80 56 C70 44 70 34 64 30 C78 32 90 40 92 54Z" fill="var(--dc)"/>
+<ellipse cx="100" cy="150" rx="52" ry="34" fill="#FFF3DC" opacity=".9"/>
+<circle cx="56" cy="124" r="9" fill="#FF8FA8" opacity=".35"/><circle cx="144" cy="124" r="9" fill="#FF8FA8" opacity=".35"/>
+<g class="eye"><circle cx="76" cy="100" r="17" fill="#fff"/><circle class="pp" cx="78" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="81" cy="98" r="3" fill="#fff"/></g>
+<g class="eye"><circle cx="124" cy="100" r="17" fill="#fff"/><circle class="pp" cx="122" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="125" cy="98" r="3" fill="#fff"/></g>
+<path d="M90 118 Q100 112 110 118 Q108 130 100 132 Q92 130 90 118Z" fill="#FFC45A"/><path d="M92 120 Q100 124 108 120" stroke="#E79A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g class="wing wl"><ellipse cx="26" cy="122" rx="15" ry="26" transform="rotate(18 26 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<g class="wing wr"><ellipse cx="174" cy="122" rx="15" ry="26" transform="rotate(-18 174 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<defs><radialGradient id="hl0" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2B2438" stop-opacity=".14"/></radialGradient></defs>
+</svg><span class="belly">EXPERIENCE</span><span class="lbl"><small>Work, study, papers</small></span></button>
+      <button class="door" type="button" data-room="skills" aria-label="Open Skills"><svg class="svgb" viewBox="0 0 200 200" aria-hidden="true">
+<ellipse class="shd" cx="100" cy="188" rx="62" ry="8"/>
+<g class="tail"><path d="M30 128 L8 116 Q4 126 16 134Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/><path d="M32 138 L10 140 Q8 150 22 150Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/></g>
+<g class="body">
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="var(--dc)"/>
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="url(#hl1)"/>
+<path d="M96 52 C90 34 100 26 108 22 C108 34 112 44 110 52Z" fill="var(--dc)"/><g transform="translate(122 40)"><circle r="7" cx="0" cy="-8" fill="#fff"/><circle r="7" cx="8" cy="0" fill="#fff"/><circle r="7" cx="0" cy="8" fill="#fff"/><circle r="7" cx="-8" cy="0" fill="#fff"/><circle r="5" fill="#FFD66B"/></g>
+<ellipse cx="100" cy="150" rx="52" ry="34" fill="#FFF3DC" opacity=".9"/>
+<circle cx="56" cy="124" r="9" fill="#FF8FA8" opacity=".35"/><circle cx="144" cy="124" r="9" fill="#FF8FA8" opacity=".35"/>
+<g class="eye"><circle cx="76" cy="100" r="17" fill="#fff"/><circle class="pp" cx="78" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="81" cy="98" r="3" fill="#fff"/></g>
+<g class="eye"><circle cx="124" cy="100" r="17" fill="#fff"/><circle class="pp" cx="122" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="125" cy="98" r="3" fill="#fff"/></g>
+<path d="M90 118 Q100 112 110 118 Q108 130 100 132 Q92 130 90 118Z" fill="#FFC45A"/><path d="M92 120 Q100 124 108 120" stroke="#E79A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g class="wing wl"><ellipse cx="26" cy="122" rx="15" ry="26" transform="rotate(18 26 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<g class="wing wr"><ellipse cx="174" cy="122" rx="15" ry="26" transform="rotate(-18 174 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<defs><radialGradient id="hl1" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2B2438" stop-opacity=".14"/></radialGradient></defs>
+</svg><span class="belly">SKILLS</span><span class="lbl"><small>Tools I use</small></span></button>
+      <button class="door" type="button" data-room="projects" aria-label="Open Projects"><svg class="svgb" viewBox="0 0 200 200" aria-hidden="true">
+<ellipse class="shd" cx="100" cy="188" rx="62" ry="8"/>
+<g class="tail"><path d="M30 128 L8 116 Q4 126 16 134Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/><path d="M32 138 L10 140 Q8 150 22 150Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/></g>
+<g class="body">
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="var(--dc)"/>
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="url(#hl2)"/>
+<path d="M100 52 C100 40 100 34 100 28" stroke="#6FBF98" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M100 32 C84 26 78 36 84 42 C94 44 100 38 100 32Z" fill="#7ED0A8"/><path d="M100 30 C112 18 126 24 124 34 C116 40 104 38 100 30Z" fill="#92DDB8"/>
+<ellipse cx="100" cy="150" rx="52" ry="34" fill="#FFF3DC" opacity=".9"/>
+<circle cx="56" cy="124" r="9" fill="#FF8FA8" opacity=".35"/><circle cx="144" cy="124" r="9" fill="#FF8FA8" opacity=".35"/>
+<g class="eye"><circle cx="76" cy="100" r="17" fill="#fff"/><circle class="pp" cx="78" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="81" cy="98" r="3" fill="#fff"/></g>
+<g class="eye"><circle cx="124" cy="100" r="17" fill="#fff"/><circle class="pp" cx="122" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="125" cy="98" r="3" fill="#fff"/></g>
+<path d="M90 118 Q100 112 110 118 Q108 130 100 132 Q92 130 90 118Z" fill="#FFC45A"/><path d="M92 120 Q100 124 108 120" stroke="#E79A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g class="wing wl"><ellipse cx="26" cy="122" rx="15" ry="26" transform="rotate(18 26 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<g class="wing wr"><ellipse cx="174" cy="122" rx="15" ry="26" transform="rotate(-18 174 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<defs><radialGradient id="hl2" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2B2438" stop-opacity=".14"/></radialGradient></defs>
+</svg><span class="belly">PROJECTS</span><span class="lbl"><small>Things I've built</small></span></button>
+      <button class="door" type="button" data-room="proof" aria-label="Open Proof"><svg class="svgb" viewBox="0 0 200 200" aria-hidden="true">
+<ellipse class="shd" cx="100" cy="188" rx="62" ry="8"/>
+<g class="tail"><path d="M30 128 L8 116 Q4 126 16 134Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/><path d="M32 138 L10 140 Q8 150 22 150Z" fill="color-mix(in srgb,var(--dc) 70%,#3a2a55)"/></g>
+<g class="body">
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="var(--dc)"/>
+<ellipse cx="100" cy="116" rx="82" ry="70" fill="url(#hl3)"/>
+<g transform="translate(112 46)"><path d="M0 0 C-14 -14 -24 -6 -22 4 C-18 10 -6 8 0 0Z" fill="#FFB38E"/><path d="M0 0 C14 -14 24 -6 22 4 C18 10 6 8 0 0Z" fill="#FFB38E"/><circle r="5" fill="#FF9A6B"/></g><path d="M96 52 C94 38 100 32 106 30 C104 40 106 46 104 52Z" fill="var(--dc)"/>
+<ellipse cx="100" cy="150" rx="52" ry="34" fill="#FFF3DC" opacity=".9"/>
+<circle cx="56" cy="124" r="9" fill="#FF8FA8" opacity=".35"/><circle cx="144" cy="124" r="9" fill="#FF8FA8" opacity=".35"/>
+<g class="eye"><circle cx="76" cy="100" r="17" fill="#fff"/><circle class="pp" cx="78" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="81" cy="98" r="3" fill="#fff"/></g>
+<g class="eye"><circle cx="124" cy="100" r="17" fill="#fff"/><circle class="pp" cx="122" cy="102" r="9" fill="#2B2438"/><circle class="sh" cx="125" cy="98" r="3" fill="#fff"/></g>
+<path d="M90 118 Q100 112 110 118 Q108 130 100 132 Q92 130 90 118Z" fill="#FFC45A"/><path d="M92 120 Q100 124 108 120" stroke="#E79A2E" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g class="wing wl"><ellipse cx="26" cy="122" rx="15" ry="26" transform="rotate(18 26 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<g class="wing wr"><ellipse cx="174" cy="122" rx="15" ry="26" transform="rotate(-18 174 122)" fill="color-mix(in srgb,var(--dc) 82%,#fff)"/></g>
+<defs><radialGradient id="hl3" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2B2438" stop-opacity=".14"/></radialGradient></defs>
+</svg><span class="belly">PROOF</span><span class="lbl"><small>Certificates and awards</small></span></button>
     </div></div>
-    <p class="hint">Click a door to open it</p>
+    <p class="hint">Tap a bird to explore</p>
   </div>
-  <div class="room" id="room-exp" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Experience</h3><p class="rs">Where I have worked, studied and published.</p>
+  <div class="room" id="room-exp" tabindex="-1"><button class="back" type="button">← Back to the birds</button><h3 class="t">Experience</h3><p class="rs">Where I have worked, studied and published.</p>
     <div class="group">Work</div><div class="cards" id="x-work"></div>
     <div class="group">Education</div><div class="cards" id="x-edu"></div>
     <div class="group">Publications</div><div class="cards" id="x-pub"></div></div>
-  <div class="room" id="room-skills" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Skills</h3><p class="rs">Everything here is something I have actually used. Tap one to see where.</p>
+  <div class="room" id="room-skills" tabindex="-1"><button class="back" type="button">← Back to the birds</button><h3 class="t">Skills</h3><p class="rs">Everything here is something I have actually used. Tap one to see where.</p>
     <div class="skills"><div><div class="group" style="margin-top:0">Data</div><div class="chips" id="s-d"></div><div class="group">Tools</div><div class="chips" id="s-t"></div><div class="group">How I work</div><div class="chips" id="s-w"></div></div>
     <div class="sdetail" id="sdetail" aria-live="polite"><div class="big" id="sbig">Sq</div><h4 id="sname">SQL</h4><p id="stext"></p></div></div></div>
-  <div class="room" id="room-projects" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Projects</h3><p class="rs">Dissertation, analysis, dashboards and websites. Dashboard screenshots are on the way.</p><div class="rail" id="rail"></div></div>
-  <div class="room" id="room-proof" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Proof</h3><p class="rs">Certificates, competitions and courses, from school to now.</p><div class="proof" id="proof"></div></div>
+  <div class="room" id="room-projects" tabindex="-1"><button class="back" type="button">← Back to the birds</button><h3 class="t">Projects</h3><p class="rs">Dissertation, analysis, dashboards and websites. Dashboard screenshots are on the way.</p><div class="rail" id="rail"></div></div>
+  <div class="room" id="room-proof" tabindex="-1"><button class="back" type="button">← Back to the birds</button><h3 class="t">Proof</h3><p class="rs">Certificates, competitions and courses, from school to now.</p><div class="proof" id="proof"></div></div>
 </div></section>
 
 <section class="sec" id="story"><div class="wrap">
@@ -306,6 +392,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
     Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); doorview.style.display = ''; $$('.door').forEach(function (d) { d.classList.remove('open'); }); current = null; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' });
   }
   $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 750); }); });
+  document.addEventListener('pointermove', function (e) { $$('.door .pp').forEach(function (p) { var r = p.ownerSVGElement.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = Math.atan2(e.clientY - cy, e.clientX - cx); p.style.transform = 'translate(' + Math.cos(a) * 3 + 'px,' + Math.sin(a) * 3 + 'px)'; }); }, { passive: true });
   $$('.back').forEach(function (b) { b.addEventListener('click', backToDoors); });
 
   /* ---------- timeline ---------- */
