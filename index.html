@@ -39,19 +39,8 @@ h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.03em; }
 .cord .bead { position: absolute; left: 3px; bottom: 0; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--butter) 40%, #E9A93B); box-shadow: 0 4px 10px rgba(0,0,0,.25); cursor: grab; border: 0; padding: 0; }
 .cord .bead:active { cursor: grabbing; }
 .cord .tip { position: absolute; right: 36px; top: 74px; font: 700 11px var(--f); letter-spacing: .08em; color: var(--mute); white-space: nowrap; opacity: .0; transition: opacity .3s; pointer-events: none; }
-.cord:hover .tip { opacity: 1; } .cord.pop .bead svg { animation: pop .6s cubic-bezier(.3,1.6,.5,1); } @keyframes pop { 0% { transform: scale(1) } 30% { transform: scale(1.18) } 100% { transform: scale(1) } }
-/* star pull */
-.cord { width: 84px; height: 250px; }
-.cord .mount { position: absolute; left: 30px; top: 0; width: 24px; height: 10px; border-radius: 0 0 12px 12px; background: linear-gradient(#FFF1B8, #F2C255); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-.cord .line { transform-origin: top; left: 40px; top: 8px; width: 3px; height: calc(100% - 152px); border-radius: 2px; background: linear-gradient(#C98A5A, #A5683C); }
-.cord .bead { left: 0; bottom: 0; width: 84px; height: 163px; will-change: transform; cursor: grab; border-radius: 0; background: none; box-shadow: none; border: 0; padding: 0; filter: drop-shadow(0 6px 8px rgba(120,80,20,.25)); transform-origin: 42px 18px; }
-.cord.pull .bead { animation: none; }
-@keyframes swing { 0%,100% { rotate: -2deg } 50% { rotate: 2deg } }
-.cord .bead:hover svg { filter: brightness(1.06) drop-shadow(0 0 10px rgba(255,225,120,.8)); }
-.cord .tw { animation: tw 2.4s ease-in-out infinite; } .cord .eyes { transform-origin: 32px 55px; animation: blink 5s infinite; } @keyframes tw { 50% { opacity: .35 } }
-.cord .tip { right: 92px; top: 120px; }
-:root[data-theme="dark"] .cord .bead { filter: drop-shadow(0 0 14px rgba(255,225,120,.55)); }
-@media (prefers-reduced-motion: reduce) { .cord .bead, .cord .tw { animation: none; } }
+.cord:hover .tip { opacity: 1; }
+.cord.pull .line, .cord.pull .bead { transition: none; }
 
 .cord.pull .line, .cord.pull .bead { transition: none; }
 
@@ -198,25 +187,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 <header class="top"><div class="wrap"><a class="logo" href="#home">Pushpanjali<i>.</i></a>
   <nav class="nav" aria-label="Sections"><a href="#home">Home</a><a href="#doors">Work</a><a href="#story">Timeline</a><a href="#contact">Contact</a></nav></div></header>
 
-<div class="cord" id="cord" aria-label="Pull to switch light and dark mode"><div class="line" id="cline"></div><button class="bead" id="bead" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 64 124" width="84" height="163" aria-hidden="true" style="overflow:visible;display:block">
-<defs>
-<radialGradient id="stg" cx=".35" cy=".2" r=".95"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".5" stop-color="#FFE98F"/><stop offset="1" stop-color="#F5C453"/></radialGradient>
-<linearGradient id="bwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset="1" stop-color="#F7CB62"/></linearGradient>
-<filter id="bl1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
-<filter id="bl2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
-</defs>
-<g class="tw"><path d="M5 34 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8z" fill="#FFF3B0"/><path d="M59 68 l1.5 3.7 3.7 1.5 -3.7 1.5 -1.5 3.7 -1.5 -3.7 -3.7 -1.5 3.7 -1.5z" fill="#FFF3B0"/><path d="M58 30 l1 2.4 2.4 1 -2.4 1 -1 2.4 -1 -2.4 -2.4 -1 2.4 -1z" fill="#fff"/></g>
-<ellipse cx="32" cy="82" rx="18" ry="3" fill="#B98530" opacity=".12" filter="url(#bl2)"/>
-<polygon points="32.0,30.0 39.3,43.9 54.8,46.6 43.9,57.9 46.1,73.4 32.0,66.5 17.9,73.4 20.1,57.9 9.2,46.6 24.7,43.9" fill="url(#stg)" stroke="url(#stg)" stroke-width="10" stroke-linejoin="round"/>
-<polygon points="32.0,38.3 37.7,49.1 49.8,51.2 41.3,60.0 43.0,72.1 32.0,66.8 21.0,72.1 22.7,60.0 14.2,51.2 26.3,49.1" fill="#EFB540" opacity=".45" stroke="#EFB540" stroke-width="6" stroke-linejoin="round" filter="url(#bl1)"/>
-<polygon points="30.0,34.6 34.4,42.9 43.7,44.6 37.1,51.3 38.5,60.6 30.0,56.5 21.5,60.6 22.9,51.3 16.3,44.6 25.6,42.9" fill="#fff" opacity=".7" stroke="#fff" stroke-width="3" stroke-linejoin="round" filter="url(#bl2)"/>
-<path d="M18 40 Q22 33 29 31" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".85"/>
-<g class="eyes"><ellipse cx="25" cy="55" rx="2.9" ry="3.3" fill="#4A2A1E"/><ellipse cx="39" cy="55" rx="2.9" ry="3.3" fill="#4A2A1E"/><circle cx="26" cy="53.6" r="1.1" fill="#fff"/><circle cx="40" cy="53.6" r="1.1" fill="#fff"/></g>
-<ellipse cx="19" cy="61.5" rx="4" ry="2.6" fill="#FF8FA8" opacity=".55"/><ellipse cx="45" cy="61.5" rx="4" ry="2.6" fill="#FF8FA8" opacity=".55"/>
-<path d="M28.6 59.4 Q32 58.4 35.4 59.4 Q34.8 65.5 32 66 Q29.2 65.5 28.6 59.4Z" fill="#E5586E"/><path d="M30 63.4 Q32 62 34 63.4 Q32 65.6 30 63.4Z" fill="#FF9AAE"/>
-<g><path d="M32 22 C20 8 5 13 7 24 C9 33 24 31 32 22Z" fill="url(#bwg)" stroke="#F0C050" stroke-width=".8"/><path d="M32 22 C44 8 59 13 57 24 C55 33 40 31 32 22Z" fill="url(#bwg)" stroke="#F0C050" stroke-width=".8"/><path d="M12 18 Q18 13 25 17" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/><path d="M52 18 Q46 13 39 17" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/><path d="M29.5 25 L15 37 L22.5 38.5 L28.5 32Z" fill="#F7CB62"/><path d="M34.5 25 L49 37 L41.5 38.5 L35.5 32Z" fill="#F7CB62"/><rect x="27" y="17" width="10" height="10" rx="4.5" fill="url(#bwg)" stroke="#F0C050" stroke-width=".8"/></g>
-<g transform="translate(0 -9)"><path d="M32 86 v7" stroke="#D9A03A" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="97.5" r="5" fill="#FFF8E4" stroke="#EBCB86" stroke-width=".9"/><ellipse cx="30.4" cy="95.6" rx="1.6" ry="1" fill="#fff"/><path d="M32 103 v2" stroke="#D9A03A" stroke-width="1.8"/><g fill="#fff" stroke="#E7DDF3" stroke-width=".9"><circle cx="24" cy="114" r="6.5"/><circle cx="40" cy="114" r="6.5"/><circle cx="32" cy="109.5" r="7.5"/><rect x="20" y="114" width="24" height="6.5" rx="3.2"/></g><ellipse cx="29" cy="107.5" rx="3" ry="1.6" fill="#fff"/><ellipse cx="32" cy="119" rx="10" ry="1.4" fill="#C9B8E8" opacity=".35"/></g>
-</svg></button><span class="mount"></span><span class="tip">PULL THE STAR</span></div>
+<div class="cord" id="cord" aria-label="Pull to switch light and dark mode"><div class="line" id="cline"></div><button class="bead" id="bead" type="button" aria-label="Switch between light and dark mode"></button><span class="tip">PULL ME</span></div>
 
 <main id="home">
 <section class="hero"><div class="wrap">
@@ -320,32 +291,14 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   if (saved) root.setAttribute('data-theme', saved);
   else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
   function toggleTheme() { var d = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', d); try { localStorage.setItem('pm-theme', d); } catch (e) {} toast(d === 'dark' ? 'Lights off' : 'Lights on'); }
-  var cord = $('#cord'), bead = $('#bead'), line = $('#cline');
-  var y = 0, vy = 0, ang = 0, vang = 0, drag = false, ox = 0, oy = 0, ty = 0, tx = 0, fired = false, raf = 0, t0 = performance.now();
-  function frame(now) {
-    var dt = Math.min(.032, (now - t0) / 1000); t0 = now;
-    if (drag) {
-      var ny = ty > 70 ? 70 + (ty - 70) * .15 : Math.max(0, ty); vy = (ny - y) / Math.max(dt, .001); y = ny;
-      var want = Math.max(-16, Math.min(16, tx * .22)); vang = 0; ang += (want - ang) * Math.min(1, dt * 14);
-    } else {
-      var idle = reduce ? 0 : Math.sin(now / 1100) * 1.4;
-      vy += (-170 * y - 11 * vy) * dt; y += vy * dt;
-      vang += (-95 * (ang - idle) - 5.2 * vang) * dt; ang += vang * dt;
-    }
-    bead.style.transform = 'translateY(' + y.toFixed(2) + 'px) rotate(' + ang.toFixed(2) + 'deg)';
-    line.style.transform = 'scaleY(' + (1 + y / 98).toFixed(3) + ')';
-    var rest = !drag && Math.abs(y) < .05 && Math.abs(vy) < .5 && Math.abs(ang) < 1.6 && Math.abs(vang) < .5;
-    if (rest && reduce) { raf = 0; return; }
-    raf = requestAnimationFrame(frame);
-  }
-  function kick() { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(frame); } }
-  function fire() { if (fired) return; fired = true; toggleTheme(); cord.classList.add('pop'); setTimeout(function () { cord.classList.remove('pop'); }, 700); }
-  bead.addEventListener('pointerdown', function (e) { drag = true; fired = false; ox = e.clientX; oy = e.clientY; ty = 0; tx = 0; try { bead.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); kick(); });
-  bead.addEventListener('pointermove', function (e) { if (!drag) return; ty = e.clientY - oy; tx = e.clientX - ox; if (ty > 38) fire(); });
-  function up() { if (!drag) return; var tap = Math.abs(ty) < 6 && Math.abs(tx) < 6; drag = false; if (tap) { vy = 260; vang = 40; fire(); } kick(); }
-  bead.addEventListener('pointerup', up); bead.addEventListener('pointercancel', up);
-  bead.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vy = 260; vang = 40; fire(); kick(); } });
-  kick();
+  var cord = $('#cord'), bead = $('#bead'), line = $('#cline'), dragging = false, sy = 0, dy = 0;
+  function setPull(y) { dy = y; line.style.transform = 'scaleY(' + (1 + y / 110) + ')'; bead.style.transform = 'translateY(' + y + 'px)'; }
+  function release() { if (!dragging) return; dragging = false; cord.classList.remove('pull'); var fire = dy > 26; line.style.transition = bead.style.transition = 'transform .5s cubic-bezier(.3,1.8,.5,1)'; setPull(0); setTimeout(function () { line.style.transition = bead.style.transition = ''; }, 520); if (fire) toggleTheme(); }
+  bead.addEventListener('pointerdown', function (e) { dragging = true; sy = e.clientY; cord.classList.add('pull'); try { bead.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+  bead.addEventListener('pointermove', function (e) { if (dragging) setPull(Math.max(0, Math.min(60, e.clientY - sy))); });
+  bead.addEventListener('pointerup', function () { if (dragging && dy < 6) { dragging = false; cord.classList.remove('pull'); line.style.transition = bead.style.transition = 'transform .5s cubic-bezier(.3,1.8,.5,1)'; setPull(26); setTimeout(function () { setPull(0); toggleTheme(); }, 120); setTimeout(function () { line.style.transition = bead.style.transition = ''; }, 700); } else release(); });
+  bead.addEventListener('pointercancel', release);
+  bead.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTheme(); } });
 
   /* ---------- notepad role card ---------- */
   var roles = ['Data Analyst', 'Data Quality Bug Hunter', 'Reporting Analyst', 'Website Builder', 'Reel Maker'], ri = 0, rp = $('#role');
