@@ -245,6 +245,22 @@ body.pv-open { overflow: hidden; }
 .ac-note { margin: 16px 0 0; color: var(--mute); min-height: 3em; }
 @media (max-width: 560px) { .ac { padding: 16px; } .ac-plot { gap: 4px; height: 240px; } .ac-names { gap: 4px; } .ac-names span { font-size: 10.5px; } .ac-b b { font-size: 9.5px; } .ac-bars { gap: 2px; } }
 @media (prefers-reduced-motion: reduce) { .ac-b { transition: none !important; } }
+.fc { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+.fc-games { flex-wrap: wrap; border-radius: 22px; }
+.fc-wrap { position: relative; touch-action: pan-y; }
+#fc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+#fc-svg text { fill: var(--mute); font: 600 11px Inter, system-ui, sans-serif; }
+#fc-svg .gl { stroke: var(--line); stroke-width: 1; }
+#fc-svg .ln { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#fc-svg.go .ln { animation: lnDraw 1.4s cubic-bezier(.5,0,.2,1) forwards; animation-delay: var(--d, 0s); }
+#fc-svg .ln.act { stroke-dasharray: 1; }
+@keyframes lnDraw { to { stroke-dashoffset: 0; } }
+#fc-svg .cx { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 4; opacity: .5; }
+#fc-svg .dt { stroke: #fff; stroke-width: 2.5; }
+.fc-tip { position: absolute; z-index: 3; pointer-events: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; box-shadow: var(--shadow); font-size: 12.5px; line-height: 1.5; min-width: 130px; top: 4px; }
+.fc-tip b { display: block; margin-bottom: 2px; } .fc-tip i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--c); } .fc-tip span { float: right; margin-left: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .fc { padding: 16px; } }
+@media (prefers-reduced-motion: reduce) { #fc-svg .ln { stroke-dashoffset: 0 !important; animation: none !important; } }
 .pl-nav { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; all: unset; position: absolute; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 20px; font-weight: 800; transition: transform .25s cubic-bezier(.3,1.6,.5,1); top: calc(50% - 22px); }
 .pl-nav:hover { transform: scale(1.14); } .pl-nav:focus-visible { outline: 3px solid var(--accent); } .pl-nav.p { left: 12px; } .pl-nav.n { right: 12px; }
 .pl-info { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -438,6 +454,13 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <div class="ac-top"><div class="ac-seg" role="group" aria-label="Error measure"><button type="button" data-m="RMSE" aria-pressed="true">RMSE</button><button type="button" data-m="MAPE" aria-pressed="false">MAPE %</button></div><div class="ac-leg" id="ac-leg"></div></div>
       <div class="ac-plot" id="ac-plot"></div>
       <p class="ac-note" id="ac-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">Forecast against actual, month by month</h3><p class="sub rv">Real monthly values for 2025 from the forecast files. Pick a game, then move across the chart.</p>
+    <div class="fc rv" id="fc">
+      <div class="ac-top"><div class="ac-seg fc-games" id="fc-games" role="group" aria-label="Game"></div><div class="ac-leg" id="fc-leg"></div></div>
+      <div class="fc-wrap" id="fc-wrap"><svg id="fc-svg" viewBox="0 0 800 340" role="img" aria-label="Forecast lines against the actual value for 2025"></svg><div class="fc-tip" id="fc-tip" hidden></div></div>
+      <p class="ac-note" id="fc-note" aria-live="polite"></p>
     </div>
 
     <h3 class="sec rv">How it works</h3><p class="sub rv">Five steps from raw reviews to a forecast. Tap a step.</p>
@@ -936,7 +959,7 @@ if __name__ == "__main__":
       top10: [[94.7, 10.4, 'The Witcher 3', 'Average dominance close to 0.9, the highest of the ten.'], [93.7, 18.8, 'Elden Ring', 'Second place, just behind The Witcher 3.'], [84, 86, 'PUBG Mobile', 'Tenth place, still around 0.76.']],
       top5: [[50, 10.7, 'The Witcher 3', 'Holds the top line at about 0.89 for the whole period, with a tiny bump each January.'], [67.8, 67.1, 'Minecraft, January 2025', 'Jumps to about 0.83, then falls straight back to about 0.82.'], [91.6, 80.5, 'Minecraft, late 2025', 'The only line that moves down at the end, slipping to about 0.81.']],
       corr: [[50.4, 11.3, 'Tallest bar', 'Nine games sit just below zero, so for most games sentiment and users barely move together.'], [14, 79.8, 'Strongest negative', 'One game sits near -0.4, the clearest negative link.'], [89.3, 79.8, 'Strongest positive', 'The clearest positive links are around +0.3, one game each.']],
-      minecraft: [[78.9, 13, 'Top path', 'Holds steady until September 2025, then slides down.'], [63.7, 66.2, 'Crossing point', 'The falling red path drops below the flat blue one in August 2025.'], [10.3, 66.2, 'Flat path', 'The blue path stays level for the whole year.']]
+      minecraft: [[78.9, 13, 'ARX forecast', 'The ARX forecast (green) stays flat until September 2025, then slides down.'], [63.7, 66.2, 'Holt meets the actual value', 'The Holt forecast (red) falls to the actual value (flat blue line) in August 2025 and keeps dropping below it.'], [10.3, 66.2, 'Actual value', 'The flat blue line is the actual value, 54.36.']]
     };
     var tour = null, lensOn = false;
     function curFig() { return stage.querySelector('.pl-fig:not(.out-l):not(.out-r)'); }
@@ -1028,6 +1051,45 @@ if __name__ == "__main__":
       function show(gi, k) { var d = D[gi], x = v(d, k); $$('.ac-b', plot).forEach(function (b) { b.classList.remove('on'); }); $$('.ac-b', plot.children[gi])[k].classList.add('on'); note.innerHTML = '<b>' + d[0] + ' · ' + M[k][0] + '</b>: ' + metric + ' ' + fmt(x) + '. ' + (metric === 'RMSE' ? 'RMSE is the typical size of the forecast miss, in the game\'s own units.' : 'MAPE is the typical miss as a percentage of the real value.'); }
       draw();
       try { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { seen = true; draw(); ac.classList.add('shown'); o.disconnect(); } }, { root: pv, threshold: .35 }).observe(ac); } catch (e) { seen = true; draw(); ac.classList.add('shown'); }
+    })();
+    /* monthly forecast vs actual (real data from the *_manual_forecast.csv files) */
+    (function () {
+      var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var G = [
+        ['The Witcher 3', 13.857777777777777, [13.207356946849398, 13.225571934063169, 13.243811661866419, 13.262076163863167, 13.280365473703075, 13.298679625081508, 13.3170186517396, 13.335382587464313, 13.35377146608850, 13.372185321490965, 13.390624187596536, 13.409088098376113], null, [13.404412518301937, 13.436459622068138, 13.468506725834338, 13.500553829600538, 13.532600933366737, 13.564648037132939, 13.596695140899138, 13.628742244665338, 13.660789348431537, 13.692836452197739, 13.724883555963938, 13.756930659730138]],
+        ['Elden Ring', 10.314444444444444, [10.184544386678372, 10.194932573251206, 10.20533123694133, 10.215740388315554, 10.226160037951344, 10.236590196436834, 10.24703087437084, 10.257482082362861, 10.267943831033103, 10.278416131012479, 10.288898992942627, 10.299392427475915], null, [10.248659014361374, 10.25856144363104, 10.268463872900707, 10.278366302170374, 10.28826873144004, 10.298171160709707, 10.308073589979374, 10.31797601924904, 10.327878448518707, 10.337780877788374, 10.347683307058041, 10.357585736327707]],
+        ['Minecraft', 54.357263157894735, [57.015162918614806, 56.82109701455728, 56.62771652512179, 56.43501902951625, 56.243002115498484, 56.051663379346046, 55.8610004258261, 55.671010868165446, 55.48169232802066, 55.293042435448285, 55.10505882887521, 54.917739155069064], [57.20991668096287, 57.20991669406772, 57.209916706080506, 57.20991671709223, 57.209916727186304, 57.209916736439204, 57.20991674492103, 57.20991675269604, 57.20991675982313, 57.10998671450682, 56.948621624526396, 56.80070362632295], [55.732414911030105, 55.53600739960408, 55.33959988817805, 55.143192376752026, 54.946784865325995, 54.75037735389997, 54.55396984247394, 54.357562331047916, 54.161154819621885, 53.964747308195854, 53.76833979676983, 53.5719322853438]],
+        ['Valorant', 19.167777777777776, [18.375259018268856, 18.41727816767196, 18.459390989901948, 18.50159769378262, 18.543898488603308, 18.586293584119908, 18.62878319055592, 18.6713675186035, 18.71404677942449, 18.756821184651475, 18.799690946388832, 18.84265627721378], null, [18.859781844347594, 18.911802589169742, 18.96382333399189, 19.015844078814037, 19.06786482363618, 19.11988556845833, 19.171906313280477, 19.223927058102625, 19.275947802924772, 19.32796854774692, 19.379989292569068, 19.432010037391215]]];
+      var RM = [[.2984, .5534, null], [.0360, .0810, null], [.7394, 1.7329, 2.7914], [.1809, .5786, null]];
+      var S = [['Actual', 'var(--ink)'], ['AR(1)', 'var(--accent)'], ['ARX', 'var(--mint)'], ['Holt', 'var(--pink)']], on = [1, 1, 1, 1], gi = 0, svg = $('#fc-svg'), tip = $('#fc-tip'), wrap = $('#fc-wrap'), note = $('#fc-note'), seen = false, NS = 'http://www.w3.org/2000/svg';
+      var W = 800, H = 340, L = 54, R = 14, T = 14, B = 34;
+      function ser(g) { return [Array(12).fill(g[1]), g[2], g[3], g[4]]; }
+      function sv(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+      $$('.x').length; var gb = $('#fc-games');
+      G.forEach(function (g, i) { var b = el('<button type="button" aria-pressed="' + (i === 0) + '">' + g[0] + '</button>'); b.addEventListener('click', function () { gi = i; $$('button', gb).forEach(function (x, k) { x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); draw(true); }); gb.appendChild(b); });
+      S.forEach(function (m, k) { var b = el('<button type="button" aria-pressed="true" style="--c:' + m[1] + '"><i></i>' + m[0] + '</button>'); b.addEventListener('click', function () { if (k && !ser(G[gi])[k]) return; on[k] = on[k] ? 0 : 1; b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); draw(false); }); $('#fc-leg').appendChild(b); });
+      function draw(anim) {
+        var g = G[gi], ss = ser(g); svg.innerHTML = ''; svg.classList.remove('go');
+        $$('button', $('#fc-leg')).forEach(function (b, k) { b.style.display = (k && !ss[k]) ? 'none' : ''; });
+        var lo = 1e9, hi = -1e9; ss.forEach(function (a, k) { if (a && on[k]) a.forEach(function (x) { lo = Math.min(lo, x); hi = Math.max(hi, x); }); }); if (lo > hi) { lo = 0; hi = 1; }
+        var pad = (hi - lo) * .12 || .1; lo -= pad; hi += pad;
+        function X(i) { return L + i * (W - L - R) / 11; } function Y(v) { return T + (hi - v) / (hi - lo) * (H - T - B); }
+        for (var t = 0; t <= 4; t++) { var v = lo + (hi - lo) * t / 4, y = Y(v); svg.appendChild(sv('line', { class: 'gl', x1: L, x2: W - R, y1: y, y2: y })); var tx = sv('text', { x: L - 8, y: y + 4, 'text-anchor': 'end' }); tx.textContent = v.toFixed(2); svg.appendChild(tx); }
+        MO.forEach(function (m, i) { if (i % 1 === 0) { var tx = sv('text', { x: X(i), y: H - 10, 'text-anchor': 'middle' }); tx.textContent = m; svg.appendChild(tx); } });
+        ss.forEach(function (a, k) { if (!a || !on[k]) return; var d = a.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '); var p = sv('path', { class: 'ln' + (k ? '' : ' act'), d: d, pathLength: 1, stroke: S[k][1] }); if (!k) p.setAttribute('stroke-dasharray', '1'); p.style.setProperty('--d', (k * .18) + 's'); svg.appendChild(p); });
+        var cx = sv('line', { class: 'cx', y1: T, y2: H - B, x1: 0, x2: 0, visibility: 'hidden' }); svg.appendChild(cx); var dots = ss.map(function (a, k) { var c = sv('circle', { class: 'dt', r: 5.5, fill: S[k][1], visibility: 'hidden' }); svg.appendChild(c); return c; });
+        var hit = sv('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' }); svg.appendChild(hit);
+        function move(ev) { var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W, i = Math.max(0, Math.min(11, Math.round((px - L) / ((W - L - R) / 11)))); cx.setAttribute('x1', X(i)); cx.setAttribute('x2', X(i)); cx.setAttribute('visibility', 'visible');
+          var h = '<b>' + MO[i] + ' 2025</b>'; ss.forEach(function (a, k) { if (a && on[k]) { dots[k].setAttribute('cx', X(i)); dots[k].setAttribute('cy', Y(a[i])); dots[k].setAttribute('visibility', 'visible'); h += '<div style="--c:' + S[k][1] + '"><i></i>' + S[k][0] + '<span>' + a[i].toFixed(2) + '</span></div>'; } else dots[k].setAttribute('visibility', 'hidden'); });
+          tip.innerHTML = h; tip.hidden = false; var fx = X(i) / W * r.width, tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(r.width - tw, fx + (fx > r.width * .6 ? -tw - 14 : 14))) + 'px'; }
+        function out() { cx.setAttribute('visibility', 'hidden'); dots.forEach(function (c) { c.setAttribute('visibility', 'hidden'); }); tip.hidden = true; }
+        hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move); hit.addEventListener('pointerleave', out);
+        if (seen) requestAnimationFrame(function () { svg.classList.add('go'); }); else $$('.ln', svg).forEach(function (p) { p.style.strokeDashoffset = 1; });
+        var rm = RM[gi], best = 'Holt', txt = '<b>' + g[0] + ':</b> Holt has the lowest RMSE (' + rm[0].toFixed(2) + ') against AR(1) at ' + rm[1].toFixed(2) + (rm[2] ? ' and ARX at ' + rm[2].toFixed(2) : '') + '. The flat line is the actual value.';
+        note.innerHTML = txt;
+      }
+      draw(false);
+      try { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { seen = true; svg.classList.add('go'); o.disconnect(); } }, { root: pv, threshold: .35 }).observe($('#fc')); } catch (e) { seen = true; svg.classList.add('go'); }
     })();
     /* pipeline */
     var STEPS = [
