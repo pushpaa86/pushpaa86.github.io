@@ -40,6 +40,19 @@ h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.03em; }
 .cord .bead:active { cursor: grabbing; }
 .cord .tip { position: absolute; right: 36px; top: 74px; font: 700 11px var(--f); letter-spacing: .08em; color: var(--mute); white-space: nowrap; opacity: .0; transition: opacity .3s; pointer-events: none; }
 .cord:hover .tip { opacity: 1; }
+/* star pull */
+.cord { width: 64px; height: 210px; }
+.cord .mount { position: absolute; left: 20px; top: 0; width: 24px; height: 10px; border-radius: 0 0 12px 12px; background: linear-gradient(#FFF1B8, #F2C255); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.cord .line { left: 31px; top: 8px; width: 3px; height: calc(100% - 108px); border-radius: 2px; background: linear-gradient(#C98A5A, #A5683C); }
+.cord .bead { left: 0; bottom: 0; width: 64px; height: 124px; border-radius: 0; background: none; box-shadow: none; border: 0; padding: 0; filter: drop-shadow(0 6px 8px rgba(120,80,20,.25)); animation: swing 4s ease-in-out infinite; transform-origin: 50% 0; }
+.cord.pull .bead { animation: none; }
+@keyframes swing { 0%,100% { rotate: -2deg } 50% { rotate: 2deg } }
+.cord .bead:hover svg { filter: brightness(1.06) drop-shadow(0 0 10px rgba(255,225,120,.8)); }
+.cord .tw { animation: tw 2.2s ease-in-out infinite; transform-origin: 32px 60px; } @keyframes tw { 50% { opacity: .35 } }
+.cord .tip { right: 70px; top: 96px; }
+:root[data-theme="dark"] .cord .bead { filter: drop-shadow(0 0 14px rgba(255,225,120,.55)); }
+@media (prefers-reduced-motion: reduce) { .cord .bead, .cord .tw { animation: none; } }
+
 .cord.pull .line, .cord.pull .bead { transition: none; }
 
 /* hero */
@@ -185,7 +198,18 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 <header class="top"><div class="wrap"><a class="logo" href="#home">Pushpanjali<i>.</i></a>
   <nav class="nav" aria-label="Sections"><a href="#home">Home</a><a href="#doors">Work</a><a href="#story">Timeline</a><a href="#contact">Contact</a></nav></div></header>
 
-<div class="cord" id="cord" aria-label="Pull to switch light and dark mode"><div class="line" id="cline"></div><button class="bead" id="bead" type="button" aria-label="Switch between light and dark mode"></button><span class="tip">PULL ME</span></div>
+<div class="cord" id="cord" aria-label="Pull to switch light and dark mode"><div class="line" id="cline"></div><button class="bead" id="bead" type="button" aria-label="Switch between light and dark mode"><svg viewBox="0 0 64 124" width="64" height="124" aria-hidden="true" style="overflow:visible;display:block">
+<defs><radialGradient id="stg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#FFF9D6"/><stop offset=".55" stop-color="#FFE999"/><stop offset="1" stop-color="#F7CB62"/></radialGradient></defs>
+<g class="tw"><path d="M6 36 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#FFF3B0"/><path d="M58 70 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4 -3.4 -3.4 -1.4 3.4 -1.4z" fill="#FFF3B0"/></g>
+<polygon points="32.0,29.0 39.1,44.3 55.8,46.3 43.4,57.7 46.7,74.2 32.0,66.0 17.3,74.2 20.6,57.7 8.2,46.3 24.9,44.3" fill="url(#stg)" stroke="url(#stg)" stroke-width="9" stroke-linejoin="round"/>
+<ellipse cx="24" cy="40" rx="8" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 24 40)"/>
+<circle cx="25" cy="55" r="2.6" fill="#4A2A1E"/><circle cx="39" cy="55" r="2.6" fill="#4A2A1E"/><circle cx="25.8" cy="54" r=".9" fill="#fff"/><circle cx="39.8" cy="54" r=".9" fill="#fff"/>
+<ellipse cx="19.5" cy="61" rx="3.6" ry="2.4" fill="#FF8FA8" opacity=".6"/><ellipse cx="44.5" cy="61" rx="3.6" ry="2.4" fill="#FF8FA8" opacity=".6"/>
+<path d="M29 59 Q32 58 35 59 Q34.5 64.5 32 65 Q29.5 64.5 29 59Z" fill="#E5586E"/>
+<g><path d="M32 22 C20 8 6 14 8 24 C10 32 24 30 32 22Z" fill="#FFE08A" stroke="#F2C255" stroke-width="1"/><path d="M32 22 C44 8 58 14 56 24 C54 32 40 30 32 22Z" fill="#FFE08A" stroke="#F2C255" stroke-width="1"/><path d="M30 24 L16 36 L22 38 L28 32Z" fill="#FFD66B"/><path d="M34 24 L48 36 L42 38 L36 32Z" fill="#FFD66B"/><rect x="27" y="17" width="10" height="10" rx="4" fill="#FFD66B" stroke="#F2C255" stroke-width="1"/></g>
+<g transform="translate(0 -9)"><path d="M32 86 v6" stroke="#E0A63A" stroke-width="2"/><circle cx="32" cy="97" r="5" fill="#FFF6DC" stroke="#EBCB86" stroke-width="1"/>
+<g fill="#fff" stroke="#EDE3F7" stroke-width="1"><circle cx="24" cy="113" r="7"/><circle cx="40" cy="113" r="7"/><circle cx="32" cy="108" r="8"/><rect x="20" y="113" width="24" height="7" rx="3.5"/></g></g>
+</svg></button><span class="mount"></span><span class="tip">PULL THE STAR</span></div>
 
 <main id="home">
 <section class="hero"><div class="wrap">
