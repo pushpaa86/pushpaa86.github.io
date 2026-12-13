@@ -390,6 +390,25 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .st-open { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 99px; background: linear-gradient(90deg, var(--lilac), var(--pink)); color: #2a1a3a; font-weight: 800; text-decoration: none; }
 .st-pr .ac-seg { flex-wrap: wrap; border-radius: 22px; max-width: 100%; } .st-pr .ec-r { grid-template-columns: 160px minmax(0, 1fr) 54px; } @media (max-width: 560px) { .st-pr .ec-r { grid-template-columns: 110px minmax(0, 1fr) 48px; } .st-sz { gap: 8px; } }
 .soc { display: block; text-decoration: none; color: inherit; background: color-mix(in srgb, var(--c) 40%, var(--card)); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); min-width: 0; transition: transform .25s; } .soc:hover, .soc:focus-visible { transform: translateY(-4px); } .soc b { display: block; font-size: 20px; } .soc span { display: block; color: var(--mute); margin: 6px 0 12px; } .soc em { font-style: normal; font-weight: 800; font-size: 13px; overflow-wrap: anywhere; }
+
+/* doors, fluted wood, gold plate and lever, dark room behind, zoom through */
+.door .frame { padding: 11px; background: linear-gradient(165deg, color-mix(in srgb, var(--dc) 22%, #d9d3e6), color-mix(in srgb, var(--dc) 18%, #9d93b6)); box-shadow: 0 26px 40px rgba(60,40,100,.24), inset 0 0 0 3px rgba(255,255,255,.35), inset 0 -6px 14px rgba(0,0,0,.12); }
+.door .glow { inset: 11px; background: radial-gradient(ellipse at 50% 100%, #4a3f73 0, #241e3b 55%, #120f20 100%); box-shadow: inset 0 0 40px rgba(0,0,0,.6); }
+.door .glow::after { background: radial-gradient(ellipse at 50% 100%, rgba(255,214,140,.55), transparent 65%); opacity: .55; }
+.door .leaf { inset: 11px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.09) 0 2px, rgba(255,255,255,.07) 2px 4px, transparent 4px 9px), linear-gradient(160deg, color-mix(in srgb, var(--dc) 92%, #fff), var(--dc) 55%, color-mix(in srgb, var(--dc) 80%, #000)); }
+.door .leaf .pn { display: none; }
+.door:hover .leaf, .door:focus-visible .leaf { transform: rotateY(-24deg); }
+.door .plate { top: 13%; background: linear-gradient(160deg, #FFE9A0, #E8B93C 60%, #C48F1A); color: #4B3508; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.45); }
+.door .knob { right: 9%; top: 55%; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF0B0, #E3B03A 60%, #A87912); box-shadow: 0 2px 5px rgba(0,0,0,.35); }
+.door .knob::before { content: ""; position: absolute; right: 8px; top: 6px; width: 36px; height: 8px; border-radius: 5px; background: linear-gradient(180deg, #FFF0B0, #E3B03A 60%, #A87912); box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+.door .knob::after { content: ""; position: absolute; left: 7px; top: 28px; width: 6px; height: 11px; border-radius: 4px; background: linear-gradient(180deg, #FFF0B0, #C48F1A); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.doors { position: relative; }
+.door.open { z-index: 5; }
+.door.open .frame { z-index: 4; transform: scale(7); transform-origin: 50% 64%; transition: transform 1s cubic-bezier(.65,0,.35,1) .1s; }
+.door.open .leaf { transform: rotateY(-100deg); }
+.doors.zooming .door:not(.open) { opacity: 0; transition: opacity .4s; }
+#doorview.zooming { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .door.open .frame { transform: none; transition: none; } }
 </style>
 </head>
 <body>
@@ -1325,9 +1344,9 @@ if __name__ == "__main__":
     setTimeout(function () { doorview.style.display = 'none'; Object.keys(rooms).forEach(function (r) { rooms[r].classList.toggle('show', r === k); }); current = k; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); try { rooms[k].focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 480);
   }
   function backToDoors() {
-    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); doorview.style.display = ''; $$('.door').forEach(function (d) { d.classList.remove('open'); }); current = null; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' });
+    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open'); }); current = null; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' });
   }
-  $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 750); }); });
+  $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); $('#doorrow').classList.add('zooming'); doorview.classList.add('zooming'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 900); }); });
   document.addEventListener('pointermove', function (e) { $$('.door .pp').forEach(function (p) { var r = p.ownerSVGElement.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = Math.atan2(e.clientY - cy, e.clientX - cx); p.style.transform = 'translate(' + Math.cos(a) * 3 + 'px,' + Math.sin(a) * 3 + 'px)'; }); }, { passive: true });
   $$('.back').forEach(function (b) { b.addEventListener('click', backToDoors); });
 
