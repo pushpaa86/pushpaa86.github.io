@@ -261,6 +261,19 @@ body.pv-open { overflow: hidden; }
 .fc-tip b { display: block; margin-bottom: 2px; } .fc-tip i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--c); } .fc-tip span { float: right; margin-left: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .fc { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { #fc-svg .ln { stroke-dashoffset: 0 !important; animation: none !important; } }
+.dm { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+.dm-sc { font-size: 12px; font-weight: 700; color: var(--mute); }
+.dm-rows { position: relative; height: 440px; }
+.dm-r { position: absolute; left: 0; right: 0; height: 40px; display: grid; grid-template-columns: minmax(96px, 150px) 1fr; align-items: center; gap: 10px; transition: transform .9s cubic-bezier(.65,0,.2,1), opacity .5s; cursor: pointer; }
+.dm-r.out { opacity: 0; pointer-events: none; }
+.dm-n { font-size: 13px; font-weight: 800; text-align: right; text-transform: capitalize; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-t { position: relative; height: 28px; border-radius: 0 10px 10px 0; background: var(--bg2); }
+.dm-b { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 0 10px 10px 0; background: linear-gradient(90deg, var(--lilac), var(--accent)); transition: width .9s cubic-bezier(.2,.9,.25,1.05); display: flex; align-items: center; justify-content: flex-end; }
+.dm-r:nth-child(odd) .dm-b { background: linear-gradient(90deg, var(--pink), var(--accent)); }
+.dm-b b { font-size: 12px; font-weight: 800; color: #fff; padding-right: 9px; font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.dm-r:hover .dm-b, .dm-r.sel .dm-b { filter: brightness(1.1) saturate(1.2); } .dm-r:focus-visible { outline: 3px solid var(--accent); }
+@media (max-width: 560px) { .dm { padding: 16px; } .dm-r { grid-template-columns: 84px 1fr; gap: 6px; } .dm-n { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .dm-r, .dm-b { transition: none !important; } }
 .pl-nav { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; all: unset; position: absolute; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 20px; font-weight: 800; transition: transform .25s cubic-bezier(.3,1.6,.5,1); top: calc(50% - 22px); }
 .pl-nav:hover { transform: scale(1.14); } .pl-nav:focus-visible { outline: 3px solid var(--accent); } .pl-nav.p { left: 12px; } .pl-nav.n { right: 12px; }
 .pl-info { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -447,6 +460,13 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <div class="pl-stage" id="pl-stage"><button class="pl-nav p" id="pl-p" type="button" aria-label="Previous chart">‹</button><button class="pl-nav n" id="pl-n" type="button" aria-label="Next chart">›</button></div>
       <div class="pl-info" id="pl-info" aria-live="polite"></div>
       <div class="pl-th" id="pl-th"></div>
+    </div>
+
+    <h3 class="sec rv">Who dominates? The top 10, live</h3><p class="sub rv">Real dominance scores from <code>Dominance_overall.csv</code> and <code>Dominance_by_year.csv</code>. Switch the view and watch the ranking move.</p>
+    <div class="dm rv" id="dm">
+      <div class="ac-top"><div class="ac-seg" id="dm-seg" role="group" aria-label="Period"></div><span class="dm-sc">Dominance score, 0 to 1</span></div>
+      <div class="dm-rows" id="dm-rows"></div>
+      <p class="ac-note" id="dm-note" aria-live="polite"></p>
     </div>
 
     <h3 class="sec rv">Which forecast was closest?</h3><p class="sub rv">Real error scores from <code>forecast_summary_manual.csv</code>. Lower is better. Hover or tap a bar.</p>
@@ -1025,6 +1045,24 @@ if __name__ == "__main__":
     requestAnimationFrame(loop);
     $('#lb').addEventListener('click', function () { this.classList.remove('on'); });
     go(0, 1, false);
+    /* live top 10 (real data from Dominance_overall.csv and Dominance_by_year.csv) */
+    (function () {
+      var V = {"overall": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8201], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.8031], ["grand theft auto", 0.7886], ["cyberpunk 2077", 0.7719], ["pubg mobile", 0.764]], "2023": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8203], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.8031], ["grand theft auto", 0.7936], ["cyberpunk 2077", 0.7719], ["super mario", 0.769]], "2024": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8204], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.8032], ["grand theft auto", 0.796], ["cyberpunk 2077", 0.7719], ["pubg mobile", 0.768]], "2025": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8196], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.803], ["grand theft auto", 0.7763], ["cyberpunk 2077", 0.7719], ["pubg mobile", 0.7558]]};
+      var K = [['overall', 'Overall'], ['2023', '2023'], ['2024', '2024'], ['2025', '2025']], cur = 'overall', seen = false, rows = $('#dm-rows'), seg = $('#dm-seg'), note = $('#dm-note'), RH = 44, sel = null, map = {};
+      Object.keys(V).forEach(function (k) { V[k].forEach(function (g) { if (!map[g[0]]) { var r = el('<div class="dm-r out" tabindex="0" role="button"><span class="dm-n"></span><span class="dm-t"><span class="dm-b"><b></b></span></span></div>'); $('.dm-n', r).textContent = g[0]; r.addEventListener('click', function () { sel = sel === g[0] ? null : g[0]; show(); }); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); r.click(); } }); r.style.transform = 'translateY(' + (10 * RH) + 'px)'; rows.appendChild(r); map[g[0]] = r; } }); });
+      K.forEach(function (k) { var b = el('<button type="button" aria-pressed="' + (k[0] === cur) + '">' + k[1] + '</button>'); b.addEventListener('click', function () { cur = k[0]; $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); show(); }); seg.appendChild(b); });
+      function show() {
+        var list = V[cur], inSet = {}; list.forEach(function (g, i) { inSet[g[0]] = [i, g[1]]; });
+        Object.keys(map).forEach(function (n) { var r = map[n], d = inSet[n]; r.classList.toggle('out', !d); r.classList.toggle('sel', sel === n); if (d) { r.style.transform = 'translateY(' + (d[0] * RH) + 'px)'; $('.dm-b', r).style.width = seen ? (d[1] * 100) + '%' : '0'; $('b', r).textContent = d[1].toFixed(3); r.setAttribute('aria-label', n + ', rank ' + (d[0] + 1) + ', dominance ' + d[1].toFixed(3)); } else { r.style.transform = 'translateY(' + (10 * RH) + 'px)'; $('.dm-b', r).style.width = '0'; } });
+        var t = list[0], msg;
+        if (sel && inSet[sel]) msg = '<b>' + sel.replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + '</b>: rank ' + (inSet[sel][0] + 1) + ' with a dominance score of ' + inSet[sel][1].toFixed(3) + '.';
+        else if (sel) msg = '<b>' + sel.replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + '</b> is not in the top 10 for this view.';
+        else msg = '<b>The Witcher 3</b> is first in every view (' + t[1].toFixed(3) + ' here), followed by Elden Ring, Minecraft, Valorant and Call of Duty: Warzone. The top nine are the same in 2023, 2024 and 2025. Only tenth place changes: Super Mario in 2023, PUBG Mobile in 2024 and 2025. Click a row to focus on it.';
+        note.innerHTML = msg;
+      }
+      show();
+      try { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { seen = true; show(); o.disconnect(); } }, { root: pv, threshold: .3 }).observe($('#dm')); } catch (e) { seen = true; show(); }
+    })();
     /* model accuracy (real data from forecast_summary_manual.csv) */
     (function () {
       var D = [['The Witcher 3', .5534, 3.9673, null, null, .2984, 1.9996], ['Elden Ring', .0810, .7036, null, null, .0360, .2983], ['Minecraft', 1.7329, 2.9490, 2.7914, 5.1299, .7394, 1.1444], ['Valorant', .5786, 2.9199, null, null, .1809, .8142], ['Call of Duty: Warzone', .5867, 6.1193, null, null, .4328, 4.4730]];
