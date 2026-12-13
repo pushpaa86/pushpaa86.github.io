@@ -452,6 +452,15 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .hp-ol { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); z-index: 5; pointer-events: none; overflow: visible; animation: olOut .7s ease 2.9s forwards; }
 .hp-ol path { fill: none; stroke: url(#hpg); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: olDraw 1.3s cubic-bezier(.5,0,.3,1) forwards; }
 @keyframes olDraw { to { stroke-dashoffset: 0; } } @keyframes olOut { to { opacity: 0; } }
+
+/* plain door: click swings the door open like a real one, nothing else */
+.door.open .frame { transform: none !important; transition: none !important; }
+.door.open { z-index: 1; }
+.doors.zooming .door:not(.open) { opacity: inherit; transition: none; }
+#doorview.zooming { overflow: visible; }
+.door.open .leaf { transform: rotateY(-102deg); transition: transform .85s cubic-bezier(.4,0,.2,1); }
+.door.open .leaf::after { opacity: 0 !important; }
+.doors.back .door.was .frame { animation: none !important; }
 </style>
 </head>
 <body>
@@ -1395,12 +1404,12 @@ if __name__ == "__main__":
   var doorview = $('#doorview'), rooms = {}, current = null;
   ['exp', 'skills', 'projects', 'proof', 'social'].forEach(function (k) { rooms[k] = $('#room-' + k); });
   function show(k) {
-    setTimeout(function () { doorview.style.display = 'none'; Object.keys(rooms).forEach(function (r) { rooms[r].classList.toggle('show', r === k); }); current = k; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); try { rooms[k].focus({ preventScroll: true }); } catch (e) {} }, 0);
+    setTimeout(function () { doorview.style.display = 'none'; Object.keys(rooms).forEach(function (r) { rooms[r].classList.toggle('show', r === k); }); current = k; var dr = $('#doors').getBoundingClientRect(); if (dr.top < 0) { $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); } try { rooms[k].focus({ preventScroll: true }); } catch (e) {} }, 0);
   }
   function backToDoors() {
-    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); var was = current && $('.door[data-room="' + current + '"]'); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open', 'sel'); d.classList.remove('was'); }); $('#doorrow').classList.remove('has-sel'); if (was && !reduce) { was.classList.add('was'); $('#doorrow').classList.add('back'); setTimeout(function () { was.classList.remove('was'); $('#doorrow').classList.remove('back'); }, 1000); } current = null; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' });
+    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); var was = current && $('.door[data-room="' + current + '"]'); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open', 'sel'); d.classList.remove('was'); }); $('#doorrow').classList.remove('has-sel'); if (was && !reduce) { was.classList.add('was'); $('#doorrow').classList.add('back'); setTimeout(function () { was.classList.remove('was'); $('#doorrow').classList.remove('back'); }, 1000); } current = null; var dr = $('#doors').getBoundingClientRect(); if (dr.top < 0) { $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); }
   }
-  $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); $('#doorrow').classList.add('zooming'); doorview.classList.add('zooming'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 900); }); });
+  $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); $('#doorrow').classList.add('zooming'); doorview.classList.add('zooming'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 950); }); });
   document.addEventListener('pointermove', function (e) { $$('.door .pp').forEach(function (p) { var r = p.ownerSVGElement.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = Math.atan2(e.clientY - cy, e.clientX - cx); p.style.transform = 'translate(' + Math.cos(a) * 3 + 'px,' + Math.sin(a) * 3 + 'px)'; }); }, { passive: true });
 
   var DP = { exp: ['Experience', ['Web Development Intern, Tech Debug Technologies', 'Student Representative, University of Hertfordshire', 'Student Mentor, TKR College']], skills: ['Skills', ['Data analysis and statistics', 'SQL and Python', 'Power BI and Excel', 'Visualisation and reporting']], projects: ['Projects', ['MSc dissertation', 'E-commerce, finance, bank and Netflix analyses', 'Two live Shopify websites']], proof: ['Education', ['MSc Data Science and Analytics, University of Hertfordshire', 'B.Tech Computer Science and Engineering', 'Two co-authored papers, certificates and awards']], social: ['Social media', ['YouTube', 'Instagram', 'LinkedIn and GitHub']] };
