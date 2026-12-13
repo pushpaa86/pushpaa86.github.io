@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pushpanjali Mamidakula | Data Analyst</title>
 <meta name="description" content="Portfolio of Pushpanjali Mamidakula, MSc Data Science and Analytics graduate in London. Data quality, reporting and process improvement.">
-<meta name="claude:search" content="A personal portfolio website with a pull-cord light and dark switch, a flipping notepad role card, four friendly clouds that float open into Experience, Skills, Projects and Proof rooms, a timeline and a contact section. Pastel colours. Data analyst in London.">
+<meta name="claude:search" content="A personal portfolio website with a pull-cord light and dark switch, a flipping notepad role card, five 3D doors that swing open into Experience, Skills, Projects, Education and Social media rooms, a timeline and a contact section. Pastel colours. Data analyst in London.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -81,7 +81,7 @@ section.sec { padding: 70px 0; }
 
 /* doors */
 .stage3d { margin-top: 56px; position: relative; }
-.doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); align-items: end; }
+.doors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); align-items: end; }
 .door { all: unset; box-sizing: border-box; cursor: pointer; display: block; text-align: center; perspective: 1100px; position: relative; }
 .door .frame { position: relative; display: block; aspect-ratio: 3 / 5; border-radius: 999px 999px 10px 10px; padding: 9px; background: linear-gradient(160deg, color-mix(in srgb, var(--ink) 70%, var(--dc)), color-mix(in srgb, var(--ink) 40%, var(--dc))); box-shadow: 0 24px 40px rgba(60,40,100,.22), inset 0 0 0 3px rgba(255,255,255,.12); }
 .door .glow { position: absolute; inset: 9px; border-radius: 999px 999px 4px 4px; background: radial-gradient(ellipse at 50% 75%, #FFFBE8 0, #FFE9B8 40%, #FFC98A 75%, #F5A66C 100%); box-shadow: inset 0 0 40px rgba(255,170,90,.6); overflow: hidden; }
@@ -97,28 +97,7 @@ section.sec { padding: 70px 0; }
 .door .floor { display: block; height: 14px; margin: 6px 10% 0; border-radius: 50%; background: radial-gradient(ellipse, rgba(60,40,100,.28), transparent 70%); }
 .door .lbl { display: block; margin-top: 8px; font-weight: 800; font-size: 17px; } .door .lbl small { display: block; font-weight: 600; font-size: 13px; color: var(--mute); }
 
-/* birds (override door look) */
-.doors { align-items: start; }
-.door { perspective: none; }
-.door .svgb { display: block; width: 100%; height: auto; overflow: visible; transition: transform .35s cubic-bezier(.3,1.6,.5,1); animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
-.door:nth-child(2) .svgb { animation-delay: -.8s } .door:nth-child(3) .svgb { animation-delay: -1.6s } .door:nth-child(4) .svgb { animation-delay: -2.4s }
-@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
-.door .shd { fill: rgba(60,40,100,.18); }
-.door .body { filter: drop-shadow(0 8px 10px rgba(60,40,100,.12)); }
-.door:hover .svgb, .door:focus-visible .svgb { animation: none; transform: translateY(-12px) rotate(-3deg) scale(1.04); }
-.door .wing { transform-box: fill-box; transform-origin: 50% 20%; transition: transform .2s; }
-.door:hover .wl { animation: flapl .4s ease-in-out infinite; } .door:hover .wr { animation: flapr .4s ease-in-out infinite; }
-@keyframes flapl { 50% { transform: rotate(-26deg) } } @keyframes flapr { 50% { transform: rotate(26deg) } }
-.door .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
-.door:nth-child(2) .eye { animation-delay: -1s } .door:nth-child(3) .eye { animation-delay: -2s } .door:nth-child(4) .eye { animation-delay: -3s }
-@keyframes blink { 0%,94%,100% { transform: scaleY(1) } 97% { transform: scaleY(.1) } }
-.door.open .svgb { animation: hop .7s cubic-bezier(.3,1.4,.5,1) forwards; }
-@keyframes hop { 0% { transform: translateY(0) scale(1,1) } 12% { transform: translateY(6px) scale(1.08,.9) } 35% { transform: translateY(-46px) scale(1.12) } 100% { transform: translateY(-120px) scale(1.5); opacity: 0 } }
-.door.open .wl { animation: flapl .12s linear infinite; } .door.open .wr { animation: flapr .12s linear infinite; }
-.door .belly { position: absolute; left: 50%; top: 70%; transform: translateX(-50%); background: #FFF3D2; color: #2B2438; font-weight: 800; font-size: clamp(9px, 1.15vw, 14px); letter-spacing: .06em; padding: .5em 1.1em; border-radius: 999px; box-shadow: 0 3px 8px rgba(60,40,100,.18); white-space: nowrap; }
-.door .lbl { margin-top: 6px; } .door .lbl small { margin-top: 0; }
-@media (prefers-reduced-motion: reduce) { .door .svgb, .door .eye, .door .wing { animation: none !important; } }
-.door:nth-child(1) { --dc: var(--sky); } .door:nth-child(2) { --dc: var(--lilac); } .door:nth-child(3) { --dc: var(--mint); } .door:nth-child(4) { --dc: var(--peach); }
+.door:nth-child(1) { --dc: var(--sky); } .door:nth-child(2) { --dc: var(--lilac); } .door:nth-child(3) { --dc: var(--mint); } .door:nth-child(4) { --dc: var(--peach); } .door:nth-child(5) { --dc: var(--butter); }
 .hint { text-align: center; color: var(--mute); font-weight: 600; font-size: 14px; margin-top: 18px; }
 
 /* rooms */
@@ -341,7 +320,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 @media (max-width: 860px) {
   .nav { display: none; }
   .hero .wrap { grid-template-columns: 1fr; text-align: left; } .hero-photo { order: -1; width: min(300px, 70%); }
-  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; }
+  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 34px; } .door:nth-child(5) { grid-column: 1 / -1; width: 50%; justify-self: center; }
   .skills, .tl { grid-template-columns: 1fr; } .sdetail { position: static; } .tl .yr { position: static; } .tl .yr b { font-size: 90px; }
   .sticker.a { left: -8px; } .sticker.b { right: -6px; }
 }
@@ -410,6 +389,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; } .st-grid > div { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; min-width: 0; } .st-grid b { display: block; margin-bottom: 4px; } .st-grid span { color: var(--mute); font-size: 14px; }
 .st-open { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 99px; background: linear-gradient(90deg, var(--lilac), var(--pink)); color: #2a1a3a; font-weight: 800; text-decoration: none; }
 .st-pr .ac-seg { flex-wrap: wrap; border-radius: 22px; max-width: 100%; } .st-pr .ec-r { grid-template-columns: 160px minmax(0, 1fr) 54px; } @media (max-width: 560px) { .st-pr .ec-r { grid-template-columns: 110px minmax(0, 1fr) 48px; } .st-sz { gap: 8px; } }
+.soc { display: block; text-decoration: none; color: inherit; background: color-mix(in srgb, var(--c) 40%, var(--card)); border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); min-width: 0; transition: transform .25s; } .soc:hover, .soc:focus-visible { transform: translateY(-4px); } .soc b { display: block; font-size: 20px; } .soc span { display: block; color: var(--mute); margin: 6px 0 12px; } .soc em { font-style: normal; font-weight: 800; font-size: 13px; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -434,54 +414,33 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 
 <section class="sec" id="doors"><div class="wrap">
   <div id="doorview">
-    <h2>Magic happens behind the clouds</h2>
-    <p class="sub">Four clouds, four realms. Tap one and explore.</p>
+    <h2>Magic happens behind the doors</h2>
+    <p class="sub">Five doors, five rooms. Tap a door to explore.</p>
     <div class="stage3d"><div class="doors" id="doorrow">
-      <button class="door" type="button" data-room="exp" aria-label="Open Experience"><svg class="svgb" viewBox="0 0 200 210" aria-hidden="true">
-<defs><radialGradient id="cg0" gradientUnits="userSpaceOnUse" cx="70" cy="50" r="170"><stop offset="0" stop-color="color-mix(in srgb,var(--dc) 45%,#fff)"/><stop offset=".5" stop-color="var(--dc)"/><stop offset="1" stop-color="color-mix(in srgb,var(--dc) 80%,#6a5a9a)"/></radialGradient></defs>
-<ellipse class="shd" cx="100" cy="200" rx="62" ry="8"/>
-<g class="body"><g fill="color-mix(in srgb,var(--dc) 78%,#6a5a9a)"><circle cx="100" cy="110" r="60"/><circle cx="48" cy="117" r="36"/><circle cx="152" cy="117" r="36"/><circle cx="68" cy="75" r="36"/><circle cx="132" cy="75" r="36"/><circle cx="100" cy="63" r="34"/><circle cx="62" cy="150" r="32"/><circle cx="138" cy="150" r="32"/><circle cx="100" cy="155" r="44"/></g><g fill="url(#cg0)"><circle cx="100" cy="105" r="60"/><circle cx="48" cy="112" r="36"/><circle cx="152" cy="112" r="36"/><circle cx="68" cy="70" r="36"/><circle cx="132" cy="70" r="36"/><circle cx="100" cy="58" r="34"/><circle cx="62" cy="145" r="32"/><circle cx="138" cy="145" r="32"/><circle cx="100" cy="150" r="44"/></g>
-<ellipse cx="70" cy="52" rx="24" ry="10" fill="#fff" opacity=".4" transform="rotate(-30 70 52)"/>
-<ellipse cx="60" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><ellipse cx="140" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><path d="M42 100 C38 8 162 8 158 100" stroke="#5A6FD6" stroke-width="9" fill="none" stroke-linecap="round"/><rect x="28" y="76" width="24" height="40" rx="11" fill="#4658B8"/><rect x="148" y="76" width="24" height="40" rx="11" fill="#4658B8"/><rect x="33" y="84" width="8" height="24" rx="4" fill="#7C8CF0"/><rect x="159" y="84" width="8" height="24" rx="4" fill="#7C8CF0"/><g class="eye"><circle cx="76" cy="92" r="15" fill="#fff"/><circle class="pp" cx="77" cy="94" r="9" fill="#3B2418"/><circle class="pp" cx="77" cy="94" r="4.5" fill="#140B06"/><circle cx="81" cy="89" r="3.5" fill="#fff"/></g><g class="eye"><circle cx="124" cy="92" r="15" fill="#fff"/><circle class="pp" cx="125" cy="94" r="9" fill="#3B2418"/><circle class="pp" cx="125" cy="94" r="4.5" fill="#140B06"/><circle cx="129" cy="89" r="3.5" fill="#fff"/></g><path d="M64 76 Q76 70 88 76" stroke="#2B2438" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M112 76 Q124 70 136 76" stroke="#2B2438" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M90 106 Q100 100 110 106 Q108 120 100 121 Q92 120 90 106Z" fill="#E5586E"/><path d="M94 114 Q100 119 106 114 Q100 124 94 114Z" fill="#FF9AAE"/><g><rect x="68" y="126" width="64" height="26" rx="13" fill="#3A3F6B"/><rect x="72" y="129" width="56" height="10" rx="5" fill="#fff" opacity=".18"/><rect x="82" y="134" width="3" height="11" rx="1.5" fill="#fff"/><rect x="78" y="138" width="11" height="3" rx="1.5" fill="#fff"/><circle cx="114" cy="136" r="3" fill="#FF8FA8"/><circle cx="121" cy="142" r="3" fill="#8FE0B4"/></g></g>
-<g class="wing wl"><circle cx="58" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g><g class="wing wr"><circle cx="142" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g>
-</svg><span class="belly">EXPERIENCE</span><span class="lbl"><small>Where I have worked</small></span></button>
-      <button class="door" type="button" data-room="skills" aria-label="Open Skills"><svg class="svgb" viewBox="0 0 200 210" aria-hidden="true">
-<defs><radialGradient id="cg1" gradientUnits="userSpaceOnUse" cx="70" cy="50" r="170"><stop offset="0" stop-color="color-mix(in srgb,var(--dc) 45%,#fff)"/><stop offset=".5" stop-color="var(--dc)"/><stop offset="1" stop-color="color-mix(in srgb,var(--dc) 80%,#6a5a9a)"/></radialGradient></defs>
-<ellipse class="shd" cx="100" cy="200" rx="62" ry="8"/>
-<g class="body"><g fill="color-mix(in srgb,var(--dc) 78%,#6a5a9a)"><circle cx="100" cy="110" r="60"/><circle cx="48" cy="117" r="36"/><circle cx="152" cy="117" r="36"/><circle cx="68" cy="75" r="36"/><circle cx="132" cy="75" r="36"/><circle cx="100" cy="63" r="34"/><circle cx="62" cy="150" r="32"/><circle cx="138" cy="150" r="32"/><circle cx="100" cy="155" r="44"/></g><g fill="url(#cg1)"><circle cx="100" cy="105" r="60"/><circle cx="48" cy="112" r="36"/><circle cx="152" cy="112" r="36"/><circle cx="68" cy="70" r="36"/><circle cx="132" cy="70" r="36"/><circle cx="100" cy="58" r="34"/><circle cx="62" cy="145" r="32"/><circle cx="138" cy="145" r="32"/><circle cx="100" cy="150" r="44"/></g>
-<ellipse cx="70" cy="52" rx="24" ry="10" fill="#fff" opacity=".4" transform="rotate(-30 70 52)"/>
-<ellipse cx="60" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><ellipse cx="140" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><g fill="none" stroke="#4B3A8C" stroke-width="4"><circle cx="76" cy="92" r="19"/><circle cx="124" cy="92" r="19"/><path d="M95 90 Q100 86 105 90"/><path d="M57 88 L46 82 M143 88 L154 82"/></g><g class="eye"><path d="M64 98 Q76 82 88 98" stroke="#2B2438" stroke-width="5" fill="none" stroke-linecap="round"/></g><g class="eye"><path d="M112 98 Q124 82 136 98" stroke="#2B2438" stroke-width="5" fill="none" stroke-linecap="round"/></g><path d="M92 108 Q100 118 108 108" stroke="#2B2438" stroke-width="4" fill="#E5586E" stroke-linejoin="round"/><g><path d="M62 128 L100 134 L138 128 L138 152 L100 158 L62 152Z" fill="#7B4FC9"/><path d="M100 134 L100 158" stroke="#4B2F8C" stroke-width="3"/><path d="M68 132 L98 137 L98 154 L68 149Z" fill="#F4ECFF"/><path d="M132 132 L102 137 L102 154 L132 149Z" fill="#EADCFF"/><text x="110" y="150" font-size="12" font-weight="800" fill="#7B4FC9" font-family="monospace">&lt;/&gt;</text></g></g>
-<g class="wing wl"><circle cx="58" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g><g class="wing wr"><circle cx="142" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g>
-</svg><span class="belly">SKILLS</span><span class="lbl"><small>Tools I use</small></span></button>
-      <button class="door" type="button" data-room="projects" aria-label="Open Projects"><svg class="svgb" viewBox="0 0 200 210" aria-hidden="true">
-<defs><radialGradient id="cg2" gradientUnits="userSpaceOnUse" cx="70" cy="50" r="170"><stop offset="0" stop-color="color-mix(in srgb,var(--dc) 45%,#fff)"/><stop offset=".5" stop-color="var(--dc)"/><stop offset="1" stop-color="color-mix(in srgb,var(--dc) 80%,#6a5a9a)"/></radialGradient></defs>
-<ellipse class="shd" cx="100" cy="200" rx="62" ry="8"/>
-<g class="body"><g fill="color-mix(in srgb,var(--dc) 78%,#6a5a9a)"><circle cx="100" cy="110" r="60"/><circle cx="48" cy="117" r="36"/><circle cx="152" cy="117" r="36"/><circle cx="68" cy="75" r="36"/><circle cx="132" cy="75" r="36"/><circle cx="100" cy="63" r="34"/><circle cx="62" cy="150" r="32"/><circle cx="138" cy="150" r="32"/><circle cx="100" cy="155" r="44"/></g><g fill="url(#cg2)"><circle cx="100" cy="105" r="60"/><circle cx="48" cy="112" r="36"/><circle cx="152" cy="112" r="36"/><circle cx="68" cy="70" r="36"/><circle cx="132" cy="70" r="36"/><circle cx="100" cy="58" r="34"/><circle cx="62" cy="145" r="32"/><circle cx="138" cy="145" r="32"/><circle cx="100" cy="150" r="44"/></g>
-<ellipse cx="70" cy="52" rx="24" ry="10" fill="#fff" opacity=".4" transform="rotate(-30 70 52)"/>
-<ellipse cx="60" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><ellipse cx="140" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><path d="M100 48 C100 38 100 30 102 22" stroke="#4FA877" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M102 30 C84 18 70 28 76 40 C88 46 100 40 102 30Z" fill="#6FCB9E"/><path d="M102 24 C112 6 138 8 140 20 C134 36 112 38 102 24Z" fill="#8BDDB4"/><g class="eye"><path d="M64 98 Q76 82 88 98" stroke="#2B2438" stroke-width="5" fill="none" stroke-linecap="round"/></g><g class="eye"><path d="M112 98 Q124 82 136 98" stroke="#2B2438" stroke-width="5" fill="none" stroke-linecap="round"/></g><path d="M90 108 Q100 118 110 108" stroke="#2B2438" stroke-width="4" fill="none" stroke-linecap="round"/><g><path d="M70 122 h60 a4 4 0 0 1 4 4 v22 h-68 v-22 a4 4 0 0 1 4 -4z" fill="#8E96A5"/><rect x="74" y="126" width="52" height="18" rx="3" fill="#3A4A44"/><path d="M92 135 h16 M100 128 v14" stroke="#8BDDB4" stroke-width="3" stroke-linecap="round"/><path d="M62 149 h76 l-4 6 h-68z" fill="#6F7685"/></g></g>
-<g class="wing wl"><circle cx="58" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g><g class="wing wr"><circle cx="142" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g>
-</svg><span class="belly">PROJECTS</span><span class="lbl"><small>Things I've built</small></span></button>
-      <button class="door" type="button" data-room="proof" aria-label="Open Proof"><svg class="svgb" viewBox="0 0 200 210" aria-hidden="true">
-<defs><radialGradient id="cg3" gradientUnits="userSpaceOnUse" cx="70" cy="50" r="170"><stop offset="0" stop-color="color-mix(in srgb,var(--dc) 45%,#fff)"/><stop offset=".5" stop-color="var(--dc)"/><stop offset="1" stop-color="color-mix(in srgb,var(--dc) 80%,#6a5a9a)"/></radialGradient></defs>
-<ellipse class="shd" cx="100" cy="200" rx="62" ry="8"/>
-<g class="body"><g fill="color-mix(in srgb,var(--dc) 78%,#6a5a9a)"><circle cx="100" cy="110" r="60"/><circle cx="48" cy="117" r="36"/><circle cx="152" cy="117" r="36"/><circle cx="68" cy="75" r="36"/><circle cx="132" cy="75" r="36"/><circle cx="100" cy="63" r="34"/><circle cx="62" cy="150" r="32"/><circle cx="138" cy="150" r="32"/><circle cx="100" cy="155" r="44"/></g><g fill="url(#cg3)"><circle cx="100" cy="105" r="60"/><circle cx="48" cy="112" r="36"/><circle cx="152" cy="112" r="36"/><circle cx="68" cy="70" r="36"/><circle cx="132" cy="70" r="36"/><circle cx="100" cy="58" r="34"/><circle cx="62" cy="145" r="32"/><circle cx="138" cy="145" r="32"/><circle cx="100" cy="150" r="44"/></g>
-<ellipse cx="70" cy="52" rx="24" ry="10" fill="#fff" opacity=".4" transform="rotate(-30 70 52)"/>
-<ellipse cx="60" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><ellipse cx="140" cy="108" rx="10" ry="7" fill="#FF8FA8" opacity=".4"/><g transform="translate(100 38)"><path d="M-26 6 L-30 -22 L-14 -8 L0 -26 L14 -8 L30 -22 L26 6Z" fill="#FFC93C"/><rect x="-26" y="4" width="52" height="9" rx="4" fill="#F2A81D"/><circle cx="-30" cy="-23" r="5" fill="#FFE08A"/><circle cx="0" cy="-27" r="5" fill="#FFE08A"/><circle cx="30" cy="-23" r="5" fill="#FFE08A"/></g><g class="eye"><circle cx="76" cy="92" r="15" fill="#fff"/><circle class="pp" cx="77" cy="94" r="9" fill="#3B2418"/><circle class="pp" cx="77" cy="94" r="4.5" fill="#140B06"/><circle cx="81" cy="89" r="3.5" fill="#fff"/></g><g class="eye"><path d="M108 96 Q124 80 140 96" stroke="#2B2438" stroke-width="5" fill="none" stroke-linecap="round"/></g><path d="M64 76 Q76 70 88 76" stroke="#2B2438" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M90 106 Q100 100 110 106 Q108 120 100 121 Q92 120 90 106Z" fill="#E5586E"/><path d="M94 114 Q100 119 106 114 Q100 124 94 114Z" fill="#FF9AAE"/><g><path d="M76 120 L100 142 L124 120" stroke="#E8535A" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="144" r="13" fill="#FFC93C"/><circle cx="100" cy="144" r="9" fill="#FFDD72"/><path d="M100 138 l2 4 4 .5 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.5z" fill="#F2A81D"/></g><g transform="translate(156 118)"><path d="M-14 -16 h28 c0 16 -6 26 -14 28 c-8 -2 -14 -12 -14 -28z" fill="#FFC93C"/><path d="M-14 -12 c-10 0 -10 12 0 14 M14 -12 c10 0 10 12 0 14" stroke="#F2A81D" stroke-width="3" fill="none"/><rect x="-3" y="12" width="6" height="8" fill="#F2A81D"/><rect x="-11" y="20" width="22" height="6" rx="3" fill="#B5703A"/><path d="M0 -10 l2 5 5 .6 -4 3.4 1.2 5 -4.2 -2.6 -4.2 2.6 1.2 -5 -4 -3.4 5 -.6z" fill="#fff" opacity=".85"/></g></g>
-<g class="wing wl"><circle cx="58" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g><g class="wing wr"><circle cx="142" cy="138" r="14" fill="color-mix(in srgb,var(--dc) 70%,#fff)"/></g>
-</svg><span class="belly">PROOF</span><span class="lbl"><small>Degrees, papers, certificates</small></span></button>
+      <button class="door" type="button" data-room="exp" aria-label="Open Experience"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">EXPERIENCE</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Experience<small>Where I have worked</small></span></button>
+      <button class="door" type="button" data-room="skills" aria-label="Open Skills"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">SKILLS</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Skills<small>Tools I use</small></span></button>
+      <button class="door" type="button" data-room="projects" aria-label="Open Projects"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">PROJECTS</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Projects<small>Things I've built</small></span></button>
+      <button class="door" type="button" data-room="proof" aria-label="Open Education"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">EDUCATION</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Education<small>Degrees, papers, certificates</small></span></button>
+      <button class="door" type="button" data-room="social" aria-label="Open Social media"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">SOCIAL MEDIA</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Social media<small>Find me online</small></span></button>
     </div></div>
-    <p class="hint">Tap a cloud to explore</p>
+    <p class="hint">Tap a door to explore</p>
   </div>
-  <div class="room" id="room-exp" tabindex="-1"><button class="back" type="button">← Back to the clouds</button><h3 class="t">Experience</h3><p class="rs">Where I have worked.</p>
+  <div class="room" id="room-exp" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Experience</h3><p class="rs">Where I have worked.</p>
     <div class="cards" id="x-work"></div></div>
-  <div class="room" id="room-skills" tabindex="-1"><button class="back" type="button">← Back to the clouds</button><h3 class="t">Skills</h3><p class="rs">Everything here is something I have actually used. Tap one to see where.</p>
+  <div class="room" id="room-skills" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Skills</h3><p class="rs">Everything here is something I have actually used. Tap one to see where.</p>
     <div class="skills"><div><div class="group" style="margin-top:0">Data</div><div class="chips" id="s-d"></div><div class="group">Tools</div><div class="chips" id="s-t"></div><div class="group">How I work</div><div class="chips" id="s-w"></div></div>
     <div class="sdetail" id="sdetail" aria-live="polite"><div class="big" id="sbig">Sq</div><h4 id="sname">SQL</h4><p id="stext"></p></div></div></div>
-  <div class="room" id="room-projects" tabindex="-1"><button class="back" type="button">← Back to the clouds</button><h3 class="t">Projects</h3><p class="rs">Dissertation, analysis, dashboards and websites. Dashboard screenshots are on the way.</p><div class="rail" id="rail"></div></div>
-  <div class="room" id="room-proof" tabindex="-1"><button class="back" type="button">← Back to the clouds</button><h3 class="t">Proof</h3><p class="rs">Degrees, published papers, certificates and awards, from school to now.</p>
+  <div class="room" id="room-projects" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Projects</h3><p class="rs">Dissertation, analysis, dashboards and websites. Dashboard screenshots are on the way.</p><div class="rail" id="rail"></div></div>
+  <div class="room" id="room-proof" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Education</h3><p class="rs">Degrees, published papers, certificates and awards, from school to now.</p>
     <div class="group" style="margin-top:0">Education</div><div class="cards" id="x-edu"></div>
     <div class="group">Publications</div><div class="cards" id="x-pub"></div>
     <div class="group">Certificates and awards</div><div class="proof" id="proof"></div></div>
+  <div class="room" id="room-social" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Social media</h3><p class="rs">Where to find me online.</p>
+    <div class="cards" id="x-social">
+      <a class="soc" href="https://www.linkedin.com/in/pushpanjali-mamidakula" target="_blank" rel="noopener" style="--c:var(--sky)"><b>LinkedIn</b><span>My work history and professional updates.</span><em>linkedin.com/in/pushpanjali-mamidakula ↗</em></a>
+      <a class="soc" href="https://github.com/pushpaa86" target="_blank" rel="noopener" style="--c:var(--lilac)"><b>GitHub</b><span>The code, data and analysis behind my projects.</span><em>github.com/pushpaa86 ↗</em></a>
+      <a class="soc" href="https://www.instagram.com/paluckyscoop/" target="_blank" rel="noopener" style="--c:var(--pink)"><b>Instagram · Pa Lucky Scoop</b><span>Reels and posts from the Pa Lucky Scoop store.</span><em>@paluckyscoop ↗</em></a>
+    </div></div>
 </div></section>
 
 <section class="sec" id="story"><div class="wrap">
@@ -1356,7 +1315,7 @@ if __name__ == "__main__":
 
   /* ---------- doors ---------- */
   var doorview = $('#doorview'), rooms = {}, current = null;
-  ['exp', 'skills', 'projects', 'proof'].forEach(function (k) { rooms[k] = $('#room-' + k); });
+  ['exp', 'skills', 'projects', 'proof', 'social'].forEach(function (k) { rooms[k] = $('#room-' + k); });
   function show(k) {
     var f = $('#flash'); if (!reduce) { f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
     setTimeout(function () { doorview.style.display = 'none'; Object.keys(rooms).forEach(function (r) { rooms[r].classList.toggle('show', r === k); }); current = k; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); try { rooms[k].focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 480);
