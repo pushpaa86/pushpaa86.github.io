@@ -346,6 +346,38 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   .sticker.a { left: -8px; } .sticker.b { right: -6px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+/* ---------- e-commerce showcase ---------- */
+.ec { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+.ec-top { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.ec-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; font-weight: 700; color: var(--mute); } .ec-leg span { display: inline-flex; align-items: center; gap: 7px; }
+.ec-leg i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; background: var(--lilac); } .ec-leg i.ci { height: 2px; background: var(--ink); width: 18px; } .ec-leg i.ov { height: 0; width: 18px; background: none; border-top: 2px dashed var(--accent); border-radius: 0; }
+.ec-rows { display: grid; gap: 10px; }
+.ec-r { display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px; gap: 12px; align-items: center; }
+.ec-n { min-width: 0; font-weight: 800; font-size: 14px; line-height: 1.2; } .ec-n small { display: block; font-weight: 600; font-size: 11.5px; color: var(--mute); }
+.ec-tr { position: relative; height: 26px; border-radius: 9px; background: var(--bg2); }
+.ec-tr .b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 9px; background: var(--c, var(--lilac)); transition: width .9s cubic-bezier(.2,.9,.25,1); }
+.ec-tr .ci { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--ink); opacity: .75; } .ec-tr .ci::before, .ec-tr .ci::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--ink); } .ec-tr .ci::before { left: 0; } .ec-tr .ci::after { right: 0; }
+.ec-tr .ov { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--accent); }
+.ec-v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.ec-ax { display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px; gap: 12px; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--mute); } .ec-ax div { position: relative; height: 14px; } .ec-ax span { position: absolute; translate: -50% 0; }
+.ec-hm-wrap { overflow-x: auto; } .ec-hm { display: grid; grid-template-columns: 84px repeat(6, minmax(92px, 1fr)); gap: 6px; min-width: 700px; }
+.ec-hm .h { font-size: 12px; font-weight: 800; color: var(--mute); display: flex; align-items: flex-end; padding: 0 2px 4px; } .ec-hm .rh { font-size: 13px; font-weight: 800; display: flex; align-items: center; }
+.ec-c { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 14px; padding: 10px 8px; text-align: center; background: var(--cb, var(--bg2)); font-variant-numeric: tabular-nums; transition: transform .2s cubic-bezier(.3,1.5,.5,1), outline-color .2s; outline: 2px solid transparent; }
+.ec-c b { display: block; font-size: 16px; line-height: 1.15; } .ec-c small { display: block; font-size: 11px; font-weight: 600; color: var(--mute); }
+.ec-c:hover, .ec-c.on { transform: scale(1.06); outline-color: var(--accent); } .ec-c:focus-visible { outline: 3px solid var(--accent); }
+.ec-lg { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--mute); } .ec-lg i { flex: 0 0 180px; max-width: 40%; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--pink), var(--bg2), var(--mint)); }
+.ec-line svg { display: block; width: 100%; height: auto; overflow: visible; } .ec-line text { fill: var(--mute); font: 600 11px Inter, system-ui, sans-serif; } .ec-line .gl { stroke: var(--line); stroke-width: 1; } .ec-line .ov { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; }
+.ec-line .ln { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .ec-line .dt { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; cursor: pointer; transition: r .15s; } .ec-line .dt.on { fill: var(--accent); }
+.ec-line .hit { fill: transparent; cursor: pointer; }
+.ec-t { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.ec-in { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ec-in .gt { grid-column: 1 / -1; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--mute); margin-top: 6px; }
+.ec-in label { display: block; font-size: 12px; font-weight: 700; color: var(--mute); margin-bottom: 4px; } .ec-in input { width: 100%; box-sizing: border-box; font: 700 16px var(--f); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); } .ec-in input:focus-visible { outline: 3px solid var(--accent); }
+.ec-res { display: grid; gap: 8px; } .ec-res .k { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; } .ec-res .k span { color: var(--mute); } .ec-res .k b { font-variant-numeric: tabular-nums; }
+.ec-verd { margin-top: 6px; padding: 12px 14px; border-radius: 16px; font-weight: 800; background: color-mix(in srgb, var(--butter) 55%, var(--card)); } .ec-verd.sig { background: color-mix(in srgb, var(--mint) 55%, var(--card)); }
+.ec-nl { position: relative; height: 56px; margin-top: 12px; } .ec-nl .ax { position: absolute; left: 0; right: 0; top: 24px; height: 2px; background: var(--line); } .ec-nl .zero { position: absolute; top: 8px; bottom: 6px; width: 0; border-left: 2px dashed var(--ink); } .ec-nl .rng { position: absolute; top: 20px; height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--lilac) 75%, var(--card)); } .ec-nl .pt { position: absolute; top: 16px; width: 14px; height: 18px; margin-left: -7px; border-radius: 6px; background: var(--accent); } .ec-nl .nb { position: absolute; top: 38px; font-size: 11px; font-weight: 700; color: var(--mute); translate: -50% 0; white-space: nowrap; } .ec-nl .z { position: absolute; top: -2px; font-size: 11px; font-weight: 800; translate: -50% 0; }
+@media (max-width: 860px) { .ec-t { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .ec { padding: 16px; } .ec-r, .ec-ax { grid-template-columns: 96px minmax(0, 1fr) 52px; gap: 8px; } .ec-n { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .ec-tr .b { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -442,6 +474,82 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 </div></section>
 </main>
 <footer>© 2026 Pushpanjali Mamidakula · London</footer>
+
+<div class="pv" id="pv2" role="dialog" aria-modal="true" aria-labelledby="pv2-t" aria-hidden="true">
+  <div class="pv-bar"><button class="x" id="pv2-x" type="button">← Back to projects</button><span class="nm">Analysis · E-commerce conversion</span><div class="sp" aria-hidden="true"><i id="pv2-sp"></i></div></div>
+  <div class="pv-in">
+    <header class="pv-hero rv">
+      <span class="pv-tag">ANALYSIS · SQL · PYTHON</span>
+      <h2 id="pv2-t">E-commerce <em>conversion</em> analysis</h2>
+      <p class="l">I used SQL to compare how often 89,032 shoppers converted across traffic source, device, region, login status and returning-user status, then tested the login gap with a two-proportion z-test. Conversion sits close to 10% almost everywhere, and the one gap I tested is suggestive, not significant.</p>
+      <div class="pv-stats">
+        <div class="pv-stat"><b data-to="89032">0</b><span>users analysed</span></div>
+        <div class="pv-stat"><b data-to="8900">0</b><span>conversions</span></div>
+        <div class="pv-stat"><b>9.996%</b><span>overall conversion rate</span></div>
+        <div class="pv-stat"><b>p = 0.057</b><span>login test, not significant at 5%</span></div>
+      </div>
+    </header>
+
+    <h3 class="sec rv">Where does conversion differ?</h3><p class="sub rv">Pick a split. Each bar is the conversion rate, the thin line is the 95% range for that rate, and the dashed line is the overall 9.996%.</p>
+    <div class="ec rv" id="ec1">
+      <div class="ec-top"><div class="ac-seg" id="ec1-seg" role="group" aria-label="Split"></div><div class="ec-leg"><span><i></i>Conversion rate</span><span><i class="ci"></i>95% range</span><span><i class="ov"></i>Overall</span></div></div>
+      <div class="ec-rows" id="ec1-rows"></div>
+      <div class="ec-ax" aria-hidden="true"><span></span><div id="ec1-ax"></div><span></span></div>
+      <p class="ac-note" id="ec1-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">Device and channel together</h3><p class="sub rv">24 combinations from <code>comparisions.csv</code>. Green is above the overall rate, pink is below. Tap a cell for the counts.</p>
+    <div class="ec rv" id="ec2">
+      <div class="ec-hm-wrap"><div class="ec-hm" id="ec2-hm" role="group" aria-label="Conversion rate by device and traffic source"></div></div>
+      <div class="ec-lg"><span>Below</span><i></i><span>Above overall</span></div>
+      <p class="ac-note" id="ec2-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">Day by day, 1 to 16 February 2021</h3><p class="sub rv">The data covers only 16 days, so this shows day-to-day noise, not a trend. The vertical axis starts at 8.5%.</p>
+    <div class="ec rv ec-line" id="ec3">
+      <svg id="ec3-svg" viewBox="0 0 800 300" role="img" aria-label="Daily conversion rate from 1 to 16 February 2021, between 9.0% and 10.9%"></svg>
+      <p class="ac-note" id="ec3-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">Is the login gap real? Run the test</h3><p class="sub rv">The same two-proportion z-test as <code>login_conversion_significance_test.py</code>. Change the numbers and the result updates.</p>
+    <div class="ec rv" id="ec4">
+      <div class="ec-t">
+        <div class="ec-in">
+          <div class="gt">GROUP A · LOGGED IN</div>
+          <div><label for="t-n1">Users</label><input id="t-n1" type="number" min="1" value="26858" inputmode="numeric"></div>
+          <div><label for="t-c1">Conversions</label><input id="t-c1" type="number" min="0" value="2763" inputmode="numeric"></div>
+          <div class="gt">GROUP B · NOT LOGGED IN</div>
+          <div><label for="t-n2">Users</label><input id="t-n2" type="number" min="1" value="62174" inputmode="numeric"></div>
+          <div><label for="t-c2">Conversions</label><input id="t-c2" type="number" min="0" value="6137" inputmode="numeric"></div>
+        </div>
+        <div>
+          <div class="ec-res" id="ec4-res" aria-live="polite"></div>
+          <div class="ec-nl" id="ec4-nl" aria-hidden="true"></div>
+          <div class="ec-verd" id="ec4-v"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec rv">Data notes</h3><p class="sub rv">What the numbers can and cannot say.</p>
+    <div class="dn rv">
+      <ul>
+        <li><b>Not a randomised experiment.</b> The table has a <code>TVC</code> column described as the test-group identifier, but none of the project files compare test groups. Every comparison is between existing user groups (channel, device, region, login, returning), so the differences are associations, not the effect of a change.</li>
+        <li><b>Small gaps.</b> Channel rates run from 9.68% (Paid Search) to 10.17% (Referrals), under half a point apart. The 95% ranges of neighbouring channels overlap, so the ranking should not be over-read.</li>
+        <li><b>The login test.</b> Logged-in users converted at 10.29% against 9.87%, a lift of 0.42 points (4.22% relative). With p = 0.0571 and a 95% interval from -0.02 to +0.85 points, it is not significant at the 5% level. It is a hypothesis to test properly, for example with a controlled experiment on login prompts.</li>
+        <li><b>Many comparisons.</b> The device-by-channel table has 24 cells, and the smallest, Android with Social Media, has only 616 users. With this many cells, a few extreme-looking ones are expected by chance.</li>
+        <li><b>Short window.</b> The daily file has 16 days, so there is nothing to say about seasonality or trend. Daily rates range from 9.0% to 10.9%.</li>
+        <li><b>Browser language</b> was analysed as well. The README shows it as charts and says the rates were close across language groups, so it is not repeated here.</li>
+        <li><b>How the test was run.</b> The Python script uses the counts from the SQL output, typed in as numbers, rather than reading the table itself.</li>
+      </ul>
+      <p>The full write-up is the <a href="https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis" target="_blank" rel="noopener">README on GitHub ↗</a>.</p>
+    </div>
+
+    <h3 class="sec rv">Files in the project</h3><p class="sub rv">Click a file to read it here. The full repository is on GitHub.</p>
+    <div class="fl rv"><div class="fl-list" id="ec5-list"></div><div class="fl-view" id="ec5-view"></div></div>
+
+    <div class="pv-end rv"><b>Want the whole repository?</b><br><a href="https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis" target="_blank" rel="noopener">Open on GitHub ↗</a></div>
+  </div>
+</div>
 
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-t" aria-hidden="true">
   <div class="pv-bar"><button class="x" id="pv-x" type="button">← Back to projects</button><span class="nm">MSc dissertation · Gaming sentiment and forecasting</span><div class="sp" aria-hidden="true"><i id="pv-sp"></i></div></div>
@@ -925,7 +1033,7 @@ if __name__ == "__main__":
 
   var PR = [
     ['MSc DISSERTATION', 'Sentiment-enhanced forecasting of global gaming companies', 'About 1 million player reviews processed for 50 selected games, turned into monthly sentiment scores, a dominance index and forecasts.', [['Data', '1M+ reviews, 50 games'], ['Models', 'AR(1), ARX'], ['Grade', '76% (Distinction)'], ['Tools', 'Python']], 'https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting', 'GitHub', 'var(--lilac)'],
-    ['ANALYSIS', 'E-commerce A/B test and conversion analysis', 'Conversion by traffic source, device, region and login status, tested with two-proportion z-tests.', [['Method', 'Two-proportion z-tests'], ['Tools', 'Python']], 'https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis', 'GitHub', 'var(--sky)'],
+    ['ANALYSIS', 'E-commerce conversion analysis', '89,032 users compared by traffic source, device, region and login status, with a two-proportion z-test on login (not significant at 5%).', [['Data', '89,032 users'], ['Test', 'z-test, p = 0.057'], ['Tools', 'SQL, Python']], 'https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis', 'GitHub', 'var(--sky)'],
     ['PIPELINE', 'Finance KPI pipeline and stock dashboard', 'A Python pipeline that calculates CAGR, Sharpe ratio and maximum drawdown, feeding a Power BI dashboard.', [['KPIs', 'CAGR, Sharpe, max drawdown'], ['Tools', 'Python, Power BI']], 'https://github.com/pushpaa86/Finance-Dashboard-Stock-Analysis', 'GitHub', 'var(--mint)'],
     ['DASHBOARD', 'UK bank customer analytics', 'A Power BI dashboard on UK bank customer data.', [['Tools', 'Power BI']], 'https://github.com/pushpaa86/UK-Bank-Customer-Analytics-Dashboard', 'GitHub', 'var(--peach)'],
     ['DASHBOARD', 'Netflix movies and TV shows', 'A Power BI dashboard on Netflix content trends.', [['Tools', 'Power BI']], 'https://github.com/pushpaa86/Netflix-Movies-TV-Shows-Analysis-using-Power-BI', 'GitHub', 'var(--pink)'],
@@ -935,7 +1043,7 @@ if __name__ == "__main__":
   function chart(seed, kind) { var s = '<svg viewBox="0 0 100 160" aria-hidden="true"><rect width="100" height="160" fill="none"/>'; for (var i = 0; i < 6; i++) { var h = 20 + ((seed * 37 + i * 29) % 70); s += '<rect x="' + (10 + i * 14) + '" y="' + (110 - h) + '" width="9" height="' + h + '" rx="3" fill="' + (i % 2 ? '#C9B8FF' : '#FF9EC4') + '"/>'; } return s + '<circle cx="30" cy="132" r="9" fill="#A9E5CC"/><rect x="46" y="128" width="42" height="8" rx="4" fill="#A9CCFF"/></svg>'; }
   PR.forEach(function (p, i) {
     var stats = p[3].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('');
-    var full = i === 0, card = el('<article class="pj" style="--c:' + p[6] + '">' + (full ? '<div class="dev cov"><img src="assets/gaming/top10.webp" alt="" loading="lazy"></div>' : '<div class="dev"><span class="soon">SCREENSHOT SOON</span><div class="laptop">' + chart(i + 3) + '</div><div class="phone">' + chart(i + 7) + '</div></div>') + '<span class="tg">' + p[0] + '</span><h4>' + p[1] + '</h4><p>' + p[2] + '</p><div class="stats">' + stats + '</div>' + (full ? '<button class="open" type="button">Explore the full project →</button>' : '<a class="go" href="' + p[4] + '" target="_blank" rel="noopener">Open ' + (p[5] === 'site' ? 'site' : 'on GitHub') + ' ↗</a>') + '</article>'); $('#rail').appendChild(card); if (full) { card.style.cursor = 'pointer'; card.addEventListener('click', function () { window.openGamingProject(); }); }
+    var full = i === 0, hasPv = i === 0 || i === 1, card = el('<article class="pj" style="--c:' + p[6] + '">' + (full ? '<div class="dev cov"><img src="assets/gaming/top10.webp" alt="" loading="lazy"></div>' : '<div class="dev"><span class="soon">SCREENSHOT SOON</span><div class="laptop">' + chart(i + 3) + '</div><div class="phone">' + chart(i + 7) + '</div></div>') + '<span class="tg">' + p[0] + '</span><h4>' + p[1] + '</h4><p>' + p[2] + '</p><div class="stats">' + stats + '</div>' + (hasPv ? '<button class="open" type="button">Explore the full project →</button>' : '<a class="go" href="' + p[4] + '" target="_blank" rel="noopener">Open ' + (p[5] === 'site' ? 'site' : 'on GitHub') + ' ↗</a>') + '</article>'); $('#rail').appendChild(card); if (hasPv) { card.style.cursor = 'pointer'; card.addEventListener('click', function () { (i === 0 ? window.openGamingProject : window.openEcomProject)(); }); }
   });
   var CH = [['2025', 'Deloitte Data Analytics Job Simulation', 'Completed practical tasks in data analysis and forensic technology (Forage).'], ['2023', 'Certified Cyber Warrior', 'HackingFlix Academy.'], ['2022', 'Programming with Python', '6-week training through Internshala, final assessment 80%.'], ['2020', 'GENOS 2020 trivia quiz', 'National-level technical symposium at JNTUH.'], ['2016', '1st place, Chekumuki Science Samburalu', 'Top of the school level, then took part at mandal level.'], ['2016', 'All India Essay Writing Event', 'Honorable Mention, Certificate of Merit.'], ['2014–15', 'SOF International Mathematics Olympiad', 'Took part in the 8th and 9th Olympiads.'], ['2015', 'Robotics Level I', '12-hour theory and practical programme.'], ['2015–16', 'National Hindi exams', 'Samata Hindi Prachar Parishad: 75 in class 8, then 88 and 83 in class 9.']];
   var PC = ['var(--sky)', 'var(--lilac)', 'var(--mint)', 'var(--peach)', 'var(--pink)', 'var(--butter)'];
@@ -1201,6 +1309,108 @@ if __name__ == "__main__":
     function count(n) { if (n.getAttribute('done')) return; n.setAttribute('done', '1'); var to = +n.getAttribute('data-to'), suf = n.getAttribute('data-suf') || '', t = performance.now(); if (reduce) { n.textContent = to + suf; return; } (function tick(now) { var p = Math.min(1, (now - t) / 1300), e = 1 - Math.pow(1 - p, 3); n.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(tick); })(t); }
     function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
     pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
+  })();
+
+  /* ---------- project showcase: e-commerce conversion analysis ---------- */
+  (function () {
+    var GH = 'https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis/blob/main/';
+    var HM = [["Desktop", "Direct", 3529, 389], ["Android", "Email Marketing", 726, 80], ["Desktop", "Referrals", 2647, 290], ["Iphone", "Email Marketing", 1420, 150], ["Iphone", "Referrals", 2647, 278], ["Iphone", "Social Media", 1179, 120], ["Mweb", "Social Media", 3057, 310], ["Desktop", "Organic", 7044, 713], ["Mweb", "Email Marketing", 3554, 357], ["Mweb", "Organic", 17879, 1786], ["Mweb", "Paid Search", 4479, 447], ["Iphone", "Direct", 3622, 361], ["Android", "Direct", 1760, 175], ["Iphone", "Organic", 7271, 721], ["Mweb", "Referrals", 6677, 656], ["Android", "Organic", 3510, 342], ["Desktop", "Social Media", 1287, 125], ["Mweb", "Direct", 8917, 864], ["Android", "Referrals", 1333, 129], ["Desktop", "Paid Search", 1774, 168], ["Desktop", "Email Marketing", 1400, 132], ["Iphone", "Paid Search", 1816, 171], ["Android", "Paid Search", 888, 81], ["Android", "Social Media", 616, 55]], DAILY = [[1, 5395, 577], [2, 5485, 533], [3, 5504, 565], [4, 5703, 582], [5, 5580, 611], [6, 5573, 568], [7, 5540, 533], [8, 5715, 558], [9, 5593, 563], [10, 5551, 531], [11, 5388, 523], [12, 5570, 505], [13, 5546, 499], [14, 5634, 604], [15, 5521, 570], [16, 5734, 578]], FILES = [["SQL", [["overall results.sql", "Total users, conversions and rate", "SELECT\n    COUNT(*) AS users,\n    SUM(conversion) AS conversions,\n    AVG(conversion) * 100 AS conversion_rate\nFROM ab_testing_project.ab_test_data;"], ["comparisions.sql", "Rate by device and traffic source", "SELECT\n    device_type,\n    traffic_source,\n    COUNT(*) AS users,\n    SUM(conversion) AS conversions,\n    AVG(conversion) * 100 AS conversion_rate\nFROM ab_testing_project.ab_test_data\nGROUP BY device_type, traffic_source\nORDER BY conversion_rate DESC;"], ["analyze by region.sql", "Rate by region", "SELECT\n    region,\n    COUNT(*) AS users,\n    SUM(conversion) AS conversions,\n    AVG(conversion) * 100 AS conversion_rate\nFROM ab_testing_project.ab_test_data\nGROUP BY region\nORDER BY conversion_rate DESC;"], ["returning vs non-returning users.sql", "Rate by returning status", "SELECT\n    return_y_n,\n    COUNT(*) AS users,\n    SUM(conversion) AS conversions,\n    AVG(conversion) * 100 AS conversion_rate\nFROM ab_testing_project.ab_test_data\nGROUP BY return_y_n\nORDER BY conversion_rate DESC;"], ["conversion over time.sql", "Rate by day", "SELECT\n    date,\n    COUNT(*) AS users,\n    SUM(conversion) AS conversions,\n    AVG(conversion) * 100 AS conversion_rate\nFROM ab_testing_project.ab_test_data\nGROUP BY date\nORDER BY date;"]]], ["PYTHON", [["login_conversion_significance_test.py", "Two-proportion z-test on login status", "import math\nfrom scipy.stats import norm\n\n# Logged-in users\nlogged_in_users = 26858\nlogged_in_conversions = 2763\n\n# Non-logged-in users\nnon_logged_in_users = 62174\nnon_logged_in_conversions = 6137\n\n# Conversion rates\np1 = logged_in_conversions / logged_in_users\np2 = non_logged_in_conversions / non_logged_in_users\n\n# Difference in conversion rates\ndifference = p1 - p2\n\n# Relative lift\nrelative_lift = difference / p2\n\n# Pooled conversion rate for two-proportion z-test\npooled_rate = (\n    logged_in_conversions + non_logged_in_conversions\n) / (\n    logged_in_users + non_logged_in_users\n)\n\n# Standard error under the null hypothesis\nstandard_error_null = math.sqrt(\n    pooled_rate * (1 - pooled_rate) *\n    (1 / logged_in_users + 1 / non_logged_in_users)\n)\n\n# Z-statistic\nz_statistic = difference / standard_error_null\n\n# Two-sided p-value\np_value = 2 * norm.sf(abs(z_statistic))\n\n# Standard error for confidence interval\nstandard_error_ci = math.sqrt(\n    (p1 * (1 - p1) / logged_in_users) +\n    (p2 * (1 - p2) / non_logged_in_users)\n)\n\n# 95% confidence interval\nz_critical = 1.96\n\nci_lower = difference - z_critical * standard_error_ci\nci_upper = difference + z_critical * standard_error_ci\n\nprint(\"Login Status Conversion Analysis\")\nprint(\"---------------------------------\")\n\nprint(f\"Logged-in conversion rate: {p1 * 100:.4f}%\")\nprint(f\"Non-logged-in conversion rate: {p2 * 100:.4f}%\")\n\nprint(f\"Absolute difference: {difference * 100:.4f} percentage points\")\nprint(f\"Relative lift: {relative_lift * 100:.2f}%\")\n\nprint(f\"Z-statistic: {z_statistic:.4f}\")\nprint(f\"P-value: {p_value:.4f}\")\n\nprint(\n    f\"95% CI for conversion-rate difference: \"\n    f\"{ci_lower * 100:.4f}% to {ci_upper * 100:.4f}%\"\n)\n\nif p_value < 0.05:\n    print(\"\\nConclusion: Statistically significant at the 5% level.\")\nelse:\n    print(\"\\nConclusion: Not statistically significant at the 5% level.\")"]]], ["RESULTS", [["Get the overall result.csv", "Overall result", "users,conversions,conversion_rate\n89032,8900,9.9964"], ["comparisions.csv", "Device by traffic source", "device_type,traffic_source,users,conversions,conversion_rate\nDesktop,Direct,3529,389,11.023\nAndroid,Email Marketing,726,80,11.0193\nDesktop,Referrals,2647,290,10.9558\nIphone,Email Marketing,1420,150,10.5634\nIphone,Referrals,2647,278,10.5025\nIphone,Social Media,1179,120,10.1781\nMweb,Social Media,3057,310,10.1407\nDesktop,Organic,7044,713,10.1221\nMweb,Email Marketing,3554,357,10.045\nMweb,Organic,17879,1786,9.9894\nMweb,Paid Search,4479,447,9.9799\nIphone,Direct,3622,361,9.9669\nAndroid,Direct,1760,175,9.9432\nIphone,Organic,7271,721,9.9161\nMweb,Referrals,6677,656,9.8248\nAndroid,Organic,3510,342,9.7436\nDesktop,Social Media,1287,125,9.7125\nMweb,Direct,8917,864,9.6894\nAndroid,Referrals,1333,129,9.6774\nDesktop,Paid Search,1774,168,9.4701\nDesktop,Email Marketing,1400,132,9.4286\nIphone,Paid Search,1816,171,9.4163\nAndroid,Paid Search,888,81,9.1216\nAndroid,Social Media,616,55,8.9286"], ["Analyzebyregion.csv", "By region", "region,users,conversions,conversion_rate\nSoutheast,13353,1358,10.1700\nSouthwest,13368,1343,10.0464\nWest,30957,3110,10.0462\nNortheast,22416,2212,9.8680\nMidwest,8938,877,9.8120"], ["Analyze returning vs non-returning users.csv", "Returning vs new", "return_y_n,users,conversions,conversion_rate\nn,35695,3626,10.1583\ny,53337,5274,9.8881"], ["Analyze conversion over time.csv", "Daily, 16 days", "date,users,conversions,conversion_rate\n01/02/2021,5395,577,10.6951\n02/02/2021,5485,533,9.7174\n03/02/2021,5504,565,10.2653\n04/02/2021,5703,582,10.2052\n05/02/2021,5580,611,10.9498\n06/02/2021,5573,568,10.1920\n07/02/2021,5540,533,9.6209\n08/02/2021,5715,558,9.7638\n09/02/2021,5593,563,10.0662\n10/02/2021,5551,531,9.5658\n11/02/2021,5388,523,9.7068\n12/02/2021,5570,505,9.0664\n13/02/2021,5546,499,8.9975\n14/02/2021,5634,604,10.7206\n15/02/2021,5521,570,10.3242\n16/02/2021,5734,578,10.0802"]]]];
+    var OV = 8900 / 89032 * 100, pv = $('#pv2'), lastFocus = null;
+    function fmt(n) { return n.toLocaleString('en-GB'); }
+    function pc(x, d) { return x.toFixed(d == null ? 2 : d) + '%'; }
+    function ci(c, n) { var p = c / n, se = Math.sqrt(p * (1 - p) / n); return [(p - 1.96 * se) * 100, (p + 1.96 * se) * 100]; }
+    /* 1. bars by split */
+    var SPL = {
+      'Traffic source': [['Referrals', 13304, 1353], ['Email Marketing', 7100, 719], ['Direct', 17828, 1789], ['Organic', 35704, 3562], ['Social Media', 6139, 610], ['Paid Search', 8957, 867]],
+      'Device': [['Desktop', 17681, 1817], ['iPhone', 17955, 1801], ['Mweb (mobile web)', 44563, 4420], ['Android', 8833, 862]],
+      'Region': [['Southeast', 13353, 1358], ['Southwest', 13368, 1343], ['West', 30957, 3110], ['Northeast', 22416, 2212], ['Midwest', 8938, 877]],
+      'Login status': [['Logged in', 26858, 2763], ['Not logged in', 62174, 6137]],
+      'Returning user': [['New user', 35695, 3626], ['Returning user', 53337, 5274]]
+    };
+    var COL = ['var(--lilac)', 'var(--sky)', 'var(--mint)', 'var(--peach)', 'var(--pink)', 'var(--butter)'], MAXX = 12, split = 'Traffic source';
+    var seg = $('#ec1-seg'), rowsEl = $('#ec1-rows');
+    Object.keys(SPL).forEach(function (k) { var b = el('<button type="button" aria-pressed="false">' + k + '</button>'); b.addEventListener('click', function () { split = k; drawBars(); }); seg.appendChild(b); });
+    var ax = $('#ec1-ax'); [0, 3, 6, 9, 12].forEach(function (v) { ax.appendChild(el('<span style="left:' + (v / MAXX * 100) + '%">' + v + '%</span>')); });
+    function drawBars() {
+      $$('button', seg).forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === split ? 'true' : 'false'); });
+      var d = SPL[split].map(function (x) { return { n: x[0], u: x[1], c: x[2], r: x[2] / x[1] * 100, ci: ci(x[2], x[1]) }; }).sort(function (a, b) { return b.r - a.r; });
+      rowsEl.innerHTML = '';
+      d.forEach(function (x, i) {
+        var r = el('<div class="ec-r"><div class="ec-n">' + x.n + '<small>' + fmt(x.u) + ' users</small></div><div class="ec-tr" style="--c:' + COL[i % 6] + '"><div class="b"></div><div class="ci" style="left:' + (x.ci[0] / MAXX * 100) + '%;width:' + ((x.ci[1] - x.ci[0]) / MAXX * 100) + '%"></div><div class="ov" style="left:' + (OV / MAXX * 100) + '%"></div></div><div class="ec-v">' + pc(x.r) + '</div></div>');
+        rowsEl.appendChild(r); var bar = $('.b', r); if (reduce) bar.style.width = (x.r / MAXX * 100) + '%'; else setTimeout(function () { bar.style.width = (x.r / MAXX * 100) + '%'; }, 40 + i * 60);
+      });
+      var hi = d[0], lo = d[d.length - 1], ov = d.length > 1 && lo.ci[1] >= hi.ci[0];
+      $('#ec1-note').textContent = split + ': highest is ' + hi.n + ' at ' + pc(hi.r) + ', lowest is ' + lo.n + ' at ' + pc(lo.r) + ', a gap of ' + (hi.r - lo.r).toFixed(2) + ' percentage points. ' + (ov ? 'The 95% ranges of the highest and lowest overlap, so this gap could be noise.' : 'The 95% ranges of the highest and lowest do not overlap, but this is still a comparison between existing groups, not an experiment.');
+    }
+    drawBars();
+    /* 2. heatmap */
+    var DEV = ['Desktop', 'Iphone', 'Mweb', 'Android'], SRC = ['Direct', 'Organic', 'Referrals', 'Email Marketing', 'Social Media', 'Paid Search'], hm = $('#ec2-hm'), cells = {};
+    HM.forEach(function (x) { cells[x[0] + '|' + x[1]] = x; });
+    hm.appendChild(el('<div class="h"></div>')); SRC.forEach(function (s) { hm.appendChild(el('<div class="h">' + s + '</div>')); });
+    DEV.forEach(function (dv) {
+      hm.appendChild(el('<div class="rh">' + (dv === 'Iphone' ? 'iPhone' : dv === 'Mweb' ? 'Mweb' : dv) + '</div>'));
+      SRC.forEach(function (s) {
+        var x = cells[dv + '|' + s], r = x[3] / x[2] * 100, dev = (r - OV) / 1.1, k = Math.min(1, Math.abs(dev)) * 70;
+        var b = el('<button class="ec-c" type="button" style="--cb:color-mix(in srgb, ' + (dev >= 0 ? 'var(--mint)' : 'var(--pink)') + ' ' + k.toFixed(0) + '%, var(--card))"><b>' + r.toFixed(2) + '%</b><small>' + fmt(x[2]) + ' users</small></button>');
+        b.addEventListener('click', function () { $$('.ec-c', hm).forEach(function (c) { c.classList.remove('on'); }); b.classList.add('on'); var c = ci(x[3], x[2]); $('#ec2-note').textContent = (dv === 'Iphone' ? 'iPhone' : dv) + ' with ' + s + ': ' + fmt(x[3]) + ' conversions from ' + fmt(x[2]) + ' users (' + pc(r) + '). 95% range ' + pc(c[0]) + ' to ' + pc(c[1]) + (x[2] < 1500 ? '. This is a small group, so treat it with care.' : '.'); });
+        hm.appendChild(b);
+      });
+    });
+    $('#ec2-note').textContent = 'Highest is Desktop with Direct at 11.02% (3,529 users). Lowest is Android with Social Media at 8.93% (616 users). The smallest groups swing the most.';
+    /* 3. daily line */
+    (function () {
+      var svg = $('#ec3-svg'), W = 800, H = 300, L = 46, R = 74, T = 16, B = 40, y0 = 8.5, y1 = 11.5;
+      function X(i) { return L + i * (W - L - R) / (DAILY.length - 1); } function Y(v) { return T + (y1 - v) / (y1 - y0) * (H - T - B); }
+      var s = '', pts = [];
+      [9, 10, 11].forEach(function (v) { s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '%</text>'; });
+      s += '<line class="ov" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(OV) + '" y2="' + Y(OV) + '"/><text x="' + (W - R + 8) + '" y="' + (Y(OV) - 2) + '">overall</text><text x="' + (W - R + 8) + '" y="' + (Y(OV) + 12) + '">9.996%</text>';
+      DAILY.forEach(function (d, i) { var v = d[2] / d[1] * 100; pts.push([X(i), Y(v), v]); s += '<text x="' + X(i) + '" y="' + (H - 16) + '" text-anchor="middle">' + d[0] + '</text>'; });
+      s += '<text x="' + (L + (W - L - R) / 2) + '" y="' + (H - 1) + '" text-anchor="middle">February 2021</text>';
+      s += '<polyline class="ln" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+      DAILY.forEach(function (d, i) { s += '<circle class="dt" data-i="' + i + '" cx="' + pts[i][0].toFixed(1) + '" cy="' + pts[i][1].toFixed(1) + '" r="6"/><circle class="hit" data-i="' + i + '" cx="' + pts[i][0].toFixed(1) + '" cy="' + pts[i][1].toFixed(1) + '" r="16"/>'; });
+      svg.innerHTML = s;
+      function show(i) { $$('.dt', svg).forEach(function (c, k) { c.classList.toggle('on', k === i); }); var d = DAILY[i]; $('#ec3-note').textContent = d[0] + ' February 2021: ' + fmt(d[2]) + ' conversions from ' + fmt(d[1]) + ' users (' + pc(pts[i][2]) + ').'; }
+      $$('.hit', svg).forEach(function (c) { var i = +c.getAttribute('data-i'); c.addEventListener('pointerenter', function () { show(i); }); c.addEventListener('click', function () { show(i); }); });
+      var lo = 0, hi = 0; pts.forEach(function (p, i) { if (p[2] < pts[lo][2]) lo = i; if (p[2] > pts[hi][2]) hi = i; });
+      $('#ec3-note').textContent = 'Highest day: ' + DAILY[hi][0] + ' February at ' + pc(pts[hi][2]) + '. Lowest day: ' + DAILY[lo][0] + ' February at ' + pc(pts[lo][2]) + '. Move over a point for the counts.';
+    })();
+    /* 4. significance test */
+    function ncdf(z) { var t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989422804014327 * Math.exp(-z * z / 2), p = d * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return z > 0 ? 1 - p : p; }
+    function runTest() {
+      var n1 = +$('#t-n1').value, c1 = +$('#t-c1').value, n2 = +$('#t-n2').value, c2 = +$('#t-c2').value, res = $('#ec4-res'), v = $('#ec4-v'), nl = $('#ec4-nl');
+      if (!(n1 > 0 && n2 > 0 && c1 >= 0 && c2 >= 0 && c1 <= n1 && c2 <= n2)) { res.innerHTML = ''; nl.innerHTML = ''; v.className = 'ec-verd'; v.textContent = 'Enter users and conversions, with conversions no larger than users.'; return; }
+      var p1 = c1 / n1, p2 = c2 / n2, d = p1 - p2, pool = (c1 + c2) / (n1 + n2), se0 = Math.sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2)), z = se0 ? d / se0 : 0, p = 2 * (1 - ncdf(Math.abs(z))), se = Math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2), lo = (d - 1.96 * se) * 100, hi = (d + 1.96 * se) * 100;
+      var rows = [['Group A rate', pc(p1 * 100, 4)], ['Group B rate', pc(p2 * 100, 4)], ['Difference', (d * 100).toFixed(4) + ' points'], ['Relative lift', p2 ? (d / p2 * 100).toFixed(2) + '%' : 'n/a'], ['z-statistic', z.toFixed(4)], ['p-value (two-sided)', p.toFixed(4)], ['95% range of the difference', lo.toFixed(4) + ' to ' + (hi >= 0 ? '+' : '') + hi.toFixed(4) + ' points']];
+      res.innerHTML = rows.map(function (r) { return '<div class="k"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
+      var sig = p < .05; v.className = 'ec-verd' + (sig ? ' sig' : ''); v.textContent = sig ? 'Significant at the 5% level (p < 0.05). Even so, this only shows an association between the two groups.' : 'Not significant at the 5% level (p ≥ 0.05). The range includes zero, so the gap could be sampling noise.';
+      var m = Math.max(1, Math.abs(lo) * 1.25, Math.abs(hi) * 1.25), pos = function (x) { return ((x + m) / (2 * m) * 100); };
+      nl.innerHTML = '<div class="ax"></div><div class="zero" style="left:' + pos(0) + '%"></div><div class="z" style="left:' + pos(0) + '%">0</div><div class="rng" style="left:' + pos(lo) + '%;width:' + (pos(hi) - pos(lo)) + '%"></div><div class="pt" style="left:' + pos(d * 100) + '%"></div><div class="nb" style="left:' + pos(d * 100) + '%">' + (d * 100).toFixed(2) + '</div><div class="nb" style="left:' + pos(-m * .85) + '%">difference in points</div>';
+    }
+    $$('#ec4 input').forEach(function (i) { i.addEventListener('input', runTest); }); runTest();
+    /* 5. files */
+    var list = $('#ec5-list'), view = $('#ec5-view'), rows = [];
+    function openFile(name, txt) {
+      rows.forEach(function (r) { r.b.setAttribute('aria-current', r.n === name ? 'true' : 'false'); });
+      view.innerHTML = '<div class="hd"><i></i><i></i><i></i><span></span><a target="_blank" rel="noopener">GitHub ↗</a></div><pre><code></code></pre>';
+      $('span', view).textContent = name; var a = $('a', view); a.href = GH + encodeURIComponent(name); $('code', view).textContent = txt;
+    }
+    FILES.forEach(function (g) {
+      list.appendChild(el('<div class="g">' + g[0] + '</div>'));
+      g[1].forEach(function (f) {
+        var ext = f[0].split('.').pop().toUpperCase(), b = el('<button class="fl-row' + (g[0] === 'RESULTS' ? ' img' : '') + '" type="button"><span class="ic">' + ext + '</span><span class="t"><b></b><span></span></span></button>');
+        $('b', b).textContent = f[0]; $('.t span', b).textContent = f[1]; b.addEventListener('click', function () { openFile(f[0], f[2]); }); list.appendChild(b); rows.push({ n: f[0], b: b });
+      });
+    });
+    openFile(FILES[1][1][0][0], FILES[1][1][0][2]);
+    /* open / close / reveal */
+    function openPv() { lastFocus = document.activeElement; pv.classList.add('on'); pv.setAttribute('aria-hidden', 'false'); document.body.classList.add('pv-open'); pv.scrollTop = 0; setTimeout(function () { $('#pv2-x').focus({ preventScroll: true }); }, 60); revealAll(); drawBars(); }
+    function closePv() { pv.classList.remove('on'); pv.setAttribute('aria-hidden', 'true'); document.body.classList.remove('pv-open'); if (lastFocus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    window.openEcomProject = openPv; $('#pv2-x').addEventListener('click', closePv);
+    document.addEventListener('keydown', function (e) { if (pv.classList.contains('on') && e.key === 'Escape') closePv(); });
+    function count(n) { if (n.getAttribute('done')) return; n.setAttribute('done', '1'); var to = +n.getAttribute('data-to'), t = performance.now(); if (reduce) { n.textContent = fmt(to); return; } (function tick(now) { var p = Math.min(1, (now - t) / 1300), e = 1 - Math.pow(1 - p, 3); n.textContent = fmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(tick); })(t); }
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-to]', e.target).forEach(count); } }); }, { root: pv, threshold: .15 }) : null;
+    function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
+    pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv2-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
   })();
 })();
 </script>
