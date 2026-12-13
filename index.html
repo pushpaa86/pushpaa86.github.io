@@ -1440,7 +1440,7 @@ if __name__ == "__main__":
     setTimeout(function () { doorview.style.display = 'none'; Object.keys(rooms).forEach(function (r) { rooms[r].classList.toggle('show', r === k); }); current = k; var dr = $('#doors').getBoundingClientRect(); if (dr.top < 0) { $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); } try { rooms[k].focus({ preventScroll: true }); } catch (e) {} }, 0);
   }
   function backToDoors() {
-    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); var was = current && $('.door[data-room="' + current + '"]'); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open', 'sel'); d.classList.remove('was'); }); $('#doorrow').classList.remove('has-sel'); if (was && !reduce) { was.classList.add('was'); $('#doorrow').classList.add('back'); setTimeout(function () { was.classList.remove('was'); $('#doorrow').classList.remove('back'); }, 1000); } current = null; var dr = $('#doors').getBoundingClientRect(); if (dr.top < 0) { $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); }
+    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); var was = current && $('.door[data-room="' + current + '"]'); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open', 'sel'); d.classList.remove('was'); }); $('#doorrow').classList.remove('has-sel'); current = null; var dr = $('#doors').getBoundingClientRect(); if (dr.top < 0) { $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); }
   }
   $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); $('#doorrow').classList.add('zooming'); doorview.classList.add('zooming'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 950); }); });
   document.addEventListener('pointermove', function (e) { $$('.door .pp').forEach(function (p) { var r = p.ownerSVGElement.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = Math.atan2(e.clientY - cy, e.clientX - cx); p.style.transform = 'translate(' + Math.cos(a) * 3 + 'px,' + Math.sin(a) * 3 + 'px)'; }); }, { passive: true });
@@ -2096,4 +2096,3 @@ if __name__ == "__main__":
 </script>
 </body>
 </html>
-<!-- build 20:15 -->
