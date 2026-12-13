@@ -430,6 +430,12 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 @media (max-width: 860px) { .door .leaf::after { display: none; } .dpv { display: none; } }
 @media (prefers-reduced-motion: reduce) { .doors.back .door.was .frame { animation: none; } }
 #doorview { padding-bottom: 32px; } .doors { align-items: start; }
+
+/* hero photo builds itself from blocks */
+.arch .blk { position: absolute; inset: 0; z-index: 3; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); pointer-events: none; transition: opacity .5s; }
+.arch .blk i { display: block; background-repeat: no-repeat; opacity: 0; transform: translateY(-140%) scale(.5) rotate(var(--r, 0deg)); animation: blkIn .6s cubic-bezier(.3,1.45,.5,1) var(--d, 0s) forwards; }
+@keyframes blkIn { 60% { opacity: 1; } to { opacity: 1; transform: scale(1.02); } }
+.arch.building > img { opacity: 0; } .arch > img { transition: opacity .4s; }
 </style>
 </head>
 <body>
@@ -1956,6 +1962,23 @@ if __name__ == "__main__":
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-to]', e.target).forEach(count); } }); }, { root: pv, threshold: .15 }) : null;
     function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
     pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv7-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
+  })();
+
+  /* ---------- hero photo: builds from blocks ---------- */
+  (function () {
+    var arch = $('#arch'), img = arch && $('img', arch); if (!img || reduce) return;
+    var C = 6, R = 8, blk = document.createElement('div'); blk.className = 'blk'; blk.setAttribute('aria-hidden', 'true');
+    function start() {
+      arch.classList.add('building');
+      for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+        var i = document.createElement('i'), d = (R - 1 - r) * 0.13 + Math.random() * 0.22 + 0.25;
+        i.style.backgroundImage = 'url("' + img.src + '")'; i.style.backgroundSize = (C * 100) + '% ' + (R * 100) + '%'; i.style.backgroundPosition = (C > 1 ? c / (C - 1) * 100 : 0) + '% ' + (R > 1 ? r / (R - 1) * 100 : 0) + '%';
+        i.style.setProperty('--d', d.toFixed(2) + 's'); i.style.setProperty('--r', (Math.random() * 40 - 20).toFixed(0) + 'deg'); blk.appendChild(i);
+      }
+      arch.appendChild(blk);
+      setTimeout(function () { arch.classList.remove('building'); blk.style.opacity = '0'; setTimeout(function () { if (blk.parentNode) blk.parentNode.removeChild(blk); }, 600); }, (R * 0.13 + 0.25 + 0.22 + 0.6) * 1000 + 250);
+    }
+    if (img.complete) start(); else img.addEventListener('load', start, { once: true });
   })();
 })();
 </script>
