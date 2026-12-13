@@ -274,6 +274,9 @@ body.pv-open { overflow: hidden; }
 .dm-r:hover .dm-b, .dm-r.sel .dm-b { filter: brightness(1.1) saturate(1.2); } .dm-r:focus-visible { outline: 3px solid var(--accent); }
 @media (max-width: 560px) { .dm { padding: 16px; } .dm-r { grid-template-columns: 84px 1fr; gap: 6px; } .dm-n { font-size: 11.5px; } }
 @media (prefers-reduced-motion: reduce) { .dm-r, .dm-b { transition: none !important; } }
+.dn { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px 26px; box-shadow: var(--shadow); }
+.dn ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; } .dn li { color: var(--mute); } .dn li b { color: var(--ink); }
+.dn p { margin: 16px 0 0; font-weight: 700; } .dn a { color: var(--accent); }
 .pl-nav { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; all: unset; position: absolute; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 20px; font-weight: 800; transition: transform .25s cubic-bezier(.3,1.6,.5,1); top: calc(50% - 22px); }
 .pl-nav:hover { transform: scale(1.14); } .pl-nav:focus-visible { outline: 3px solid var(--accent); } .pl-nav.p { left: 12px; } .pl-nav.n { right: 12px; }
 .pl-info { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -422,7 +425,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   <div class="tl"><div class="yr" aria-hidden="true"><b id="tly">2026</b><span id="tlt">MSc finished</span></div><ol id="tlist"></ol></div>
   <div class="nums" id="nums">
     <div class="num"><b data-to="76" data-suf="%">0</b><span>MSc dissertation grade</span></div>
-    <div class="num"><b data-to="200" data-pre="≈" data-suf="K">0</b><span>user reviews analysed</span></div>
+    <div class="num"><b data-to="1" data-suf="M+">0</b><span>user reviews processed</span></div>
     <div class="num"><b data-to="50">0</b><span>games in the dataset</span></div>
     <div class="num"><b data-to="2">0</b><span>co-authored papers</span></div>
     <div class="num"><b data-to="9">0</b><span>certificates and awards</span></div>
@@ -449,7 +452,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <p class="l">I scraped player reviews for 50 popular video games, turned them into a monthly sentiment score, built a dominance index for every game and company, and tested whether sentiment makes the forecasts better.</p>
       <div class="pv-stats">
         <div class="pv-stat"><b data-to="50">0</b><span>video games analysed</span></div>
-        <div class="pv-stat"><b data-to="500" data-suf="k+">0</b><span>reviews scraped</span></div>
+        <div class="pv-stat"><b data-to="1" data-suf="M+">0</b><span>reviews processed</span></div>
         <div class="pv-stat"><b data-to="2" data-suf=" models">0</b><span>AR(1) and ARX compared</span></div>
         <div class="pv-stat"><b data-to="4">0</b><span>inputs to the dominance index</span></div>
       </div>
@@ -481,6 +484,18 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <div class="ac-top"><div class="ac-seg fc-games" id="fc-games" role="group" aria-label="Game"></div><div class="ac-leg" id="fc-leg"></div></div>
       <div class="fc-wrap" id="fc-wrap"><svg id="fc-svg" viewBox="0 0 800 340" role="img" aria-label="Forecast lines against the actual value for 2025"></svg><div class="fc-tip" id="fc-tip" hidden></div></div>
       <p class="ac-note" id="fc-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">Data notes</h3><p class="sub rv">What the numbers can and cannot say.</p>
+    <div class="dn rv">
+      <ul>
+        <li><b>Scale.</b> The processing log counts 1,038,270 reviews across 61 game files. Many files were capped at 10,000 rows, so large games are sampled.</li>
+        <li><b>Games.</b> The study selects 50 games. The data files contain 60 titles, some with near-duplicate names.</li>
+        <li><b>Real months.</b> Real user and revenue values exist for January of 2023, 2024 and 2025. Other months are filled in, so the dominance lines are flat between Januaries.</li>
+        <li><b>Sentiment.</b> 20 games have one single sentiment value for all 36 months, so they are left out of the sentiment correlations. Five games have review dates that could not be read.</li>
+        <li><b>Forecasts.</b> ARX (sentiment added) was tested on Minecraft only, and it did not beat plain AR(1) there. Holt had the lowest error in all five games compared.</li>
+      </ul>
+      <p>All the files are in the <a href="https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting/tree/main/data" target="_blank" rel="noopener">data folder on GitHub ↗</a>.</p>
     </div>
 
     <h3 class="sec rv">How it works</h3><p class="sub rv">Five steps from raw reviews to a forecast. Tap a step.</p>
@@ -907,7 +922,7 @@ if __name__ == "__main__":
   sshow(0);
 
   var PR = [
-    ['MSc DISSERTATION', 'Sentiment-enhanced forecasting of global gaming companies', 'More than 500k player reviews for 50 games, turned into monthly sentiment scores, a dominance index and forecasts.', [['Data', '500k+ reviews, 50 games'], ['Models', 'AR(1), ARX'], ['Grade', '76% (Distinction)'], ['Tools', 'Python']], 'https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting', 'GitHub', 'var(--lilac)'],
+    ['MSc DISSERTATION', 'Sentiment-enhanced forecasting of global gaming companies', 'About 1 million player reviews processed for 50 selected games, turned into monthly sentiment scores, a dominance index and forecasts.', [['Data', '1M+ reviews, 50 games'], ['Models', 'AR(1), ARX'], ['Grade', '76% (Distinction)'], ['Tools', 'Python']], 'https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting', 'GitHub', 'var(--lilac)'],
     ['ANALYSIS', 'E-commerce A/B test and conversion analysis', 'Conversion by traffic source, device, region and login status, tested with two-proportion z-tests.', [['Method', 'Two-proportion z-tests'], ['Tools', 'Python']], 'https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis', 'GitHub', 'var(--sky)'],
     ['PIPELINE', 'Finance KPI pipeline and stock dashboard', 'A Python pipeline that calculates CAGR, Sharpe ratio and maximum drawdown, feeding a Power BI dashboard.', [['KPIs', 'CAGR, Sharpe, max drawdown'], ['Tools', 'Python, Power BI']], 'https://github.com/pushpaa86/Finance-Dashboard-Stock-Analysis', 'GitHub', 'var(--mint)'],
     ['DASHBOARD', 'UK bank customer analytics', 'A Power BI dashboard on UK bank customer data.', [['Tools', 'Power BI']], 'https://github.com/pushpaa86/UK-Bank-Customer-Analytics-Dashboard', 'GitHub', 'var(--peach)'],
@@ -1131,7 +1146,7 @@ if __name__ == "__main__":
     })();
     /* pipeline */
     var STEPS = [
-      ['🕷️', 'Collect', 'Scrape the reviews', 'Scrapers pull player reviews from Steam and Google Play for the games in the study. The scrape reached more than 500k reviews across 50 games.', [['elden_ring_scraper.py'], ['baldures_gate3_steam_scraper.py'], ['append_cod_pubg_reviews_fixed.py']]],
+      ['🕷️', 'Collect', 'Scrape the reviews', 'Scrapers pull player reviews from Steam and Google Play for the games in the study. The processing log counts about 1.04 million reviews, most files capped at 10,000 rows, across the game files.', [['elden_ring_scraper.py'], ['baldures_gate3_steam_scraper.py'], ['append_cod_pubg_reviews_fixed.py']]],
       ['💬', 'Score', 'Turn each review into a number', 'Every review starts at a neutral 5 and moves up or down with strong and mild positive and negative words, emojis, exclamation and question marks, and the user rating when there is one. The result is clamped between 1 and 10. You can try it below.', [['calculate_sentiment_score.py', 'sent']]],
       ['📅', 'Aggregate', 'Roll reviews up by month', 'For each game and each month: the average sentiment and the number of reviews. That gives one clean time series per game.', [['aggregate_monthly_sentiment_allgames.py']]],
       ['👑', 'Dominance', 'Score every game and company', 'Normalised revenue, sentiment, users and IP strength are combined into a dominance score from 0 to 1 for each game and month, then rolled up to company level, including a revenue-weighted version.', [['company_sentiment_dominance_analysis.py', 'dom'], ['company_and_game_summary.py'], ['company analysis.py']]],
