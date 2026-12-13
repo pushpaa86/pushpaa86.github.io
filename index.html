@@ -461,6 +461,28 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .door.open .leaf { transform: rotateY(-102deg); transition: transform .85s cubic-bezier(.4,0,.2,1); }
 .door.open .leaf::after { opacity: 0 !important; }
 .doors.back .door.was .frame { animation: none !important; }
+
+.dt { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); min-width: 0; }
+.dt-leg { display: flex; flex-wrap: wrap; gap: 8px; }
+.dt-leg button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.dt-leg button i { width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
+.dt-leg button[aria-pressed="true"] { background: color-mix(in srgb, var(--k) 22%, var(--card)); border-color: var(--k); }
+.dt-leg button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dt-wrap { position: relative; margin-top: 14px; }
+#dt-svg { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: crosshair; }
+#dt-svg:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+#dt-svg .gl { stroke: var(--line); stroke-width: 1; }
+#dt-svg .tx { fill: var(--mute); font-size: 11px; font-weight: 600; font-family: inherit; }
+#dt-svg .ln { fill: none; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; transition: opacity .25s; }
+#dt-svg .pt { transition: opacity .25s; }
+#dt-svg .cx { stroke: var(--ink); stroke-opacity: .35; stroke-width: 1; stroke-dasharray: 3 3; }
+.dt-tip { position: absolute; top: 6px; z-index: 3; min-width: 190px; max-width: 240px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0,0,0,.14); font-size: 12.5px; color: var(--mute); pointer-events: none; }
+.dt-tip b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 6px; }
+.dt-tip div { display: flex; align-items: center; gap: 7px; justify-content: space-between; padding: 1px 0; }
+.dt-tip div span { display: inline-flex; align-items: center; gap: 6px; }
+.dt-tip div i { width: 8px; height: 8px; border-radius: 50%; background: var(--k); display: inline-block; }
+.dt-tip div strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .dt { padding: 16px; } .dt-tip { position: static; left: auto !important; max-width: none; margin-top: 10px; font-size: 12px; } }
 </style>
 </head>
 <body>
@@ -917,6 +939,13 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <div class="ac-top"><div class="ac-seg" id="dm-seg" role="group" aria-label="Period"></div><span class="dm-sc">Dominance score, 0 to 1</span></div>
       <div class="dm-rows" id="dm-rows"></div>
       <p class="ac-note" id="dm-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">Does dominance move over time? The top 5, live</h3><p class="sub rv">Monthly dominance for the five leaders, January 2023 to December 2025. Hover, tap or use the arrow keys to read a month. Pick a game to isolate it.</p>
+    <div class="dt rv" id="dt">
+      <div class="ac-top"><div class="dt-leg" id="dt-leg" role="group" aria-label="Games"></div><span class="dm-sc">Dominance score</span></div>
+      <div class="dt-wrap" id="dt-wrap"><svg id="dt-svg" viewBox="0 0 800 340" tabindex="0" role="img" aria-label="Line chart of monthly dominance for five games from January 2023 to December 2025. Four lines are almost flat with a small bump each January; Minecraft rises in January 2025 then slides to 0.814 by December 2025."></svg><div class="dt-tip" id="dt-tip" hidden></div></div>
+      <p class="ac-note" id="dt-note">Values were read from the exported chart <code>Dominance_Top5_trends_FIXED.png</code>, to within about 0.0002. The vertical axis starts at 0.81, so small gaps look larger than they are.</p>
     </div>
 
     <h3 class="sec rv">Which forecast was closest?</h3><p class="sub rv">Real error scores from <code>forecast_summary_manual.csv</code>. Lower is better. Hover or tap a bar.</p>
@@ -1525,6 +1554,55 @@ if __name__ == "__main__":
     requestAnimationFrame(loop);
     $('#lb').addEventListener('click', function () { this.classList.remove('on'); });
     go(0, 1, false);
+    /* live dominance over time, top 5 (values read from Dominance_Top5_trends_FIXED.png) */
+    (function () {
+      var D = {"call of duty: warzone":[0.8109,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8109,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.811,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103,0.8103],"elden ring":[0.8822,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8822,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8822,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816,0.8816],"minecraft":[0.8209,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8228,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8292,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8202,0.8165,0.814,0.814],"the witcher 3":[0.8941,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8941,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8941,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932,0.8932],"valorant":[0.819,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.819,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8191,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178,0.8178]};
+      var G = [['the witcher 3', 'The Witcher 3', '#7C5CFF'], ['elden ring', 'Elden Ring', '#E8559C'], ['minecraft', 'Minecraft', '#1F9E74'], ['valorant', 'Valorant', '#2F86E0'], ['call of duty: warzone', 'Call of Duty: Warzone', '#D9822B']];
+      var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var svg = $('#dt-svg'), tip = $('#dt-tip'), wrap = $('#dt-wrap'), leg = $('#dt-leg');
+      if (!svg) return;
+      var W = 800, H = 340, L = 54, R = 14, T = 14, B = 38, LO = 0.808, HI = 0.897, N = 36, sel = null, cur = 24;
+      function X(m) { return L + m * (W - L - R) / (N - 1); }
+      function Y(v) { return T + (HI - v) / (HI - LO) * (H - T - B); }
+      function ml(m) { return MN[m % 12] + ' ' + (2023 + Math.floor(m / 12)); }
+      var h = '';
+      [0.81, 0.83, 0.85, 0.87, 0.89].forEach(function (v) { h += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="tx" x="' + (L - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + v.toFixed(2) + '</text>'; });
+      for (var m = 0; m < N; m += 6) h += '<text class="tx" x="' + X(m).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + MN[m % 12] + " '" + String(2023 + Math.floor(m / 12)).slice(2) + '</text>';
+      G.forEach(function (g, gi) {
+        var pts = D[g[0]].map(function (v, i) { return X(i).toFixed(1) + ',' + Y(v).toFixed(1); }).join(' ');
+        h += '<g class="gg" data-g="' + g[0] + '"><polyline class="ln" points="' + pts + '" stroke="' + g[2] + '"/></g>';
+      });
+      h += '<line class="cx" id="dt-cx" y1="' + T + '" y2="' + (H - B) + '"/><g id="dt-dots"></g>';
+      svg.innerHTML = h;
+      var cx = $('#dt-cx'), dots = $('#dt-dots');
+      G.forEach(function (g) {
+        var b = el('<button type="button" aria-pressed="false" style="--k:' + g[2] + '"><i></i>' + g[1] + '</button>');
+        b.addEventListener('click', function () { sel = sel === g[0] ? null : g[0]; $$('button', leg).forEach(function (x, i) { x.setAttribute('aria-pressed', G[i][0] === sel ? 'true' : 'false'); }); paint(); });
+        leg.appendChild(b);
+      });
+      function paint() {
+        $$('.gg', svg).forEach(function (n) { n.style.opacity = !sel || n.getAttribute('data-g') === sel ? 1 : 0.14; });
+        var x = X(cur); cx.setAttribute('x1', x.toFixed(1)); cx.setAttribute('x2', x.toFixed(1));
+        var dh = '', rows = [];
+        G.forEach(function (g) { var v = D[g[0]][cur], dim = sel && sel !== g[0]; dh += '<circle class="pt" cx="' + x.toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="5" fill="' + g[2] + '" stroke="#fff" stroke-width="2" style="opacity:' + (dim ? 0.14 : 1) + '"/>'; rows.push([g, v]); });
+        dots.innerHTML = dh;
+        rows.sort(function (a, b) { return b[1] - a[1]; });
+        tip.innerHTML = '<b>' + ml(cur) + '</b>' + rows.filter(function (r) { return !sel || r[0][0] === sel; }).map(function (r) { return '<div style="--k:' + r[0][2] + '"><span><i></i>' + r[0][1] + '</span><strong>' + r[1].toFixed(4) + '</strong></div>'; }).join('');
+        tip.hidden = false;
+        var pct = x / W * 100, w = wrap.clientWidth, tw = tip.offsetWidth || 200, px = pct / 100 * w;
+        var left = px + 14; if (left + tw > w) left = px - tw - 14; if (left < 0) left = 0;
+        tip.style.left = left + 'px';
+        svg.setAttribute('aria-valuetext', ml(cur));
+      }
+      function at(e) { var r = svg.getBoundingClientRect(), u = (e.clientX - r.left) / r.width * W; cur = Math.max(0, Math.min(N - 1, Math.round((u - L) / ((W - L - R) / (N - 1))))); paint(); }
+      svg.addEventListener('pointermove', at); svg.addEventListener('pointerdown', at);
+      svg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { cur = Math.max(0, cur - 1); paint(); e.preventDefault(); } else if (e.key === 'ArrowRight') { cur = Math.min(N - 1, cur + 1); paint(); e.preventDefault(); } else if (e.key === 'Home') { cur = 0; paint(); e.preventDefault(); } else if (e.key === 'End') { cur = N - 1; paint(); e.preventDefault(); } });
+      window.addEventListener('resize', paint);
+      paint();
+      /* repaint when the room is shown, since sizes are zero while hidden */
+      var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) { if (es[0].isIntersecting) paint(); }) : null; if (io) io.observe(wrap);
+    })();
+
     /* live top 10 (real data from Dominance_overall.csv and Dominance_by_year.csv) */
     (function () {
       var V = {"overall": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8201], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.8031], ["grand theft auto", 0.7886], ["cyberpunk 2077", 0.7719], ["pubg mobile", 0.764]], "2023": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8203], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.8031], ["grand theft auto", 0.7936], ["cyberpunk 2077", 0.7719], ["super mario", 0.769]], "2024": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8204], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.8032], ["grand theft auto", 0.796], ["cyberpunk 2077", 0.7719], ["pubg mobile", 0.768]], "2025": [["the witcher 3", 0.8934], ["elden ring", 0.8817], ["minecraft", 0.8196], ["valorant", 0.8179], ["call of duty: warzone", 0.8104], ["free fire", 0.806], ["candy crush saga", 0.803], ["grand theft auto", 0.7763], ["cyberpunk 2077", 0.7719], ["pubg mobile", 0.7558]]};
