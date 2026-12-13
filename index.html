@@ -154,6 +154,81 @@ section.sec { padding: 70px 0; }
 .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
 .pf { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); } .pf .yr { font-size: 40px; font-weight: 800; letter-spacing: -.04em; color: color-mix(in srgb, var(--c) 100%, var(--ink) 15%); } .pf h4 { margin: 4px 0 6px; font-size: 17px; } .pf p { margin: 0; color: var(--mute); font-size: 14px; }
 
+
+/* project showcase */
+body.pv-open { overflow: hidden; }
+.pv { position: fixed; inset: 0; z-index: 70; background: var(--bg); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; visibility: hidden; opacity: 0; transform: translateY(40px) scale(.985); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.9,.2,1), visibility 0s .55s; }
+.pv.on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.9,.2,1); }
+.pv-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.pv-bar .x { all: unset; white-space: nowrap; flex: 0 0 auto; cursor: pointer; font-weight: 800; padding: 9px 16px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); } .pv-bar .x:hover { transform: translateX(-3px); } .pv-bar .x:focus-visible { outline: 3px solid var(--accent); }
+.pv-bar .nm { font-weight: 800; font-size: 14px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pv-bar .sp { margin-left: auto; height: 4px; width: min(160px, 28vw); border-radius: 4px; background: var(--line); overflow: hidden; } .pv-bar .sp i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lilac), var(--pink)); }
+.pv-in { width: min(1120px, 100%); margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
+.pv-hero { position: relative; padding: 56px 0 28px; }
+.pv-hero::before { content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; top: -40px; height: 380px; background: radial-gradient(40% 60% at 20% 30%, color-mix(in srgb, var(--lilac) 55%, transparent), transparent 70%), radial-gradient(40% 60% at 80% 20%, color-mix(in srgb, var(--pink) 45%, transparent), transparent 70%), radial-gradient(40% 60% at 55% 80%, color-mix(in srgb, var(--mint) 45%, transparent), transparent 70%); filter: blur(10px); animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(2%, 6%, 0) scale(1.06); } }
+.pv-tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .12em; padding: 7px 14px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); }
+.pv-hero h2 { margin: 16px 0 10px; font-size: clamp(32px, 6vw, 68px); line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; max-width: 18ch; }
+.pv-hero h2 em { font-style: normal; background: linear-gradient(110deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pv-hero p.l { max-width: 62ch; color: var(--mute); font-size: 17px; margin: 0 0 26px; }
+.pv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.pv-stat { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); transition: transform .35s cubic-bezier(.3,1.5,.5,1); } .pv-stat:hover { transform: translateY(-6px) rotate(-1deg); }
+.pv-stat b { display: block; font-size: 38px; letter-spacing: -.04em; line-height: 1; background: linear-gradient(130deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; } .pv-stat span { display: block; margin-top: 6px; font-size: 13px; color: var(--mute); font-weight: 600; }
+.pv h3.sec { margin: 64px 0 6px; font-size: clamp(24px, 3.4vw, 36px); letter-spacing: -.03em; } .pv p.sub { margin: 0 0 20px; color: var(--mute); }
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.9,.2,1); } .rv.in { opacity: 1; transform: none; }
+/* player */
+.pl { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.pl-stage { position: relative; perspective: 1400px; border-radius: 28px; background: linear-gradient(150deg, color-mix(in srgb, var(--lilac) 40%, var(--card)), color-mix(in srgb, var(--mint) 35%, var(--card))); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 18px; min-height: 340px; overflow: hidden; display: grid; }
+.pl-fig { grid-area: 1 / 1; align-self: center; margin: 0; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 18px 40px rgba(60,40,100,.2); cursor: zoom-in; transform-origin: 50% 60%; will-change: transform, opacity, filter; }
+.pl-fig img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.pl-fig.in-r { animation: figInR .75s cubic-bezier(.2,.9,.25,1.05) both; } .pl-fig.in-l { animation: figInL .75s cubic-bezier(.2,.9,.25,1.05) both; }
+.pl-fig.out-l { animation: figOutL .55s cubic-bezier(.5,0,.8,.4) both; pointer-events: none; } .pl-fig.out-r { animation: figOutR .55s cubic-bezier(.5,0,.8,.4) both; pointer-events: none; }
+@keyframes figInR { from { opacity: 0; transform: translate3d(18%, 0, -120px) rotateY(-16deg) scale(.9); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes figInL { from { opacity: 0; transform: translate3d(-18%, 0, -120px) rotateY(16deg) scale(.9); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes figOutL { to { opacity: 0; transform: translate3d(-22%, 0, -160px) rotateY(18deg) scale(.88); filter: blur(8px); } }
+@keyframes figOutR { to { opacity: 0; transform: translate3d(22%, 0, -160px) rotateY(-18deg) scale(.88); filter: blur(8px); } }
+.pl-nav { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; all: unset; position: absolute; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 20px; font-weight: 800; transition: transform .25s cubic-bezier(.3,1.6,.5,1); top: calc(50% - 22px); }
+.pl-nav:hover { transform: scale(1.14); } .pl-nav:focus-visible { outline: 3px solid var(--accent); } .pl-nav.p { left: 12px; } .pl-nav.n { right: 12px; }
+.pl-info { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pl-info .k { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--accent); } .pl-info h4 { margin: 0; font-size: 24px; letter-spacing: -.025em; text-wrap: balance; } .pl-info p { margin: 0; color: var(--mute); } .pl-info .see { font-size: 13px; font-weight: 800; color: var(--ink); }
+.pl-info > * { animation: up .6s cubic-bezier(.2,.9,.2,1) both; } .pl-info > *:nth-child(2) { animation-delay: .05s } .pl-info > *:nth-child(3) { animation-delay: .1s } .pl-info > *:nth-child(4) { animation-delay: .15s } @keyframes up { from { opacity: 0; transform: translateY(14px); } }
+.pl-ctl { display: flex; align-items: center; gap: 10px; margin-top: auto; } .pl-ctl button { all: unset; cursor: pointer; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg2); } .pl-ctl button:hover { background: var(--card); } .pl-ctl button:focus-visible { outline: 3px solid var(--accent); }
+.pl-bar { flex: 1; height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; } .pl-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--lilac), var(--pink)); }
+.pl-th { grid-column: 1 / -1; display: flex; gap: 12px; overflow-x: auto; padding: 4px 4px 10px; scroll-snap-type: x proximity; }
+.pl-th button { all: unset; cursor: pointer; flex: 0 0 auto; width: 112px; scroll-snap-align: center; border-radius: 14px; background: #fff; padding: 4px; border: 2px solid transparent; opacity: .6; box-shadow: var(--shadow); transition: transform .3s cubic-bezier(.3,1.6,.5,1), opacity .3s; } .pl-th button img { display: block; width: 100%; border-radius: 9px; aspect-ratio: 16 / 10; object-fit: cover; } .pl-th button:hover { opacity: 1; transform: translateY(-4px); } .pl-th button[aria-current="true"] { opacity: 1; border-color: var(--accent); transform: translateY(-4px) scale(1.05); } .pl-th button:focus-visible { outline: 3px solid var(--accent); }
+.lb { position: fixed; inset: 0; z-index: 90; background: rgba(20,12,36,.82); display: grid; place-items: center; padding: 20px; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; cursor: zoom-out; } .lb.on { visibility: visible; opacity: 1; transition: opacity .3s; } .lb img { max-width: min(1100px, 100%); max-height: 100%; border-radius: 14px; background: #fff; transform: scale(.92); transition: transform .45s cubic-bezier(.3,1.4,.5,1); } .lb.on img { transform: none; }
+/* pipeline */
+.pp { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.pp::before { content: ""; position: absolute; left: 10%; right: 10%; top: 26px; height: 4px; border-radius: 4px; background: var(--line); } .pp::after { content: ""; position: absolute; left: 10%; top: 26px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lilac), var(--pink)); width: calc(var(--p, 0) * 16%); transition: width .6s cubic-bezier(.3,1.2,.4,1); }
+.pp button { all: unset; cursor: pointer; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-weight: 800; font-size: 13px; } .pp button:focus-visible .d { outline: 3px solid var(--accent); }
+.pp .d { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--line); font-size: 20px; box-shadow: var(--shadow); transition: transform .4s cubic-bezier(.3,1.7,.5,1), background .3s, border-color .3s; } .pp button:hover .d { transform: translateY(-4px); }
+.pp button[aria-selected="true"] .d { background: linear-gradient(140deg, var(--lilac), var(--pink)); border-color: transparent; transform: scale(1.18); animation: pulse 2.4s ease-in-out infinite; } @keyframes pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--lilac) 30%, transparent); } }
+.pp-card { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px; box-shadow: var(--shadow); display: grid; gap: 14px; min-height: 180px; }
+.pp-card > div { animation: up .55s cubic-bezier(.2,.9,.2,1) both; } .pp-card h4 { margin: 0 0 6px; font-size: 22px; } .pp-card p { margin: 0; color: var(--mute); } .pp-card .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; } .pp-card .tools a, .pp-card .tools button { all: unset; cursor: pointer; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 99px; background: var(--bg2); border: 1px solid var(--line); } .pp-card .tools a:hover, .pp-card .tools button:hover { background: var(--card); transform: translateY(-2px); }
+/* scorer */
+.sc { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; padding: 22px; border-radius: 26px; background: linear-gradient(150deg, color-mix(in srgb, var(--mint) 35%, var(--card)), var(--card)); border: 1px solid var(--line); }
+.sc label { font-weight: 800; font-size: 13px; letter-spacing: .06em; } .sc textarea { width: 100%; box-sizing: border-box; margin-top: 8px; min-height: 120px; resize: vertical; border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); padding: 14px; font: 500 16px/1.5 var(--f); } .sc textarea:focus { outline: none; border-color: var(--accent); }
+.sc .ex { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; } .sc .ex button { all: unset; cursor: pointer; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); } .sc .ex button:hover { border-color: var(--accent); } .sc .ex button:focus-visible { outline: 3px solid var(--accent); }
+.sc .scn { font-size: 64px; font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; } .sc .scn small { font-size: 18px; color: var(--mute); letter-spacing: 0; } .sc .lab { font-weight: 800; margin-left: 8px; }
+.sc .gauge { position: relative; height: 14px; border-radius: 14px; margin: 16px 0 6px; background: linear-gradient(90deg, #FF8FA8, #FFD66B 50%, #8FE0B4); } .sc .gauge i { position: absolute; top: -5px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); border: 4px solid var(--ink); left: 0; margin-left: -12px; transition: left .7s cubic-bezier(.3,1.5,.5,1); }
+.sc .scale { display: flex; justify-content: space-between; font-size: 11px; color: var(--mute); font-weight: 700; } .sc ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; } .sc li { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); animation: pop .4s cubic-bezier(.3,1.7,.5,1) both; } .sc li.p { color: #1d7a4d; } .sc li.n { color: #b3354f; } @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+/* files */
+.fl { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px; }
+.fl-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fl-list .g { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--mute); margin: 10px 0 2px; }
+.fl-row { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); min-width: 0; transition: transform .25s cubic-bezier(.3,1.5,.5,1), border-color .2s; } .fl-row:hover { transform: translateX(6px); border-color: var(--accent); } .fl-row:focus-visible { outline: 3px solid var(--accent); } .fl-row[aria-current="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--lilac) 22%, var(--card)); }
+.fl-row .ic { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: color-mix(in srgb, var(--lilac) 50%, var(--card)); } .fl-row.img .ic { background: color-mix(in srgb, var(--mint) 55%, var(--card)); } .fl-row .t { min-width: 0; } .fl-row .t b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fl-row .t span { display: block; font-size: 12px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-view { position: sticky; top: 76px; align-self: start; border-radius: 22px; overflow: hidden; background: #1E1A2E; color: #EDE9FF; box-shadow: var(--shadow); min-width: 0; }
+.fl-view .hd { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #2A2540; font: 700 12px var(--f); } .fl-view .hd i { width: 10px; height: 10px; border-radius: 50%; background: #FF8FA8; } .fl-view .hd i:nth-child(2) { background: #FFD66B; } .fl-view .hd i:nth-child(3) { background: #8FE0B4; } .fl-view .hd span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fl-view .hd a, .fl-view .hd button { all: unset; cursor: pointer; margin-left: auto; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px; background: #3A3358; color: #EDE9FF; white-space: nowrap; } .fl-view .hd a { margin-left: 6px; } .fl-view .hd button { margin-left: auto; }
+.fl-view pre { margin: 0; padding: 16px; max-height: 460px; overflow: auto; font: 12.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 4; } .fl-view pre code { white-space: pre; animation: up .5s both; }
+.fl-view .note { padding: 22px; font-size: 14px; color: #CFC8F2; } .fl-view .note a { color: #FFD66B; font-weight: 800; }
+.pv-end { margin-top: 56px; padding: 30px; border-radius: 28px; text-align: center; background: linear-gradient(135deg, color-mix(in srgb, var(--lilac) 55%, var(--card)), color-mix(in srgb, var(--pink) 40%, var(--card))); } .pv-end a { display: inline-block; margin-top: 10px; font-weight: 800; text-decoration: none; padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--bg); } .pv-end a:hover { transform: translateY(-3px); }
+.pj .open { all: unset; cursor: pointer; font-weight: 800; font-size: 14px; color: var(--accent); } .pj .open:hover { text-decoration: underline; } .pj .open:focus-visible { outline: 3px solid var(--accent); }
+.dev.cov img { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; transition: transform .6s cubic-bezier(.2,.9,.2,1); } .pj:hover .dev.cov img { transform: scale(1.06); }
+@media (max-width: 560px) { .pv-bar .nm { display: none; } .pv-bar .sp { width: 40vw; } }
+@media (max-width: 860px) { .pl, .fl, .sc { grid-template-columns: minmax(0, 1fr); } .fl-view { position: static; } .pp { gap: 4px; } .pp button { font-size: 11px; } .pp .d { width: 44px; height: 44px; } .pp::before, .pp::after { top: 22px; } }
+@media (prefers-reduced-motion: reduce) { .pv, .pv * { animation: none !important; transition-duration: .01ms !important; } .rv { opacity: 1; transform: none; } }
+
 /* timeline */
 .tl { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; margin-top: 44px; }
 .tl .yr { position: sticky; top: 110px; align-self: start; }
@@ -277,6 +352,399 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 </div></section>
 </main>
 <footer>© 2026 Pushpanjali Mamidakula · London</footer>
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-t" aria-hidden="true">
+  <div class="pv-bar"><button class="x" id="pv-x" type="button">← Back to projects</button><span class="nm">MSc dissertation · Gaming sentiment and forecasting</span><div class="sp" aria-hidden="true"><i id="pv-sp"></i></div></div>
+  <div class="pv-in">
+    <header class="pv-hero rv">
+      <span class="pv-tag">MSC DISSERTATION · PYTHON</span>
+      <h2 id="pv-t">Sentiment-enhanced <em>forecasting</em> of global gaming companies</h2>
+      <p class="l">I scraped player reviews for 50 popular video games, turned them into a monthly sentiment score, built a dominance index for every game and company, and tested whether sentiment makes the forecasts better.</p>
+      <div class="pv-stats">
+        <div class="pv-stat"><b data-to="50">0</b><span>video games analysed</span></div>
+        <div class="pv-stat"><b data-to="500" data-suf="k+">0</b><span>reviews scraped</span></div>
+        <div class="pv-stat"><b data-to="2" data-suf=" models">0</b><span>AR(1) and ARX compared</span></div>
+        <div class="pv-stat"><b data-to="4">0</b><span>inputs to the dominance index</span></div>
+      </div>
+    </header>
+
+    <h3 class="sec rv">The results, one by one</h3><p class="sub rv">Use the arrows, swipe, or click a thumbnail. Click a chart to zoom in.</p>
+    <div class="pl rv" id="pl">
+      <div class="pl-stage" id="pl-stage"><button class="pl-nav p" id="pl-p" type="button" aria-label="Previous chart">‹</button><button class="pl-nav n" id="pl-n" type="button" aria-label="Next chart">›</button></div>
+      <div class="pl-info" id="pl-info" aria-live="polite"></div>
+      <div class="pl-th" id="pl-th"></div>
+    </div>
+
+    <h3 class="sec rv">How it works</h3><p class="sub rv">Five steps from raw reviews to a forecast. Tap a step.</p>
+    <div class="rv"><div class="pp" id="pp" role="tablist"></div><div class="pp-card" id="pp-card" aria-live="polite"></div>
+      <div class="sc" id="sc">
+        <div><label for="sc-t">TRY THE SENTIMENT SCORER</label><textarea id="sc-t" spellcheck="false">Amazing game! I love it 🔥 but a bit laggy sometimes</textarea>
+          <div class="ex"><button type="button" data-t="Absolute masterpiece, brilliant story and fun combat 😍">Positive</button><button type="button" data-t="Boring and buggy. Worst update ever 😡">Negative</button><button type="button" data-t="It is ok I guess">Neutral</button></div></div>
+        <div><div class="scn"><span id="sc-n">5.0</span><small> / 10</small><span class="lab" id="sc-l"></span></div><div class="gauge"><i id="sc-g"></i></div><div class="scale"><span>1 negative</span><span>5 neutral</span><span>10 positive</span></div><ul id="sc-b"></ul></div>
+      </div>
+    </div>
+
+    <h3 class="sec rv">Files in the project</h3><p class="sub rv">Click a file to read it here. The full repository is on GitHub if you want to download everything.</p>
+    <div class="fl rv"><div class="fl-list" id="fl-list"></div><div class="fl-view" id="fl-view"></div></div>
+
+    <div class="pv-end rv"><b>Want the whole repository?</b><br><a href="https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting" target="_blank" rel="noopener">Open on GitHub ↗</a></div>
+  </div>
+  <div id="code-store" hidden><script type="text/plain" id="code-sent">def calculate_sentiment_score(review_text, user_score=None):
+    import re
+
+    # Define word categories
+    positive_strong = {"amazing", "excellent", "love", "masterpiece", "incredible", "fantastic", "awesome", "brilliant"}
+    positive_mild = {"good", "fun", "enjoyable", "nice", "cool", "decent", "smooth"}
+    negative_mild = {"boring", "laggy", "buggy", "slow", "average", "ok", "annoying"}
+    negative_strong = {"hate", "terrible", "awful", "trash", "worst", "broken", "crash", "disgusting"}
+
+    # Emoji lists
+    positive_emojis = {"😍", "🔥", "😊", "👍", "🎉", "❤️"}
+    negative_emojis = {"😡", "😭", "👎", "💀", "🤬"}
+
+    # Validate review text
+    if not isinstance(review_text, str) or review_text.strip() == "":
+        return 5.0  # Neutral default
+
+    review_lower = review_text.lower()
+    words = re.findall(r'\w+', review_lower)
+    score = 5  # Neutral base score
+
+    # Keyword-based scoring
+    for word in words:
+        if word in positive_strong:
+            score += 2
+        elif word in positive_mild:
+            score += 1
+        elif word in negative_mild:
+            score -= 1
+        elif word in negative_strong:
+            score -= 2
+
+    # Punctuation impact
+    score += min(review_text.count("!") * 0.1, 1)  # Max +1 from exclamations
+    score -= min(review_text.count("?") * 0.1, 1)  # Max -1 from confusion/frustration
+
+    # Emoji impact
+    for char in review_text:
+        if char in positive_emojis:
+            score += 1
+        elif char in negative_emojis:
+            score -= 1
+
+    # Include user rating if available
+    if user_score is not None:
+        try:
+            user_score = float(user_score)
+            score += (user_score - 5) / 2  # Normalize to sentiment scale
+        except:
+            pass
+
+    # Final clamp between 1 and 10
+    return round(max(1, min(10, score)), 2)
+</script><script type="text/plain" id="code-ar">import pandas as pd, os, numpy as np
+# Path to your manual forecast summary (adjust depending where you saved it)
+SUM_FILE_CANDIDATES = [
+    r"C:\Disertation\processed\Forecasts_manual\forecast_summary_manual.csv",
+    r"C:\Disertation\processed\Forecasts\forecast_summary_manual.csv",
+    r"C:\Disertation\processed\forecast_summary_manual.csv",
+    r"C:\Disertation\processed\Forecasts\forecast_summary_manual.csv"
+]
+sum_file = None
+for p in SUM_FILE_CANDIDATES:
+    if os.path.exists(p):
+        sum_file = p; break
+if sum_file is None:
+    raise FileNotFoundError("Forecast summary CSV not found; please provide its path.")
+
+s = pd.read_csv(sum_file, low_memory=False)
+# Filter valid numeric RMSEs
+s['AR1_RMSE'] = pd.to_numeric(s['AR1_RMSE'], errors='coerce')
+s['ARX_RMSE'] = pd.to_numeric(s['ARX_RMSE'], errors='coerce')
+
+# Count comparisons (only where both available)
+comp = s.dropna(subset=['AR1_RMSE','ARX_RMSE']).copy()
+comp['improved'] = comp['ARX_RMSE'] < comp['AR1_RMSE']
+n_total = len(comp)
+n_improved = comp['improved'].sum()
+pct_improved = 100.0 * n_improved / n_total if n_total>0 else float('nan')
+
+print(f"\nForecast comparison over {n_total} games with both AR1 and ARX RMSEs:")
+print(f"ARX improved over AR1 in {n_improved} games ({pct_improved:.1f}%)")
+
+# Show games where ARX helped the most (largest AR1_RMSE - ARX_RMSE)
+comp['delta'] = comp['AR1_RMSE'] - comp['ARX_RMSE']
+print("\nTop 10 games where ARX (with sentiment) reduced RMSE the most:")
+print(comp.sort_values('delta', ascending=False)[['game','AR1_RMSE','ARX_RMSE','delta']].head(10).to_string(index=False))
+
+# Save
+outdir = r"C:\Disertation\processed\Company_Analysis"
+os.makedirs(outdir, exist_ok=True)
+comp.to_csv(os.path.join(outdir,"forecast_AR1_vs_ARX_comparison.csv"), index=False)
+print("\nSaved comparison to:", outdir)
+</script><script type="text/plain" id="code-dom"># company_sentiment_dominance_analysis.py
+import os
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Try to import scipy for p-values; if not available, continue gracefully
+try:
+    from scipy import stats
+    SCIPY_AVAILABLE = True
+except Exception:
+    SCIPY_AVAILABLE = False
+
+# ---------- CONFIG ----------
+INPUT_CANDIDATES = [
+    r"C:\Disertation\processed\FINAL_with_Dominance_MONTHLY.csv",
+    r"C:\Disertation\processed\FINAL_50games_MONTHLY_INTERPOLATED.csv",
+    r"C:\Disertation\processed\FINAL_50games_merged.csv",
+    r"C:\Disertation\final\pushpa60_SORTED.csv"
+]
+OUT_DIR = r"C:\Disertation\processed\Company_Analysis"
+os.makedirs(OUT_DIR, exist_ok=True)
+
+# Column names (adapt if your files differ)
+GAME_COL = "game_norm"
+COMPANY_COL = "Company"               # present in pushpa60_SORTED.csv / merged file
+DATE_COL = "year_month"               # YYYY-MM or full date
+SENT_COL = "avg_sentiment"
+USERS_COL = "Monthly_Active_Users_Millions"
+REVENUE_COL = "Monthly_Revenue_USD_Millions"
+DOM_COL = "Dominance"
+
+MIN_MONTHS_FOR_CORR = 6  # minimum months to compute correlation
+
+# ---------- Helpers ----------
+def try_load_first(paths):
+    for p in paths:
+        if os.path.exists(p):
+            print("Loading:", p)
+            return pd.read_csv(p, low_memory=False)
+    raise FileNotFoundError(f"None of the input files found. Checked: {paths}")
+
+def to_ym(x):
+    # normalize to YYYY-MM
+    try:
+        return pd.to_datetime(x).strftime("%Y-%m")
+    except Exception:
+        return str(x)[:7]
+
+def pearson_with_p(x, y):
+    # returns r, p (p may be np.nan if scipy not available)
+    if len(x) < 2:
+        return np.nan, np.nan
+    x = np.array(x); y = np.array(y)
+    mask = ~np.isnan(x) & ~np.isnan(y)
+    if mask.sum() < 2:
+        return np.nan, np.nan
+    xr = x[mask]; yr = y[mask]
+    if xr.std() == 0 or yr.std() == 0:
+        return np.nan, np.nan
+    r = np.corrcoef(xr, yr)[0,1]
+    p = np.nan
+    if SCIPY_AVAILABLE:
+        try:
+            p = stats.pearsonr(xr, yr)[1]
+        except Exception:
+            p = np.nan
+    else:
+        # compute t-statistic and p approx using Student t distribution formula if possible
+        try:
+            n = len(xr)
+            t = r * np.sqrt((n-2)/(1-r*r))
+            # can't compute p without CDF; leave as NaN
+            p = np.nan
+        except Exception:
+            p = np.nan
+    return float(r), p
+
+# ---------- Main ----------
+def main():
+    df = try_load_first(INPUT_CANDIDATES)
+
+    # Ensure expected columns exist; try to map alternatives
+    if DATE_COL not in df.columns:
+        for cand in ["Date", "date", "ds", "year_month"]:
+            if cand in df.columns:
+                df[DATE_COL] = df[cand]
+                break
+
+    if GAME_COL not in df.columns:
+        if "Game_Name" in df.columns:
+            df[GAME_COL] = df["Game_Name"].str.lower().str.strip()
+        elif "game" in df.columns:
+            df[GAME_COL] = df["game"].str.lower().str.strip()
+        else:
+            raise KeyError("No game name column found. Expected 'game_norm' or 'Game_Name' or 'game'.")
+
+    # company column mapping: if missing, try to load from other candidate file
+    if COMPANY_COL not in df.columns:
+        # try loading pushpa60_SORTED if present
+        fallback = r"C:\Disertation\final\pushpa60_SORTED.csv"
+        if os.path.exists(fallback):
+            meta = pd.read_csv(fallback, low_memory=False)
+            if 'Game_Name' in meta.columns and 'Company' in meta.columns:
+                meta['game_norm'] = meta['Game_Name'].str.lower().str.strip()
+                mapping = meta.set_index('game_norm')['Company'].to_dict()
+                df[COMPANY_COL] = df[GAME_COL].map(mapping)
+                print("Mapped Company from pushpa60_SORTED.csv")
+    # normalize date to ym
+    df[DATE_COL] = df[DATE_COL].astype(str).apply(to_ym)
+
+    # normalize game names lower
+    df[GAME_COL] = df[GAME_COL].astype(str).str.lower().str.strip()
+
+    # Ensure numeric cols exist
+    for col in [SENT_COL, USERS_COL, REVENUE_COL, DOM_COL]:
+        if col not in df.columns:
+            df[col] = np.nan
+
+    # ---------- Per-game sentiment vs users correlation ----------
+    games = sorted(df[GAME_COL].unique())
+    corr_rows = []
+    lag_corr_rows = []
+    for g in games:
+        sub = df[df[GAME_COL] == g].sort_values(DATE_COL)
+        # need at least MIN_MONTHS_FOR_CORR rows
+        if len(sub) < MIN_MONTHS_FOR_CORR:
+            continue
+        # direct correlation: sentiment vs users (same month)
+        r, p = pearson_with_p(sub[SENT_COL].values, sub[USERS_COL].values)
+        corr_rows.append({
+            'game': g, 'n_months': len(sub), 'pearson_r': r, 'pearson_p': p,
+            'sent_mean': float(np.nanmean(sub[SENT_COL])),
+            'users_mean': float(np.nanmean(sub[USERS_COL]))
+        })
+        # lagged correlation sentiment_{t-1} vs users_t
+        sent_lag = sub[SENT_COL].shift(1).values
+        users = sub[USERS_COL].values
+        r2, p2 = pearson_with_p(sent_lag, users)
+        lag_corr_rows.append({
+            'game': g, 'n_months': len(sub), 'pearson_r_lag1': r2, 'pearson_p_lag1': p2
+        })
+
+    corr_df = pd.DataFrame(corr_rows).sort_values('pearson_r', ascending=False)
+    lag_corr_df = pd.DataFrame(lag_corr_rows).sort_values('pearson_r_lag1', ascending=False)
+
+    corr_df.to_csv(os.path.join(OUT_DIR, "per_game_sentiment_users_corr.csv"), index=False)
+    lag_corr_df.to_csv(os.path.join(OUT_DIR, "per_game_sentiment_users_lag1_corr.csv"), index=False)
+    print("Saved per-game correlation tables to:", OUT_DIR)
+
+    # Save histogram of correlation coefficients
+    plt.figure(figsize=(7,5))
+    vals = corr_df['pearson_r'].dropna()
+    if len(vals) > 0:
+        plt.hist(vals, bins=18)
+        plt.title("Distribution of per-game Pearson r (sentiment vs users)")
+        plt.xlabel("Pearson r")
+        plt.ylabel("Count")
+        plt.tight_layout()
+        plt.savefig(os.path.join(OUT_DIR, "hist_sentiment_users_r.png"), dpi=200)
+        plt.close()
+
+    # ---------- Company-level dominance ----------
+    # Need company info: map games -> company
+    if COMPANY_COL not in df.columns or df[COMPANY_COL].isna().all():
+        print("Warning: Company column missing or empty. Company-level aggregation will be 'unknown' unless you provide mapping.")
+        df[COMPANY_COL] = df.get(COMPANY_COL).fillna("unknown")
+
+    # For company-level aggregation we need Dominance column and optionally revenue for weighting
+    # compute two variants: mean(Dominance) and revenue-weighted mean across (game,month) aggregated per company (average over time)
+    # First ensure dominance numeric
+    df[DOM_COL] = pd.to_numeric(df[DOM_COL], errors='coerce')
+    df[REVENUE_COL] = pd.to_numeric(df[REVENUE_COL], errors='coerce')
+    df[USERS_COL] = pd.to_numeric(df[USERS_COL], errors='coerce')
+
+    # Aggregate per company-month: average across games (some companies have multiple games in a month)
+    comp_month = df.groupby([COMPANY_COL, DATE_COL]).agg({
+        DOM_COL: 'mean',
+        REVENUE_COL: 'sum',          # company revenue that month (sum over their games)
+        USERS_COL: 'sum'             # total active users across company's games that month
+    }).reset_index().rename(columns={DOM_COL: 'company_dom_mean_monthly'})
+
+    # Overall company metrics: mean dominance across months, and revenue-weighted dominance
+    # revenue-weighted dominance across company-months: weight by company revenue that month
+    overall = comp_month.groupby(COMPANY_COL).apply(
+        lambda g: pd.Series({
+            'months': len(g),
+            'dom_mean': float(g['company_dom_meanly'] ) if 'company_dom_meanly' in g.columns else float(g['company_dom_meanly'].mean()) if False else float(g['company_dom_meanly'].mean()) # dummy for compatibility
+        })
+    ).reset_index()
+
+    # The above lambda uses a compatibility guard; we'll compute properly next:
+    overall = comp_month.groupby(COMPANY_COL).agg({
+        'company_dom_mean_monthly': ['mean', 'count'],
+        REVENUE_COL: 'mean',
+        USERS_COL: 'mean'
+    })
+    overall.columns = ['dom_monthly_mean', 'n_months', 'avg_monthly_revenue', 'avg_monthly_users']
+    overall = overall.reset_index()
+
+    # revenue-weighted dominance at company-level: for each company-month, dominance * revenue, summed / total revenue
+    comp_month['rev_dom'] = comp_month['company_dom_mean_monthly'] * comp_month[REVENUE_COL]
+    rev_weighted = comp_month.groupby(COMPANY_COL).agg({
+        'rev_dom': 'sum',
+        REVENUE_COL: 'sum',
+        'company_dom_mean_monthly': 'mean'
+    }).reset_index().rename(columns={'company_dom_mean_monthly':'dom_simple_mean'})
+    rev_weighted['dom_revenue_weighted'] = rev_weighted.apply(
+        lambda r: (r['rev_dom'] / r[REVENUE_COL]) if r[REVENUE_COL] > 0 else r['dom_simple_mean'], axis=1)
+
+    # Merge overall and revenue-weighted
+    company_df = overall.merge(rev_weighted[[COMPANY_COL, 'dom_revenue_weighted']], on=COMPANY_COL, how='left')
+    company_df = company_df.sort_values('dom_revenue_weighted', ascending=False)
+
+    company_df.to_csv(os.path.join(OUT_DIR, "company_dominance_summary.csv"), index=False)
+    print("Saved company-level dominance summary to:", os.path.join(OUT_DIR, "company_dominance_summary.csv"))
+
+    # Plot top companies by revenue-weighted dominance (top 10)
+    topn = company_df.head(10)
+    if not topn.empty:
+        plt.figure(figsize=(8,5))
+        plt.barh(topn[COMPANY_COL].astype(str)[::-1], topn['dom_revenue_weighted'][::-1])
+        plt.xlabel("Revenue-weighted Dominance (0-1)")
+        plt.title("Top 10 Companies by Revenue-weighted Dominance")
+        plt.tight_layout()
+        plt.savefig(os.path.join(OUT_DIR, "Top10_companies_dom_weighted.png"), dpi=200)
+        plt.close()
+
+    # Also save a table of top games per company (by overall game mean dominance)
+    game_dom = df.groupby([GAME_COL]).agg({
+        DOM_COL: 'mean'
+    }).reset_index().sort_values(DOM_COL, ascending=False)
+    # map game->company
+    # if we have company mapping in original df, take most frequent company per game
+    game_company_map = df.groupby(GAME_COL)[COMPANY_COL].agg(lambda x: x.dropna().mode().iloc[0] if len(x.dropna())>0 else "unknown").reset_index()
+    game_dom = game_dom.merge(game_company_map, on=GAME_COL, how='left').rename(columns={COMPANY_COL:'company'})
+    game_dom.to_csv(os.path.join(OUT_DIR, "games_mean_dominance_with_company.csv"), index=False)
+
+    # Save correlation top lists
+    corr_df.to_csv(os.path.join(OUT_DIR, "per_game_sentiment_users_corr.csv"), index=False)
+    lag_corr_df.to_csv(os.path.join(OUT_DIR, "per_game_sentiment_users_lag1_corr.csv"), index=False)
+
+    # Print short summary to console
+    print("\n==== Quick Summary ====")
+    print("Number of games with correlation computed:", len(corr_df))
+    if not corr_df.empty:
+        top_pos = corr_df.iloc[0]
+        print("Best positive sentiment↔users (same month):", top_pos['game'], "r=", round(top_pos['pearson_r'],3), "p=", top_pos['pearson_p'])
+        top_lag = lag_corr_df.iloc[0]
+        print("Best lagged sentiment->users (lag1):", top_lag['game'], "r=", round(top_lag['pearson_r_lag1'],3), "p=", top_lag['pearson_p_lag1'])
+    print("Top companies by revenue-weighted dominance (saved in company_dominance_summary.csv):")
+    print(company_df[[COMPANY_COL, 'dom_revenue_weighted']].head(10).to_string(index=False))
+
+    print("\nAll outputs saved to folder:", OUT_DIR)
+    print("Files of interest:")
+    for f in os.listdir(OUT_DIR):
+        print(" -", f)
+
+if __name__ == "__main__":
+    main()
+</script></div>
+</div>
+<div class="lb" id="lb" aria-hidden="true"><img id="lb-i" alt=""></div>
 <div class="flash" id="flash"></div><div class="toast" id="toast"></div>
 
 <script>
@@ -331,7 +799,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   sshow(0);
 
   var PR = [
-    ['MSc DISSERTATION', 'Sentiment-enhanced forecasting of global gaming companies', 'About 200,000 user reviews for 50 games turned into 36-month time series, then compared across three forecasting models.', [['Data', '≈200,000 reviews, 50 games'], ['Models', 'AR(1), ARX, Holt'], ['Grade', '76% (Distinction)'], ['Tools', 'Python']], 'https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting', 'GitHub', 'var(--lilac)'],
+    ['MSc DISSERTATION', 'Sentiment-enhanced forecasting of global gaming companies', 'More than 500k player reviews for 50 games, turned into monthly sentiment scores, a dominance index and forecasts.', [['Data', '500k+ reviews, 50 games'], ['Models', 'AR(1), ARX'], ['Grade', '76% (Distinction)'], ['Tools', 'Python']], 'https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting', 'GitHub', 'var(--lilac)'],
     ['ANALYSIS', 'E-commerce A/B test and conversion analysis', 'Conversion by traffic source, device, region and login status, tested with two-proportion z-tests.', [['Method', 'Two-proportion z-tests'], ['Tools', 'Python']], 'https://github.com/pushpaa86/ecommerce-ab-testing-conversion-analysis', 'GitHub', 'var(--sky)'],
     ['PIPELINE', 'Finance KPI pipeline and stock dashboard', 'A Python pipeline that calculates CAGR, Sharpe ratio and maximum drawdown, feeding a Power BI dashboard.', [['KPIs', 'CAGR, Sharpe, max drawdown'], ['Tools', 'Python, Power BI']], 'https://github.com/pushpaa86/Finance-Dashboard-Stock-Analysis', 'GitHub', 'var(--mint)'],
     ['DASHBOARD', 'UK bank customer analytics', 'A Power BI dashboard on UK bank customer data.', [['Tools', 'Power BI']], 'https://github.com/pushpaa86/UK-Bank-Customer-Analytics-Dashboard', 'GitHub', 'var(--peach)'],
@@ -342,7 +810,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   function chart(seed, kind) { var s = '<svg viewBox="0 0 100 160" aria-hidden="true"><rect width="100" height="160" fill="none"/>'; for (var i = 0; i < 6; i++) { var h = 20 + ((seed * 37 + i * 29) % 70); s += '<rect x="' + (10 + i * 14) + '" y="' + (110 - h) + '" width="9" height="' + h + '" rx="3" fill="' + (i % 2 ? '#C9B8FF' : '#FF9EC4') + '"/>'; } return s + '<circle cx="30" cy="132" r="9" fill="#A9E5CC"/><rect x="46" y="128" width="42" height="8" rx="4" fill="#A9CCFF"/></svg>'; }
   PR.forEach(function (p, i) {
     var stats = p[3].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('');
-    $('#rail').appendChild(el('<article class="pj" style="--c:' + p[6] + '"><div class="dev"><span class="soon">SCREENSHOT SOON</span><div class="laptop">' + chart(i + 3) + '</div><div class="phone">' + chart(i + 7) + '</div></div><span class="tg">' + p[0] + '</span><h4>' + p[1] + '</h4><p>' + p[2] + '</p><div class="stats">' + stats + '</div><a class="go" href="' + p[4] + '" target="_blank" rel="noopener">Open ' + (p[5] === 'site' ? 'site' : 'on GitHub') + ' ↗</a></article>'));
+    var full = i === 0, card = el('<article class="pj" style="--c:' + p[6] + '">' + (full ? '<div class="dev cov"><img src="assets/gaming/top10.webp" alt="" loading="lazy"></div>' : '<div class="dev"><span class="soon">SCREENSHOT SOON</span><div class="laptop">' + chart(i + 3) + '</div><div class="phone">' + chart(i + 7) + '</div></div>') + '<span class="tg">' + p[0] + '</span><h4>' + p[1] + '</h4><p>' + p[2] + '</p><div class="stats">' + stats + '</div>' + (full ? '<button class="open" type="button">Explore the full project →</button>' : '<a class="go" href="' + p[4] + '" target="_blank" rel="noopener">Open ' + (p[5] === 'site' ? 'site' : 'on GitHub') + ' ↗</a>') + '</article>'); $('#rail').appendChild(card); if (full) { card.style.cursor = 'pointer'; card.addEventListener('click', function () { window.openGamingProject(); }); }
   });
   var CH = [['2025', 'Deloitte Data Analytics Job Simulation', 'Completed practical tasks in data analysis and forensic technology (Forage).'], ['2023', 'Certified Cyber Warrior', 'HackingFlix Academy.'], ['2022', 'Programming with Python', '6-week training through Internshala, final assessment 80%.'], ['2020', 'GENOS 2020 trivia quiz', 'National-level technical symposium at JNTUH.'], ['2016', '1st place, Chekumuki Science Samburalu', 'Top of the school level, then took part at mandal level.'], ['2016', 'All India Essay Writing Event', 'Honorable Mention, Certificate of Merit.'], ['2014–15', 'SOF International Mathematics Olympiad', 'Took part in the 8th and 9th Olympiads.'], ['2015', 'Robotics Level I', '12-hour theory and practical programme.'], ['2015–16', 'National Hindi exams', 'Samata Hindi Prachar Parishad: 75 in class 8, then 88 and 83 in class 9.']];
   var PC = ['var(--sky)', 'var(--lilac)', 'var(--mint)', 'var(--peach)', 'var(--pink)', 'var(--butter)'];
@@ -384,6 +852,98 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 
   /* ---------- copy ---------- */
   $('#copy').addEventListener('click', function () { var ok = function () { $('#copyt').textContent = 'Copied'; setTimeout(function () { $('#copyt').textContent = 'Copy email'; }, 1800); }; var sel = function () { var r = document.createRange(); r.selectNodeContents($('#mail')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }; try { navigator.clipboard.writeText($('#mail').textContent).then(ok, sel); } catch (e) { sel(); } });
+
+  /* ---------- project showcase: gaming dissertation ---------- */
+  (function () {
+    var G = 'https://github.com/pushpaa86/A-Data-Driven-Analysis-of-Global-Gaming-Companies-Market-Trends-Sentiment-Influence-and-Forecasting/blob/main/';
+    var A = 'assets/gaming/';
+    var FIG = [
+      ['top10', 'Dominance ranking', 'Top 10 games by average dominance', 'Each game gets one dominance score from 0 to 1, built from normalised revenue, sentiment, users and IP strength. The Witcher 3 comes first with a score close to 0.9, then Elden Ring, Minecraft, Valorant and Call of Duty: Warzone.', 'Top10_Dominance_overall.png'],
+      ['top5', 'Dominance over time', 'Top 5 games, January 2023 to late 2025', 'The leaders hold their positions month after month. Every game has a small bump each January, and Minecraft stands out with a jump in January 2025 followed by a dip towards the end of 2025.', 'Dominance_Top5_trends_FIXED.png'],
+      ['corr', 'Sentiment and users', 'How closely sentiment tracks user numbers', 'One Pearson correlation per game between monthly sentiment and users. Most games sit close to zero, with a few clearly negative and a few clearly positive. Sentiment alone does not move user numbers in the same way for every game.', 'hist_sentiment_users_r.png'],
+      ['elden', 'Forecast', 'Elden Ring, 2025 forecast', 'Several manual forecast models run side by side for January to December 2025, so the paths can be compared directly.', 'elden_ring_manual_forecast.png'],
+      ['witcher', 'Forecast', 'The Witcher 3, 2025 forecast', 'The same set of manual forecast models for the top-ranked game.', 'the_witcher_3_manual_forecast.png'],
+      ['minecraft', 'Forecast', 'Minecraft, 2025 forecast', 'Forecast paths for Minecraft, the game with the biggest dominance swing in the time series.', 'minecraft_manual_forecast.png'],
+      ['valorant', 'Forecast', 'Valorant, 2025 forecast', 'The forecast models for a competitive online shooter.', 'valorant_manual_forecast.png']];
+    var pv = $('#pv'), stage = $('#pl-stage'), info = $('#pl-info'), th = $('#pl-th'), cur = 0, timer = 0, playing = true, t0 = 0, DUR = 7000, hovered = false, inView = false;
+    FIG.forEach(function (f, i) { var b = el('<button type="button" aria-label="Show ' + f[2] + '"><img loading="lazy" src="' + A + f[0] + '.webp" alt=""></button>'); b.addEventListener('click', function () { go(i, i > cur ? 1 : -1, true); }); th.appendChild(b); });
+    function fig(i, cls) { var f = FIG[i], e = el('<figure class="pl-fig ' + cls + '"><img src="' + A + f[0] + '.webp" alt="' + f[2] + '"></figure>'); e.addEventListener('click', function () { $('#lb-i').src = A + f[0] + '.webp'; $('#lb-i').alt = f[2]; $('#lb').classList.add('on'); }); return e; }
+    function paint(i) {
+      var f = FIG[i]; info.innerHTML = '';
+      info.appendChild(el('<div class="k">' + f[1].toUpperCase() + ' · ' + (i + 1) + ' OF ' + FIG.length + '</div>')); info.appendChild(el('<h4>' + f[2] + '</h4>')); info.appendChild(el('<p>' + f[3] + '</p>'));
+      info.appendChild(el('<div class="pl-ctl"><button type="button" id="pl-play">' + (playing ? 'Pause' : 'Play') + '</button><div class="pl-bar"><i id="pl-bi"></i></div><a class="see" href="' + G + f[4] + '" target="_blank" rel="noopener">File ↗</a></div>'));
+      $('#pl-play').addEventListener('click', function () { playing = !playing; this.textContent = playing ? 'Pause' : 'Play'; t0 = performance.now(); });
+      $$('button', th).forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); var cb = th.children[i]; if (cb && th.scrollWidth > th.clientWidth) th.scrollTo({ left: cb.offsetLeft - th.clientWidth / 2 + cb.offsetWidth / 2, behavior: 'smooth' });
+    }
+    function go(i, dir, user) {
+      i = (i + FIG.length) % FIG.length; if (i === cur && stage.querySelector('.pl-fig')) return;
+      var old = stage.querySelector('.pl-fig:not(.out-l):not(.out-r)'); var n = fig(i, reduce ? '' : (dir > 0 ? 'in-r' : 'in-l'));
+      if (old) { if (reduce) old.remove(); else { old.classList.remove('in-r', 'in-l'); old.classList.add(dir > 0 ? 'out-l' : 'out-r'); setTimeout(function () { old.remove(); }, 600); } }
+      stage.insertBefore(n, stage.firstChild); cur = i; paint(i); t0 = performance.now(); if (user) { playing = false; $('#pl-play').textContent = 'Play'; }
+    }
+    $('#pl-n').addEventListener('click', function () { go(cur + 1, 1, true); }); $('#pl-p').addEventListener('click', function () { go(cur - 1, -1, true); });
+    var sx = 0; stage.addEventListener('pointerdown', function (e) { sx = e.clientX; }); stage.addEventListener('pointerup', function (e) { var d = e.clientX - sx; if (Math.abs(d) > 50) go(cur + (d < 0 ? 1 : -1), d < 0 ? 1 : -1, true); });
+    stage.addEventListener('mouseenter', function () { hovered = true; }); stage.addEventListener('mouseleave', function () { hovered = false; t0 = performance.now(); });
+    function loop(now) { if (pv.classList.contains('on')) { var bi = $('#pl-bi'); if (playing && inView && !hovered && !reduce) { var p = (now - t0) / DUR; if (p >= 1) go(cur + 1, 1, false); else if (bi) bi.style.width = (p * 100) + '%'; } else if (bi && !playing) bi.style.width = '0'; } requestAnimationFrame(loop); }
+    requestAnimationFrame(loop);
+    $('#lb').addEventListener('click', function () { this.classList.remove('on'); });
+    go(0, 1, false);
+    /* pipeline */
+    var STEPS = [
+      ['🕷️', 'Collect', 'Scrape the reviews', 'Scrapers pull player reviews from Steam and Google Play for the games in the study. The scrape reached more than 500k reviews across 50 games.', [['elden_ring_scraper.py'], ['baldures_gate3_steam_scraper.py'], ['append_cod_pubg_reviews_fixed.py']]],
+      ['💬', 'Score', 'Turn each review into a number', 'Every review starts at a neutral 5 and moves up or down with strong and mild positive and negative words, emojis, exclamation and question marks, and the user rating when there is one. The result is clamped between 1 and 10. You can try it below.', [['calculate_sentiment_score.py', 'sent']]],
+      ['📅', 'Aggregate', 'Roll reviews up by month', 'For each game and each month: the average sentiment and the number of reviews. That gives one clean time series per game.', [['aggregate_monthly_sentiment_allgames.py']]],
+      ['👑', 'Dominance', 'Score every game and company', 'Normalised revenue, sentiment, users and IP strength are combined into a dominance score from 0 to 1 for each game and month, then rolled up to company level, including a revenue-weighted version.', [['company_sentiment_dominance_analysis.py', 'dom'], ['company_and_game_summary.py'], ['company analysis.py']]],
+      ['🔮', 'Forecast', 'Does sentiment help?', 'Forecasts from AR(1) are compared with ARX, which adds sentiment and IP strength as extra inputs. A script compares the RMSE of the two for every game and lists where sentiment helped most.', [['AR1_RMSE vs ARX_RMSE.py', 'ar']]]];
+    var pp = $('#pp'), ppc = $('#pp-card');
+    STEPS.forEach(function (s, i) { var b = el('<button type="button" role="tab" aria-selected="false"><span class="d">' + s[0] + '</span>' + s[1] + '</button>'); b.addEventListener('click', function () { step(i); }); pp.appendChild(b); });
+    function step(i) {
+      $$('button', pp).forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); }); pp.style.setProperty('--p', i * 1);
+      var s = STEPS[i], tools = s[4].map(function (t, k) { return t[1] ? '<button type="button" data-f="' + t[1] + '">Read ' + t[0] + '</button>' : '<a href="' + G + encodeURIComponent(t[0]) + '" target="_blank" rel="noopener">' + t[0] + ' ↗</a>'; }).join('');
+      ppc.innerHTML = '<div><h4>' + (i + 1) + '. ' + s[2] + '</h4><p>' + s[3] + '</p><div class="tools">' + tools + '</div></div>';
+      $$('button[data-f]', ppc).forEach(function (b) { b.addEventListener('click', function () { openFile(b.getAttribute('data-f')); $('#fl-view').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }); });
+      $('#sc').style.display = i === 1 ? '' : 'none';
+    }
+    step(1);
+    /* sentiment scorer: same rules as calculate_sentiment_score.py */
+    var PS = ['amazing', 'excellent', 'love', 'masterpiece', 'incredible', 'fantastic', 'awesome', 'brilliant'], PM = ['good', 'fun', 'enjoyable', 'nice', 'cool', 'decent', 'smooth'], NM = ['boring', 'laggy', 'buggy', 'slow', 'average', 'ok', 'annoying'], NS = ['hate', 'terrible', 'awful', 'trash', 'worst', 'broken', 'crash', 'disgusting'], PE = ['😍', '🔥', '😊', '👍', '🎉', '❤️'], NE = ['😡', '😭', '👎', '💀', '🤬'];
+    function score(txt) {
+      var parts = [], s = 5; if (!txt.trim()) return { s: 5, parts: [] };
+      (txt.toLowerCase().match(/\w+/g) || []).forEach(function (w) { if (PS.indexOf(w) > -1) { s += 2; parts.push(['+2 ' + w, 'p']); } else if (PM.indexOf(w) > -1) { s += 1; parts.push(['+1 ' + w, 'p']); } else if (NM.indexOf(w) > -1) { s -= 1; parts.push(['−1 ' + w, 'n']); } else if (NS.indexOf(w) > -1) { s -= 2; parts.push(['−2 ' + w, 'n']); } });
+      var ex = Math.min((txt.split('!').length - 1) * .1, 1), q = Math.min((txt.split('?').length - 1) * .1, 1); if (ex) { s += ex; parts.push(['+' + ex.toFixed(1) + ' exclamation', 'p']); } if (q) { s -= q; parts.push(['−' + q.toFixed(1) + ' question', 'n']); }
+      Array.from(txt).forEach(function (c) { if (PE.indexOf(c) > -1) { s += 1; parts.push(['+1 ' + c, 'p']); } else if (NE.indexOf(c) > -1) { s -= 1; parts.push(['−1 ' + c, 'n']); } });
+      return { s: Math.round(Math.max(1, Math.min(10, s)) * 100) / 100, parts: parts };
+    }
+    function runScore() { var r = score($('#sc-t').value); $('#sc-n').textContent = r.s.toFixed(1); $('#sc-g').style.left = ((r.s - 1) / 9 * 100) + '%'; $('#sc-l').textContent = r.s < 4 ? 'Negative' : r.s > 6 ? 'Positive' : 'Neutral'; var u = $('#sc-b'); u.innerHTML = ''; r.parts.forEach(function (p) { u.appendChild(el('<li class="' + p[1] + '">' + p[0] + '</li>')); }); }
+    $('#sc-t').addEventListener('input', runScore); $$('.ex button', $('#sc')).forEach(function (b) { b.addEventListener('click', function () { $('#sc-t').value = b.getAttribute('data-t'); runScore(); }); }); runScore();
+    /* files */
+    var FILES = [
+      ['SCRIPTS', ['calculate_sentiment_score.py', 'Scores a review from 1 to 10', 'sent'], ['aggregate_monthly_sentiment_allgames.py', 'Monthly average sentiment and review counts'], ['company_sentiment_dominance_analysis.py', 'Dominance, company roll-up and correlations', 'dom'], ['company_and_game_summary.py', 'Game and company summary metrics'], ['company analysis.py', 'Company-level analysis'], ['AR1_RMSE vs ARX_RMSE.py', 'Compares AR(1) and ARX forecast errors', 'ar'], ['elden_ring_scraper.py', 'Review scraper'], ['baldures_gate3_steam_scraper.py', 'Steam review scraper'], ['append_cod_pubg_reviews_fixed.py', 'Adds Call of Duty and PUBG reviews'], ['favourite — sentiment.py', 'Sentiment script']],
+      ['FIGURES', ['Top10_Dominance_overall.png', 'Chart', 'img:0'], ['Dominance_Top5_trends_FIXED.png', 'Chart', 'img:1'], ['hist_sentiment_users_r.png', 'Chart', 'img:2'], ['elden_ring_manual_forecast.png', 'Chart', 'img:3'], ['the_witcher_3_manual_forecast.png', 'Chart', 'img:4'], ['minecraft_manual_forecast.png', 'Chart', 'img:5'], ['valorant_manual_forecast.png', 'Chart', 'img:6']],
+      ['DATA', ['selected 50 games.txt', 'The list of games in the study']]];
+    var list = $('#fl-list'), view = $('#fl-view'), rows = [];
+    function code(k) { var n = document.getElementById('code-' + k); return n ? n.textContent : ''; }
+    function openFile(key, name, imgIdx) {
+      var row = rows.filter(function (r) { return r.key === key; })[0]; rows.forEach(function (r) { r.el.setAttribute('aria-current', r === row ? 'true' : 'false'); });
+      var ghName = row ? row.name : key, url = G + encodeURIComponent(ghName);
+      if (row && row.img != null) { var f = FIG[row.img]; view.innerHTML = '<div class="hd"><i></i><i></i><i></i><span>' + ghName + '</span><a href="' + url + '" target="_blank" rel="noopener">GitHub ↗</a></div><div style="background:#fff;padding:10px"><img style="display:block;width:100%;height:auto" src="' + A + f[0] + '.webp" alt="' + f[2] + '"></div>'; return; }
+      if (row && row.code) { view.innerHTML = '<div class="hd"><i></i><i></i><i></i><span>' + ghName + '</span><button type="button" id="cp">Copy</button><a href="' + url + '" target="_blank" rel="noopener">GitHub ↗</a></div><pre><code></code></pre>'; $('code', view).textContent = code(row.code); $('#cp').addEventListener('click', function () { var b = this, t = code(row.code); try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }); return; }
+      view.innerHTML = '<div class="hd"><i></i><i></i><i></i><span>' + ghName + '</span></div><div class="note">This file is on GitHub: <a href="' + url + '" target="_blank" rel="noopener">open ' + ghName + ' ↗</a></div>';
+    }
+    FILES.forEach(function (g) { list.appendChild(el('<div class="g">' + g[0] + '</div>')); g.slice(1).forEach(function (f) { var isImg = f[2] && f[2].indexOf('img:') === 0, b = el('<button class="fl-row' + (isImg ? ' img' : '') + '" type="button"><span class="ic">' + (isImg ? 'PNG' : f[0].split('.').pop().toUpperCase().slice(0, 3)) + '</span><span class="t"><b>' + f[0] + '</b><span>' + f[1] + '</span></span></button>'), r = { key: f[0], name: f[0], el: b, code: !isImg && f[2] ? f[2] : null, img: isImg ? +f[2].slice(4) : null }; rows.push(r); b.addEventListener('click', function () { openFile(f[0]); }); list.appendChild(b); }); });
+    openFile('calculate_sentiment_score.py');
+    /* open / close */
+    var lastFocus = null;
+    function openPv() { lastFocus = document.activeElement; pv.classList.add('on'); pv.setAttribute('aria-hidden', 'false'); document.body.classList.add('pv-open'); pv.scrollTop = 0; t0 = performance.now(); setTimeout(function () { $('#pv-x').focus({ preventScroll: true }); }, 60); revealAll(); }
+    function closePv() { pv.classList.remove('on'); pv.setAttribute('aria-hidden', 'true'); document.body.classList.remove('pv-open'); $('#lb').classList.remove('on'); if (lastFocus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    window.openGamingProject = openPv; $('#pv-x').addEventListener('click', closePv);
+    document.addEventListener('keydown', function (e) { if (!pv.classList.contains('on')) return; if (e.key === 'Escape') { if ($('#lb').classList.contains('on')) $('#lb').classList.remove('on'); else closePv(); } else if (e.key === 'ArrowRight' && document.activeElement.tagName !== 'TEXTAREA') go(cur + 1, 1, true); else if (e.key === 'ArrowLeft' && document.activeElement.tagName !== 'TEXTAREA') go(cur - 1, -1, true); });
+    /* reveal + counters + progress */
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-to]', e.target).forEach(count); if (e.target.id === 'pl') inView = true; } else if (e.target.id === 'pl') inView = false; }); }, { root: pv, threshold: .15 }) : null;
+    function count(n) { if (n.getAttribute('done')) return; n.setAttribute('done', '1'); var to = +n.getAttribute('data-to'), suf = n.getAttribute('data-suf') || '', t = performance.now(); if (reduce) { n.textContent = to + suf; return; } (function tick(now) { var p = Math.min(1, (now - t) / 1300), e = 1 - Math.pow(1 - p, 3); n.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(tick); })(t); }
+    function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
+    pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
+  })();
 })();
 </script>
 </body>
