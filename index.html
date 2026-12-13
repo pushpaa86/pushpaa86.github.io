@@ -56,8 +56,9 @@ h1.hi span { background: linear-gradient(90deg, var(--accent), #FF7FB0); -webkit
 .pad .rings { position: absolute; top: 0; left: 14px; right: 14px; display: flex; justify-content: space-between; z-index: 2; }
 .pad .rings i { width: 7px; height: 22px; border-radius: 5px; background: linear-gradient(90deg, #9d95aa, #e9e4f0 50%, #8c8498); box-shadow: 0 2px 3px rgba(0,0,0,.2); }
 .pad .page { position: relative; padding: 14px 26px 12px; border-radius: 12px; background: repeating-linear-gradient(transparent 0 30px, color-mix(in srgb, var(--sky) 55%, transparent) 30px 31px), var(--card); border: 1px solid var(--line); box-shadow: 0 10px 24px rgba(0,0,0,.10), 0 2px 0 var(--line); color: var(--ink); font-weight: 700; font-size: clamp(22px, 3vw, 32px); min-width: 280px; transform-origin: top center; }
-.pad .page.flip-out { animation: fo .32s ease-in forwards; } .pad .page.flip-in { animation: fi .36s cubic-bezier(.2,1.4,.4,1) forwards; }
-@keyframes fo { to { transform: rotateX(-88deg); opacity: .4; } } @keyframes fi { from { transform: rotateX(88deg); opacity: .4; } to { transform: none; opacity: 1; } }
+.pad .page.leaf { position: absolute; left: 0; top: 12px; margin: 0; z-index: 1; pointer-events: none; transform-origin: top center; backface-visibility: hidden; animation: turn .62s cubic-bezier(.5,0,.75,.4) forwards; }
+@keyframes turn { 0% { transform: rotateX(0); filter: none; } 55% { transform: rotateX(68deg) translateY(-2px); filter: brightness(.96); } 100% { transform: rotateX(104deg) translateY(-6px); opacity: 0; } }
+.pad .page { transition: none; }
 .lede { max-width: 54ch; color: var(--mute); font-size: 18px; margin: 0 0 26px; }
 .cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .switch { display: inline-flex; align-items: center; gap: 12px; padding: 7px 22px 7px 7px; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; cursor: pointer; border: 0; font-family: var(--f); font-size: 15px; box-shadow: var(--shadow); }
@@ -1325,7 +1326,15 @@ if __name__ == "__main__":
 
   /* ---------- notepad role card ---------- */
   var roles = ['Data Analyst', 'Data Quality Bug Hunter', 'Reporting Analyst', 'Website Builder', 'Reel Maker'], ri = 0, rp = $('#role');
-  function nextRole() { rp.classList.remove('flip-in'); rp.classList.add('flip-out'); setTimeout(function () { ri = (ri + 1) % roles.length; rp.textContent = roles[ri]; rp.classList.remove('flip-out'); rp.classList.add('flip-in'); }, reduce ? 0 : 320); }
+  function nextRole() {
+    var old = rp.textContent, r = rp.getBoundingClientRect(), pad = rp.parentNode;
+    ri = (ri + 1) % roles.length; rp.textContent = roles[ri];
+    if (reduce) return;
+    pad.querySelectorAll('.leaf').forEach(function (n) { n.remove(); });
+    var lf = document.createElement('div'); lf.className = 'page leaf'; lf.setAttribute('aria-hidden', 'true'); lf.textContent = old;
+    lf.style.width = r.width + 'px'; lf.style.height = r.height + 'px';
+    pad.appendChild(lf); setTimeout(function () { lf.remove(); }, 700);
+  }
   if (!reduce) setInterval(nextRole, 2600);
   rp.addEventListener('click', nextRole);
 
