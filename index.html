@@ -222,6 +222,29 @@ body.pv-open { overflow: hidden; }
 .pl-tools button[aria-pressed="true"] { border-color: var(--accent); background: var(--card); }
 .pl-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .pl-zoom, .hs, .pl-tilt { transition: none !important; } .hs::after { animation: none !important; } }
+.ac { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 22px; box-shadow: var(--shadow); }
+.ac-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.ac-seg { display: inline-flex; background: var(--bg2); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.ac-seg button, .ac-leg button { all: unset; cursor: pointer; font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 99px; }
+.ac-seg button[aria-pressed="true"] { background: linear-gradient(90deg, var(--lilac), var(--pink)); color: #2a1a3a; }
+.ac-leg { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-leg button { border: 1px solid var(--line); background: var(--bg2); display: inline-flex; align-items: center; gap: 7px; transition: opacity .25s; }
+.ac-leg button i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); } .ac-leg button[aria-pressed="false"] { opacity: .45; }
+.ac-seg button:focus-visible, .ac-leg button:focus-visible, .ac-b:focus-visible { outline: 3px solid var(--accent); }
+.ac-plot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; height: 280px; align-items: end; border-bottom: 2px solid var(--line); padding-top: 26px; }
+.ac-g { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.ac-bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.ac-b { all: unset; cursor: pointer; position: relative; width: min(34px, 30%); height: 0; border-radius: 9px 9px 2px 2px; background: var(--c); transition: height .9s cubic-bezier(.2,.9,.25,1.05), filter .2s, transform .25s cubic-bezier(.3,1.6,.5,1), opacity .3s; transition-delay: var(--d, 0s); transform-origin: bottom; }
+.ac-b:hover, .ac-b.on { filter: brightness(1.08) saturate(1.15); transform: scaleX(1.12); }
+.ac-b.hide { width: 0; opacity: 0; pointer-events: none; }
+.ac-b b { position: absolute; bottom: 100%; left: 50%; translate: -50% -3px; font-size: 11px; font-weight: 800; white-space: nowrap; color: var(--ink); opacity: 0; transition: opacity .3s .6s; }
+.ac.shown .ac-b b { opacity: 1; }
+.ac-b.best::after { content: "★"; position: absolute; top: -34px; left: 50%; translate: -50% 0; font-size: 13px; color: var(--accent); }
+.ac-names { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.ac-names span { text-align: center; font-size: 12px; font-weight: 800; text-wrap: balance; }
+.ac-note { margin: 16px 0 0; color: var(--mute); min-height: 3em; }
+@media (max-width: 560px) { .ac { padding: 16px; } .ac-plot { gap: 4px; height: 240px; } .ac-names { gap: 4px; } .ac-names span { font-size: 10.5px; } .ac-b b { font-size: 9.5px; } .ac-bars { gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { .ac-b { transition: none !important; } }
 .pl-nav { position: absolute; z-index: 3; top: 50%; translate: 0 -50%; all: unset; position: absolute; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 20px; font-weight: 800; transition: transform .25s cubic-bezier(.3,1.6,.5,1); top: calc(50% - 22px); }
 .pl-nav:hover { transform: scale(1.14); } .pl-nav:focus-visible { outline: 3px solid var(--accent); } .pl-nav.p { left: 12px; } .pl-nav.n { right: 12px; }
 .pl-info { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -408,6 +431,13 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <div class="pl-stage" id="pl-stage"><button class="pl-nav p" id="pl-p" type="button" aria-label="Previous chart">‹</button><button class="pl-nav n" id="pl-n" type="button" aria-label="Next chart">›</button></div>
       <div class="pl-info" id="pl-info" aria-live="polite"></div>
       <div class="pl-th" id="pl-th"></div>
+    </div>
+
+    <h3 class="sec rv">Which forecast was closest?</h3><p class="sub rv">Real error scores from <code>forecast_summary_manual.csv</code>. Lower is better. Hover or tap a bar.</p>
+    <div class="ac rv" id="ac">
+      <div class="ac-top"><div class="ac-seg" role="group" aria-label="Error measure"><button type="button" data-m="RMSE" aria-pressed="true">RMSE</button><button type="button" data-m="MAPE" aria-pressed="false">MAPE %</button></div><div class="ac-leg" id="ac-leg"></div></div>
+      <div class="ac-plot" id="ac-plot"></div>
+      <p class="ac-note" id="ac-note" aria-live="polite"></p>
     </div>
 
     <h3 class="sec rv">How it works</h3><p class="sub rv">Five steps from raw reviews to a forecast. Tap a step.</p>
@@ -972,6 +1002,33 @@ if __name__ == "__main__":
     requestAnimationFrame(loop);
     $('#lb').addEventListener('click', function () { this.classList.remove('on'); });
     go(0, 1, false);
+    /* model accuracy (real data from forecast_summary_manual.csv) */
+    (function () {
+      var D = [['The Witcher 3', .5534, 3.9673, null, null, .2984, 1.9996], ['Elden Ring', .0810, .7036, null, null, .0360, .2983], ['Minecraft', 1.7329, 2.9490, 2.7914, 5.1299, .7394, 1.1444], ['Valorant', .5786, 2.9199, null, null, .1809, .8142], ['Call of Duty: Warzone', .5867, 6.1193, null, null, .4328, 4.4730]];
+      var M = [['AR(1)', 'var(--accent)', 1, 2], ['ARX', 'var(--mint)', 3, 4], ['Holt', 'var(--pink)', 5, 6]], on = { 0: 1, 1: 1, 2: 1 }, metric = 'RMSE', ac = $('#ac'), plot = $('#ac-plot'), note = $('#ac-note'), leg = $('#ac-leg'), seen = false, sel = null;
+      var names = el('<div class="ac-names"></div>'); D.forEach(function (d) { names.appendChild(el('<span>' + d[0] + '</span>')); }); plot.after(names);
+      M.forEach(function (m, k) { var b = el('<button type="button" aria-pressed="true" style="--c:' + m[1] + '"><i></i>' + m[0] + '</button>'); b.addEventListener('click', function () { on[k] = on[k] ? 0 : 1; b.setAttribute('aria-pressed', on[k] ? 'true' : 'false'); draw(); }); leg.appendChild(b); });
+      $$('.ac-seg button').forEach(function (b) { b.addEventListener('click', function () { metric = b.getAttribute('data-m'); $$('.ac-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); draw(); }); });
+      function v(d, k) { return d[M[k][metric === 'RMSE' ? 2 : 3]]; }
+      function fmt(x) { return metric === 'RMSE' ? x.toFixed(2) : x.toFixed(1) + '%'; }
+      function draw() {
+        var mx = 0; D.forEach(function (d) { M.forEach(function (m, k) { var x = v(d, k); if (on[k] && x != null && x > mx) mx = x; }); }); mx = mx || 1;
+        if (!plot.children.length) D.forEach(function (d, gi) { var g = el('<div class="ac-g"><div class="ac-bars"></div></div>'); M.forEach(function (m, k) { var x = v(d, k), b = el('<button type="button" class="ac-b" style="--c:' + m[1] + '"><b></b></button>'); b.addEventListener('mouseenter', function () { show(gi, k); }); b.addEventListener('focus', function () { show(gi, k); }); b.addEventListener('click', function () { show(gi, k); }); $('.ac-bars', g).appendChild(b); }); plot.appendChild(g); });
+        D.forEach(function (d, gi) {
+          var best = -1, bv = 1e9; M.forEach(function (m, k) { var x = v(d, k); if (on[k] && x != null && x < bv) { bv = x; best = k; } });
+          $$('.ac-b', plot.children[gi]).forEach(function (b, k) { var x = v(d, k), vis = on[k] && x != null; b.classList.toggle('hide', !vis); b.classList.toggle('best', vis && k === best);
+            b.style.setProperty('--d', (gi * .08 + k * .05) + 's'); b.style.height = (seen && vis ? (x / mx * 100) : 0) + '%'; $('b', b).textContent = vis ? fmt(x) : ''; b.setAttribute('aria-label', d[0] + ', ' + M[k][0] + ', ' + metric + ' ' + (x == null ? 'not run' : fmt(x))); });
+        });
+        summary();
+      }
+      function summary() {
+        var wins = 0, n = 0; D.forEach(function (d) { var best = -1, bv = 1e9; M.forEach(function (m, k) { var x = v(d, k); if (on[k] && x != null && x < bv) { bv = x; best = k; } }); if (best === 2) wins++; n++; });
+        var mc = D[2]; note.innerHTML = (on[2] ? '<b>Holt had the lowest ' + metric + ' in ' + wins + ' of ' + n + ' games.</b> ' : '') + 'ARX, which adds sentiment and IP strength, was only run for Minecraft. There it scored ' + fmt(v(mc, 1)) + ' against ' + fmt(v(mc, 0)) + ' for plain AR(1), so the extra inputs did not help for that game. ★ marks the lowest error in each group.';
+      }
+      function show(gi, k) { var d = D[gi], x = v(d, k); $$('.ac-b', plot).forEach(function (b) { b.classList.remove('on'); }); $$('.ac-b', plot.children[gi])[k].classList.add('on'); note.innerHTML = '<b>' + d[0] + ' · ' + M[k][0] + '</b>: ' + metric + ' ' + fmt(x) + '. ' + (metric === 'RMSE' ? 'RMSE is the typical size of the forecast miss, in the game\'s own units.' : 'MAPE is the typical miss as a percentage of the real value.'); }
+      draw();
+      try { new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { seen = true; draw(); ac.classList.add('shown'); o.disconnect(); } }, { root: pv, threshold: .35 }).observe(ac); } catch (e) { seen = true; draw(); ac.classList.add('shown'); }
+    })();
     /* pipeline */
     var STEPS = [
       ['🕷️', 'Collect', 'Scrape the reviews', 'Scrapers pull player reviews from Steam and Google Play for the games in the study. The scrape reached more than 500k reviews across 50 games.', [['elden_ring_scraper.py'], ['baldures_gate3_steam_scraper.py'], ['append_cod_pubg_reviews_fixed.py']]],
