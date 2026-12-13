@@ -409,6 +409,27 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .doors.zooming .door:not(.open) { opacity: 0; transition: opacity .4s; }
 #doorview.zooming { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .door.open .frame { transform: none; transition: none; } }
+
+/* door room scene, like the reference: dark wall, floor, stone frames, hover preview, zoom back out */
+#doorview { position: relative; overflow: hidden; border-radius: 36px; padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) 0; background: radial-gradient(ellipse at 50% 0, #353d46 0, #262c33 55%, #1c2025 100%); }
+#doorview h2 { color: #F4F1FA; } #doorview .sub { color: #B9B4CC; }
+#doorview .stage3d { margin-top: 36px; padding-bottom: 8px; }
+.door .frame { background: linear-gradient(165deg, #7a838d, #4a525b 60%, #3b424a); box-shadow: 0 22px 36px rgba(0,0,0,.45), inset 0 0 0 2px rgba(255,255,255,.18), inset 0 -8px 16px rgba(0,0,0,.25); }
+.door .floor { background: radial-gradient(ellipse, rgba(0,0,0,.55), transparent 70%); }
+#doorview .door .lbl { color: #F4F1FA; } #doorview .door .lbl small { color: #B9B4CC; }
+.door { transition: opacity .35s, transform .35s; }
+.doors.has-sel .door:not(.sel) { opacity: .38; }
+.door.sel .leaf { transform: rotateY(-28deg); }
+.door .leaf::after { content: "Click to enter"; position: absolute; left: 50%; top: calc(13% + 34px); transform: translateX(-50%); font-size: 10.5px; font-weight: 800; letter-spacing: .02em; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.9); color: #2a2540; white-space: nowrap; opacity: 0; transition: opacity .25s; z-index: 2; }
+.door.sel .leaf::after { opacity: 1; }
+.dpv { margin: 18px auto 0; min-height: 132px; max-width: 640px; text-align: left; color: #F4F1FA; }
+.dpv .hint { text-align: center; color: #B9B4CC; margin: 40px 0 0; }
+.dpv h4 { margin: 0 0 8px; font-size: 22px; } .dpv ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .dpv li { color: #D9D5E8; font-size: 15px; padding-left: 26px; position: relative; } .dpv li::before { content: "✓"; position: absolute; left: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.14); font-size: 11px; display: grid; place-items: center; top: 2px; }
+.doors.back .door.was .frame { animation: zout .95s cubic-bezier(.35,0,.3,1) both; position: relative; z-index: 4; }
+@keyframes zout { from { transform: scale(7); transform-origin: 50% 64%; } to { transform: scale(1); transform-origin: 50% 64%; } }
+@media (max-width: 860px) { .door .leaf::after { display: none; } .dpv { display: none; } }
+@media (prefers-reduced-motion: reduce) { .doors.back .door.was .frame { animation: none; } }
+#doorview { padding-bottom: 32px; } .doors { align-items: start; }
 </style>
 </head>
 <body>
@@ -442,7 +463,7 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
       <button class="door" type="button" data-room="proof" aria-label="Open Education"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">EDUCATION</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Education<small>Degrees, papers, certificates</small></span></button>
       <button class="door" type="button" data-room="social" aria-label="Open Social media"><span class="frame"><span class="glow"></span><span class="leaf"><i class="pn p1"></i><i class="pn p2"></i><span class="plate">SOCIAL MEDIA</span><span class="knob"></span></span></span><span class="floor"></span><span class="lbl">Social media<small>Find me online</small></span></button>
     </div></div>
-    <p class="hint">Tap a door to explore</p>
+    <div class="dpv" id="dpv" aria-live="polite"><p class="hint" id="dhint">Tap a door to explore</p><div id="dbody" hidden></div></div>
   </div>
   <div class="room" id="room-exp" tabindex="-1"><button class="back" type="button">← Back to the doors</button><h3 class="t">Experience</h3><p class="rs">Where I have worked.</p>
     <div class="cards" id="x-work"></div></div>
@@ -1343,10 +1364,15 @@ if __name__ == "__main__":
     setTimeout(function () { doorview.style.display = 'none'; Object.keys(rooms).forEach(function (r) { rooms[r].classList.toggle('show', r === k); }); current = k; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' }); try { rooms[k].focus({ preventScroll: true }); } catch (e) {} }, 0);
   }
   function backToDoors() {
-    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open'); }); current = null; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' });
+    Object.keys(rooms).forEach(function (r) { rooms[r].classList.remove('show'); }); var was = current && $('.door[data-room="' + current + '"]'); doorview.style.display = ''; doorview.classList.remove('zooming'); $('#doorrow').classList.remove('zooming'); $$('.door').forEach(function (d) { d.classList.remove('open', 'sel'); d.classList.remove('was'); }); $('#doorrow').classList.remove('has-sel'); if (was && !reduce) { was.classList.add('was'); $('#doorrow').classList.add('back'); setTimeout(function () { was.classList.remove('was'); $('#doorrow').classList.remove('back'); }, 1000); } current = null; $('#doors').scrollIntoView({ behavior: 'auto', block: 'start' });
   }
   $$('.door').forEach(function (d) { d.addEventListener('click', function () { d.classList.add('open'); $('#doorrow').classList.add('zooming'); doorview.classList.add('zooming'); setTimeout(function () { show(d.getAttribute('data-room')); }, reduce ? 0 : 900); }); });
   document.addEventListener('pointermove', function (e) { $$('.door .pp').forEach(function (p) { var r = p.ownerSVGElement.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, a = Math.atan2(e.clientY - cy, e.clientX - cx); p.style.transform = 'translate(' + Math.cos(a) * 3 + 'px,' + Math.sin(a) * 3 + 'px)'; }); }, { passive: true });
+
+  var DP = { exp: ['Experience', ['Web Development Intern, Tech Debug Technologies', 'Student Representative, University of Hertfordshire', 'Student Mentor, TKR College']], skills: ['Skills', ['Data analysis and statistics', 'SQL and Python', 'Power BI and Excel', 'Visualisation and reporting']], projects: ['Projects', ['MSc dissertation', 'E-commerce, finance, bank and Netflix analyses', 'Two live Shopify websites']], proof: ['Education', ['MSc Data Science and Analytics, University of Hertfordshire', 'B.Tech Computer Science and Engineering', 'Two co-authored papers, certificates and awards']], social: ['Social media', ['YouTube', 'Instagram', 'LinkedIn and GitHub']] };
+  var drow = $('#doorrow');
+  function selDoor(d) { $$('.door').forEach(function (x) { x.classList.toggle('sel', x === d); }); drow.classList.toggle('has-sel', !!d); var b = $('#dbody'), h = $('#dhint'); if (!d) { b.hidden = true; h.hidden = false; return; } var p = DP[d.getAttribute('data-room')]; b.innerHTML = '<h4></h4><ul></ul>'; $('h4', b).textContent = p[0]; p[1].forEach(function (s) { var li = document.createElement('li'); li.textContent = s; $('ul', b).appendChild(li); }); b.hidden = false; h.hidden = true; }
+  $$('.door').forEach(function (d) { d.addEventListener('mouseenter', function () { selDoor(d); }); d.addEventListener('focus', function () { selDoor(d); }); d.addEventListener('mouseleave', function () { selDoor(null); }); d.addEventListener('blur', function () { selDoor(null); }); });
   $$('.back').forEach(function (b) { b.addEventListener('click', backToDoors); });
 
   /* ---------- timeline ---------- */
