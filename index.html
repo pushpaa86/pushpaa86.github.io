@@ -402,6 +402,14 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
 .nf-cp { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--mute); } .nf-cp i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
 @media (max-width: 560px) { .nf-vb { gap: 4px; height: 220px; } .nf-vn { gap: 4px; } .nf-vn span { font-size: 10px; } .nf-vb .t { font-size: 9.5px; } }
 @media (prefers-reduced-motion: reduce) { .nf-vb .s, .nf-vb .t { transition: none !important; } }
+
+.st-shot { margin: 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #FFF1F6; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } .st-shot img { display: block; width: 100%; height: auto; } .st-shot figcaption { padding: 22px 26px; font-size: 14px; color: var(--mute); } .st-shot figcaption b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+@media (max-width: 700px) { .st-shot { grid-template-columns: 1fr; } }
+.st-sz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .st-sz button { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; padding: 18px 10px; border-radius: 22px; border: 2px solid var(--line); background: var(--bg2); font-weight: 800; position: relative; } .st-sz button[aria-pressed="true"] { border-color: var(--pink); background: var(--card); box-shadow: var(--shadow); } .st-sz button:focus-visible { outline: 3px solid var(--lilac); outline-offset: 2px; } .st-sz b { display: block; font-size: clamp(24px, 5vw, 38px); } .st-sz small { display: block; font-size: 12px; letter-spacing: .1em; color: var(--mute); } .st-sz em { display: inline-block; margin-top: 6px; font-style: normal; font-size: 10.5px; letter-spacing: .08em; padding: 3px 8px; border-radius: 99px; background: linear-gradient(90deg, var(--lilac), var(--pink)); color: #2a1a3a; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 10px; } .st-chips span { padding: 9px 16px; border-radius: 99px; background: var(--bg2); border: 1px solid var(--line); font-weight: 800; font-size: 14px; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; } .st-grid > div { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; min-width: 0; } .st-grid b { display: block; margin-bottom: 4px; } .st-grid span { color: var(--mute); font-size: 14px; }
+.st-open { display: inline-block; margin-top: 18px; padding: 12px 22px; border-radius: 99px; background: linear-gradient(90deg, var(--lilac), var(--pink)); color: #2a1a3a; font-weight: 800; text-decoration: none; }
+.st-pr .ac-seg { flex-wrap: wrap; border-radius: 22px; max-width: 100%; } .st-pr .ec-r { grid-template-columns: 160px minmax(0, 1fr) 54px; } @media (max-width: 560px) { .st-pr .ec-r { grid-template-columns: 110px minmax(0, 1fr) 48px; } .st-sz { gap: 8px; } }
 </style>
 </head>
 <body>
@@ -758,6 +766,96 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px 
   </div>
 </div>
 
+<div class="pv" id="pv6" role="dialog" aria-modal="true" aria-labelledby="pv6-t" aria-hidden="true">
+  <div class="pv-bar"><button class="x" id="pv6-x" type="button">← Back to projects</button><span class="nm">Website · Pa Lucky Scoop</span><div class="sp" aria-hidden="true"><i id="pv6-sp"></i></div></div>
+  <div class="pv-in">
+    <header class="pv-hero rv">
+      <span class="pv-tag">WEBSITE · SHOPIFY · BUILT WITH CLAUDE AND CHATGPT</span>
+      <h2 id="pv6-t">Pa <em>Lucky Scoop</em></h2>
+      <p class="l">A live Shopify store for mystery gift boxes. A customer picks a size, then a Lucky Scoop for ladies, men or kids, and a surprise box of accessories and gifts arrives. I developed the site, with Claude and ChatGPT helping on the build. It is a project I built, with no sales figures to report.</p>
+      <div class="pv-stats">
+        <div class="pv-stat"><b data-to="3">0</b><span>box sizes: Mini, Medium and Large</span></div>
+        <div class="pv-stat"><b data-to="4">0</b><span>shopping sections: ladies, men, kids, gifts and more</span></div>
+        <div class="pv-stat"><b data-to="6">0</b><span>surprise categories shown on the homepage</span></div>
+        <div class="pv-stat"><b>UK</b><span>delivery, with prices in pounds</span></div>
+      </div>
+    </header>
+
+    <figure class="st-shot rv"><img src="assets/stores/lucky-hero.webp" alt="Hero artwork from the Pa Lucky Scoop homepage: a cartoon girl in pink leaning on a pink gift box" loading="lazy"><figcaption><b>The homepage hero</b>The store opens on an "Open the box" scroll story. This is the artwork from the live homepage, taken on 13 December 2026.</figcaption></figure>
+
+    <h3 class="sec rv">Three box sizes</h3><p class="sub rv">Prices as shown on the live store. Pick a size to see it.</p>
+    <div class="ec rv" id="ls1">
+      <div class="st-sz" id="ls1-sz" role="group" aria-label="Box size"></div>
+      <p class="ac-note" id="ls1-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">What is inside a scoop</h3><p class="sub rv">The six surprise categories the homepage lists.</p>
+    <div class="ec rv"><div class="st-chips" id="ls2"></div></div>
+
+    <h3 class="sec rv">What I built</h3><p class="sub rv">The parts of the storefront that the homepage shows today.</p>
+    <div class="ec rv"><div class="st-grid">
+      <div><b>Scroll-story homepage</b><span>An "Open the box" hero that leads into the size options and the shopping sections.</span></div>
+      <div><b>Four ways to shop</b><span>Ladies, men, kids, and gifts and more, plus a menu with Scoops, Categories, FAQ, About Us and Help.</span></div>
+      <div><b>A three-step explainer</b><span>A "How Lucky Scoops work" section so a first-time visitor knows what they are buying.</span></div>
+      <div><b>Trust badges</b><span>Delivery across the UK, perfect for gifting, quality products, and a help section.</span></div>
+      <div><b>Instagram section</b><span>A "Seen on Instagram" block that links to the store's Instagram account.</span></div>
+      <div><b>Pounds and UK customers</b><span>The store sells in GBP to customers in the UK.</span></div>
+    </div><a class="st-open" href="https://paluckyscoop.co.uk/" target="_blank" rel="noopener">Visit the live store ↗</a></div>
+
+    <h3 class="sec rv">Notes</h3><p class="sub rv">What this project is, and what it is not.</p>
+    <div class="dn rv"><ul>
+      <li><b>A website project.</b> I developed this store as a project. It is not presented as a business I run, and this page makes no claim about sales, visitors or followers.</li>
+      <li><b>Built with AI help.</b> Claude and ChatGPT helped with the build, and I directed the design and the content.</li>
+      <li><b>Still changing.</b> I am planning a redesign and more products, including men's T-shirts, so the live site will move on from what this page shows.</li>
+      <li><b>Facts from the live site.</b> Sizes, prices and section names were read from the store's homepage on 13 December 2026.</li>
+    </ul></div>
+  </div>
+</div>
+<div class="pv" id="pv7" role="dialog" aria-modal="true" aria-labelledby="pv7-t" aria-hidden="true">
+  <div class="pv-bar"><button class="x" id="pv7-x" type="button">← Back to projects</button><span class="nm">Website · Pa Naturals</span><div class="sp" aria-hidden="true"><i id="pv7-sp"></i></div></div>
+  <div class="pv-in">
+    <header class="pv-hero rv">
+      <span class="pv-tag">WEBSITE · SHOPIFY · BUILT WITH CLAUDE AND CHATGPT</span>
+      <h2 id="pv7-t">Pa <em>Naturals</em></h2>
+      <p class="l">A live Shopify store for traditional Indian foods: ghee, spices, oils, pastes and sweets, made at home and delivered across India. I developed the site with Claude and ChatGPT helping on the build. The next step is Maddy, an animated shopping assistant that I am building in a separate development theme.</p>
+      <div class="pv-stats">
+        <div class="pv-stat"><b data-to="21">0</b><span>products in the homepage bestsellers list</span></div>
+        <div class="pv-stat"><b>₹15 to ₹169</b><span>price range of those products</span></div>
+        <div class="pv-stat"><b data-to="5">0</b><span>product groups, sorted by me from the names</span></div>
+        <div class="pv-stat"><b>Maddy</b><span>animated assistant, in development</span></div>
+      </div>
+    </header>
+
+    <h3 class="sec rv">The bestsellers list</h3><p class="sub rv">Listed prices in rupees, as shown on the homepage. Filter by group. I grouped the products myself from their names.</p>
+    <div class="ec rv st-pr" id="pn1">
+      <div class="ec-top"><div class="ac-seg" id="pn1-seg" role="group" aria-label="Product group"></div><div class="ac-seg" id="pn1-sort" role="group" aria-label="Sort"><button type="button" data-s="p" aria-pressed="true">Highest price</button><button type="button" data-s="n" aria-pressed="false">A to Z</button></div></div>
+      <div class="ec-rows" id="pn1-rows"></div>
+      <p class="ac-note" id="pn1-note" aria-live="polite"></p>
+    </div>
+
+    <h3 class="sec rv">What I built</h3><p class="sub rv">What the store offers a customer today.</p>
+    <div class="ec rv"><div class="st-grid">
+      <div><b>A product-led homepage</b><span>"Homemade goodness, from our home to yours" with a bestsellers list that opens each product.</span></div>
+      <div><b>A "how it's made" section</b><span>Slow-simmered, hand-roasted and carefully packed, told in three short points.</span></div>
+      <div><b>WhatsApp ordering</b><span>The store points customers to WhatsApp to place an order.</span></div>
+      <div><b>Delivery across India</b><span>Prices are in rupees, for customers in India.</span></div>
+    </div><a class="st-open" href="https://panaturalsonline.com/" target="_blank" rel="noopener">Visit the live store ↗</a></div>
+
+    <h3 class="sec rv">Maddy, the shopping assistant</h3><p class="sub rv">Work in progress, not on the live store yet.</p>
+    <div class="dn rv"><ul>
+      <li><b>The idea.</b> Maddy is an animated shopping buddy. A customer clicks a product and watches Maddy bring it to the basket, with a chat feature planned after that.</li>
+      <li><b>How I build it.</b> I work only in an unpublished development theme, so the live store is not touched while I test. Nothing goes live until I approve it.</li>
+      <li><b>A homepage redesign</b> is being worked on in the same development theme, with beetroot powder as the hero product.</li>
+    </ul></div>
+
+    <h3 class="sec rv">Notes</h3><p class="sub rv">What this project is, and what it is not.</p>
+    <div class="dn rv"><ul>
+      <li><b>A website project.</b> I developed this store as a project. It is not presented as a business I run, and this page makes no claim about sales, customers or reviews.</li>
+      <li><b>Built with AI help.</b> Claude and ChatGPT helped with the build, and I directed the design and the content.</li>
+      <li><b>Prices can change.</b> The list above is a snapshot of the homepage on 13 December 2026. Pack sizes are not shown here, so prices are not comparable per gram.</li>
+    </ul></div>
+  </div>
+</div>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-t" aria-hidden="true">
   <div class="pv-bar"><button class="x" id="pv-x" type="button">← Back to projects</button><span class="nm">MSc dissertation · Gaming sentiment and forecasting</span><div class="sp" aria-hidden="true"><i id="pv-sp"></i></div></div>
   <div class="pv-in">
@@ -1250,7 +1348,7 @@ if __name__ == "__main__":
   function chart(seed, kind) { var s = '<svg viewBox="0 0 100 160" aria-hidden="true"><rect width="100" height="160" fill="none"/>'; for (var i = 0; i < 6; i++) { var h = 20 + ((seed * 37 + i * 29) % 70); s += '<rect x="' + (10 + i * 14) + '" y="' + (110 - h) + '" width="9" height="' + h + '" rx="3" fill="' + (i % 2 ? '#C9B8FF' : '#FF9EC4') + '"/>'; } return s + '<circle cx="30" cy="132" r="9" fill="#A9E5CC"/><rect x="46" y="128" width="42" height="8" rx="4" fill="#A9CCFF"/></svg>'; }
   PR.forEach(function (p, i) {
     var stats = p[3].map(function (x) { return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('');
-    var full = i === 0, hasPv = i < 5, card = el('<article class="pj" style="--c:' + p[6] + '">' + (full ? '<div class="dev cov"><img src="assets/gaming/top10.webp" alt="" loading="lazy"></div>' : '<div class="dev"><span class="soon">SCREENSHOT SOON</span><div class="laptop">' + chart(i + 3) + '</div><div class="phone">' + chart(i + 7) + '</div></div>') + '<span class="tg">' + p[0] + '</span><h4>' + p[1] + '</h4><p>' + p[2] + '</p><div class="stats">' + stats + '</div>' + (hasPv ? '<button class="open" type="button">Explore the full project →</button>' : '<a class="go" href="' + p[4] + '" target="_blank" rel="noopener">Open ' + (p[5] === 'site' ? 'site' : 'on GitHub') + ' ↗</a>') + '</article>'); $('#rail').appendChild(card); if (hasPv) { card.style.cursor = 'pointer'; card.addEventListener('click', function () { [window.openGamingProject, window.openEcomProject, window.openFinProject, window.openBankProject, window.openNetflixProject][i](); }); }
+    var full = i === 0, hasPv = i < 7, card = el('<article class="pj" style="--c:' + p[6] + '">' + (full ? '<div class="dev cov"><img src="assets/gaming/top10.webp" alt="" loading="lazy"></div>' : '<div class="dev"><span class="soon">SCREENSHOT SOON</span><div class="laptop">' + chart(i + 3) + '</div><div class="phone">' + chart(i + 7) + '</div></div>') + '<span class="tg">' + p[0] + '</span><h4>' + p[1] + '</h4><p>' + p[2] + '</p><div class="stats">' + stats + '</div>' + (hasPv ? '<button class="open" type="button">Explore the full project →</button>' : '<a class="go" href="' + p[4] + '" target="_blank" rel="noopener">Open ' + (p[5] === 'site' ? 'site' : 'on GitHub') + ' ↗</a>') + '</article>'); $('#rail').appendChild(card); if (hasPv) { card.style.cursor = 'pointer'; card.addEventListener('click', function () { [window.openGamingProject, window.openEcomProject, window.openFinProject, window.openBankProject, window.openNetflixProject, window.openLuckyScoopProject, window.openNaturalsProject][i](); }); }
   });
   var CH = [['2025', 'Deloitte Data Analytics Job Simulation', 'Completed practical tasks in data analysis and forensic technology (Forage).'], ['2023', 'Certified Cyber Warrior', 'HackingFlix Academy.'], ['2022', 'Programming with Python', '6-week training through Internshala, final assessment 80%.'], ['2020', 'GENOS 2020 trivia quiz', 'National-level technical symposium at JNTUH.'], ['2016', '1st place, Chekumuki Science Samburalu', 'Top of the school level, then took part at mandal level.'], ['2016', 'All India Essay Writing Event', 'Honorable Mention, Certificate of Merit.'], ['2014–15', 'SOF International Mathematics Olympiad', 'Took part in the 8th and 9th Olympiads.'], ['2015', 'Robotics Level I', '12-hour theory and practical programme.'], ['2015–16', 'National Hindi exams', 'Samata Hindi Prachar Parishad: 75 in class 8, then 88 and 83 in class 9.']];
   var PC = ['var(--sky)', 'var(--lilac)', 'var(--mint)', 'var(--peach)', 'var(--pink)', 'var(--butter)'];
@@ -1802,6 +1900,55 @@ if __name__ == "__main__":
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-to]', e.target).forEach(count); } }); }, { root: pv, threshold: .15 }) : null;
     function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
     pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv5-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
+  })();
+
+  (function () {
+    var pv = $('#pv6'), lastFocus = null;
+    function fmt(n) { return n.toLocaleString('en-GB'); }
+    var SZ = [['MINI', 35, '', 'The smallest box, at £35.'], ['MEDIUM', 60, 'MOST POPULAR', 'The middle size, at £60. The store marks it as the most popular.'], ['LARGE', 85, '', 'The biggest box, at £85.']], cur = 1, szEl = $('#ls1-sz');
+    function drawSz() { szEl.innerHTML = ''; SZ.forEach(function (s, i) { var b = el('<button type="button" aria-pressed="' + (i === cur) + '"><small>' + s[0] + '</small><b>£' + s[1] + '</b>' + (s[2] ? '<em>' + s[2] + '</em>' : '') + '</button>'); b.addEventListener('click', function () { cur = i; drawSz(); }); szEl.appendChild(b); }); $('#ls1-note').textContent = SZ[cur][3] + ' Medium costs £' + (SZ[1][1] - SZ[0][1]) + ' more than Mini and Large costs £' + (SZ[2][1] - SZ[1][1]) + ' more than Medium.'; }
+    drawSz();
+    ['Jewellery and accessories', 'Hair accessories', 'Bag charms and keyrings', 'Phone accessories', 'Kawaii stationery', 'Surprise extras'].forEach(function (c) { var s = document.createElement('span'); s.textContent = c; $('#ls2').appendChild(s); });
+
+    function openPv() { lastFocus = document.activeElement; pv.classList.add('on'); pv.setAttribute('aria-hidden', 'false'); document.body.classList.add('pv-open'); pv.scrollTop = 0; setTimeout(function () { $('#pv6-x').focus({ preventScroll: true }); }, 60); revealAll(); if (window['_draw6']) window['_draw6'](); }
+    function closePv() { pv.classList.remove('on'); pv.setAttribute('aria-hidden', 'true'); document.body.classList.remove('pv-open'); if (lastFocus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    window.openLuckyScoopProject = openPv; $('#pv6-x').addEventListener('click', closePv);
+    document.addEventListener('keydown', function (e) { if (pv.classList.contains('on') && e.key === 'Escape') closePv(); });
+    function count(n) { if (n.getAttribute('done')) return; n.setAttribute('done', '1'); var to = +n.getAttribute('data-to'), t = performance.now(); if (reduce) { n.textContent = fmt(to); return; } (function tick(now) { var p = Math.min(1, (now - t) / 1300), e = 1 - Math.pow(1 - p, 3); n.textContent = fmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(tick); })(t); }
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-to]', e.target).forEach(count); } }); }, { root: pv, threshold: .15 }) : null;
+    function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
+    pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv6-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
+  })();
+
+  (function () {
+    var pv = $('#pv7'), lastFocus = null;
+    function fmt(n) { return n.toLocaleString('en-GB'); }
+    var P = [['Homemade Buffalo Ghee', 169, 'Ghee'], ['Dry Fruit Mix Powder', 139, 'Powders and spices'], ['Moringa Powder', 79, 'Powders and spices'], ['Homemade Garam Masala', 79, 'Powders and spices'], ['Dry Fruit Laddoo', 79, 'Sweets and snacks'], ['Neem Leaf Powder', 69, 'Powders and spices'], ['Karvepaku Powder', 69, 'Powders and spices'], ['Nuvvula Laddoo', 49, 'Sweets and snacks'], ['Mirchi Powder', 49, 'Powders and spices'], ['Ginger Paste', 49, 'Pastes'], ['Ginger and Garlic Paste', 49, 'Pastes'], ['Garlic Paste', 49, 'Pastes'], ['Coconut Oil', 49, 'Oils'], ['Turmeric Powder', 45, 'Powders and spices'], ['Groundnut Oil', 45, 'Oils'], ['Dhanya Powder', 45, 'Powders and spices'], ['Carrot Halwa', 45, 'Sweets and snacks'], ['Beetroot Halwa', 45, 'Sweets and snacks'], ['Sunflower Oil', 39, 'Oils'], ['Beetroot Powder', 39, 'Powders and spices'], ['Borugulu', 15, 'Sweets and snacks']],
+      G = ['All', 'Powders and spices', 'Sweets and snacks', 'Oils', 'Pastes', 'Ghee'], COLS = ['var(--lilac)', 'var(--pink)', 'var(--mint)', 'var(--butter)', 'var(--sky)'], grp = 'All', sort = 'p', seg = $('#pn1-seg'), rowsEl = $('#pn1-rows');
+    G.forEach(function (g) { var b = el('<button type="button" aria-pressed="' + (g === grp) + '">' + g + '</button>'); b.addEventListener('click', function () { grp = g; drawP(); }); seg.appendChild(b); });
+    $$('#pn1-sort button').forEach(function (b) { b.addEventListener('click', function () { sort = b.getAttribute('data-s'); drawP(); }); });
+    function drawP() {
+      $$('button', seg).forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === grp ? 'true' : 'false'); });
+      $$('#pn1-sort button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-s') === sort ? 'true' : 'false'); });
+      var rows = P.filter(function (r) { return grp === 'All' || r[2] === grp; }).slice().sort(function (a, b) { return sort === 'p' ? (b[1] - a[1] || a[0].localeCompare(b[0])) : a[0].localeCompare(b[0]); });
+      rowsEl.innerHTML = ''; var mx = 180;
+      rows.forEach(function (x, i) {
+        var r = el('<div class="ec-r"><div class="ec-n"></div><div class="ec-tr" style="--c:' + COLS[G.indexOf(x[2]) % 5 || 0] + '"><div class="b"></div></div><div class="ec-v">₹' + x[1] + '</div></div>'); $('.ec-n', r).innerHTML = x[0] + '<small>' + x[2] + '</small>';
+        rowsEl.appendChild(r); var bar = $('.b', r); if (reduce) bar.style.width = (x[1] / mx * 100) + '%'; else setTimeout(function () { bar.style.width = (x[1] / mx * 100) + '%'; }, 40 + i * 35);
+      });
+      var tot = rows.reduce(function (s, r) { return s + r[1]; }, 0), hi = rows.slice().sort(function (a, b) { return b[1] - a[1]; })[0];
+      $('#pn1-note').textContent = rows.length + ' product' + (rows.length === 1 ? '' : 's') + ' in this view. Highest listed price: ' + hi[0] + ' at ₹' + hi[1] + '. Average listed price: ₹' + (tot / rows.length).toFixed(0) + '.';
+    }
+    window._draw7 = drawP; drawP();
+
+    function openPv() { lastFocus = document.activeElement; pv.classList.add('on'); pv.setAttribute('aria-hidden', 'false'); document.body.classList.add('pv-open'); pv.scrollTop = 0; setTimeout(function () { $('#pv7-x').focus({ preventScroll: true }); }, 60); revealAll(); if (window['_draw7']) window['_draw7'](); }
+    function closePv() { pv.classList.remove('on'); pv.setAttribute('aria-hidden', 'true'); document.body.classList.remove('pv-open'); if (lastFocus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    window.openNaturalsProject = openPv; $('#pv7-x').addEventListener('click', closePv);
+    document.addEventListener('keydown', function (e) { if (pv.classList.contains('on') && e.key === 'Escape') closePv(); });
+    function count(n) { if (n.getAttribute('done')) return; n.setAttribute('done', '1'); var to = +n.getAttribute('data-to'), t = performance.now(); if (reduce) { n.textContent = fmt(to); return; } (function tick(now) { var p = Math.min(1, (now - t) / 1300), e = 1 - Math.pow(1 - p, 3); n.textContent = fmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(tick); })(t); }
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); $$('[data-to]', e.target).forEach(count); } }); }, { root: pv, threshold: .15 }) : null;
+    function revealAll() { $$('.rv', pv).forEach(function (n) { if (io) io.observe(n); else { n.classList.add('in'); $$('[data-to]', n).forEach(count); } }); }
+    pv.addEventListener('scroll', function () { var m = pv.scrollHeight - pv.clientHeight; $('#pv7-sp').style.width = (m > 0 ? pv.scrollTop / m * 100 : 0) + '%'; }, { passive: true });
   })();
 })();
 </script>
